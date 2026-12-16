@@ -206,18 +206,17 @@ const html = `<!doctype html>
 </script>
 <style>${criticalCss}</style>
 <link rel="stylesheet" href="assets/style.css">
-<!-- 脚本加载失败时恢复静态内容，新访客的桌面开场动画也有独立超时保护。 -->
+<!-- 脚本加载失败时恢复静态内容，首页开场动画也有独立超时保护。 -->
 <script>
 (function () {
   var d = document.documentElement;
   d.classList.add("js");
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  // 桌面端每个标签页只播放一次。直接访问区块和低动效模式立即展示正文。
+  // 首页开场在手机和桌面每个标签页各播放一次。直达区块和低动效模式立即展示正文。
   var first = false;
   try { first = !sessionStorage.getItem("intro-seen"); } catch (e) {}
-  var eligible = !reduce && first && !location.hash && !document.hidden && !(navigator.connection && navigator.connection.saveData)
-    && window.matchMedia("(min-width: 861px) and (min-height: 640px)").matches;
+  var eligible = !reduce && first && !location.hash && !document.hidden && !(navigator.connection && navigator.connection.saveData);
   if (eligible && typeof requestAnimationFrame === "function") d.classList.add("is-booting");
   setTimeout(function () { if (!window.__SITE_READY) d.classList.remove("js"); }, 2500);
   if (eligible) setTimeout(function () { d.classList.remove("is-booting"); }, 2600);
