@@ -5,19 +5,16 @@
 import { ghostTitle } from "../components/ghost-title.mjs";
 import { bi } from "../lib/i18n.mjs";
 import { sectionHead } from "../components/section-head.mjs";
-import { compStat } from "../components/stat-block.mjs";
 import { awardRow } from "../components/award-row.mjs";
+import { esc } from "../lib/html.mjs";
 
-export const competition = ({ competitions, metrics, ctx }) => {
+export const competition = ({ competitions, ctx }) => {
   const levels = competitions.levels ?? {};
 
-  // 按获奖时间先后（早 → 晚）。
-  // date 可能是 YYYY-MM 也可能是 YYYY-MM-DD：只知道月份的排在当月最前
-  // （字典序里 "2025-08" < "2025-08-27"），省赛这种「早于国赛但不知具体哪天」
-  // 的情况正好落在前面。同一天的按数组顺序（sort 是稳定的）。
-  // 想改成最新在前，把下面两个参数对调即可。
+  // 保留已约定的获奖顺序，浏览时可以切换为最新优先。
   const awards = [...(competitions.awards ?? [])]
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const years = [...new Set(awards.map((a) => String(a.date).slice(0, 4)))].reverse();
 
   // 等级 / 成绩 / 详情的英文**查表得来**，不是逐条硬写：表在 competitions.json 的
   // stageEn / resultEn / extraEn 里，一个中文值对一个英文值 —— 同一个词在不同奖项上不会翻得不一样。
@@ -36,7 +33,7 @@ export const competition = ({ competitions, metrics, ctx }) => {
     <details class="award-more">
       <summary class="pill"${bi(`证书清单 · ${certNames.length}`, `Certificates · ${certNames.length}`)}>证书清单 · ${certNames.length}</summary>
       <ul class="cert-items">${certNames.map(({ n, a }) =>
-        `<li><span class="award-name">${n}</span><span class="award-meta">${a.title}</span></li>`).join("")}</ul>
+        `<li><span class="award-name">${esc(n)}</span><span class="award-meta">${esc(a.title)}</span></li>`).join("")}</ul>
     </details>` : "";
 
   return `
@@ -50,9 +47,30 @@ export const competition = ({ competitions, metrics, ctx }) => {
       note: ctx.note, noteEn: ctx.noteEn,
     })}
 
-    <div class="comp-stats">${(metrics.competition ?? []).map(compStat).join("")}</div>
-
-    <ul class="award-list">${rows}</ul>
+    <div class="award-panel" data-award-panel>
+      <div class="award-toolbar" data-award-controls hidden>
+        <div class="award-years" role="group" aria-label="按年份筛选" data-zh-label="按年份筛选" data-en-label="Filter by year">
+          <button type="button" class="award-filter" data-award-filter="all" aria-pressed="true" aria-controls="award-list"${bi("全部年份", "All years")}>全部年份</button>
+          ${years.map((y) => `<button type="button" class="award-filter" data-award-filter="${esc(y)}" aria-pressed="false" aria-controls="award-list">${esc(y)}</button>`).join("")}
+        </div>
+        <div class="award-tools">
+          <button type="button" class="award-filter award-sort" data-award-sort aria-pressed="false" aria-controls="award-list">
+            <span aria-hidden="true">⇅</span><span${bi("最新优先", "Newest first")}>最新优先</span>
+          </button>
+          <div class="award-search">
+            <label class="sr-only" for="award-query"${bi("搜索奖项", "Search awards")}>搜索奖项</label>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.2" cy="8.2" r="4.9"/><path d="m12 12 4 4" stroke-linecap="round"/></svg>
+            <input type="search" id="award-query" placeholder="搜索赛事或奖项" data-zh-placeholder="搜索赛事或奖项" data-en-placeholder="Search contests or awards" aria-controls="award-list">
+          </div>
+        </div>
+      </div>
+      <p class="award-count meta" data-award-count role="status" hidden></p>
+      <ul class="award-list" id="award-list">${rows}</ul>
+      <div class="award-empty" data-award-empty hidden>
+        <p${bi("没有符合筛选条件的奖项。", "No awards match the current filters.")}>没有符合筛选条件的奖项。</p>
+        <button class="award-filter" type="button" data-award-reset${bi("清除筛选", "Clear filters")}>清除筛选</button>
+      </div>
+    </div>
     ${certBlock}
   </div>
 </section>`;

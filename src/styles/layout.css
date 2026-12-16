@@ -44,18 +44,20 @@
   right: 0;
   overflow: hidden;
   z-index: 0;
-  opacity: 0.9;
+  opacity: 0.6;
+  pointer-events: none;
+  text-align: right;
 }
 .section > .wrap { position: relative; z-index: 1; }
 /* 幽灵字之后的正文要避开它 */
-.section.has-ghost { padding-top: calc(var(--sec-y) + clamp(2.5rem, 7vw, 5.5rem)); }
+.section.has-ghost { padding-top: var(--sec-y); }
 
 /* ---------- 顶部导航 ---------- */
 .topbar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  padding-block: 1.1rem;
+  padding-block: .55rem;
 }
 /* 毛玻璃放在伪元素上，**不能直接放在 .topbar 上**。
    原因：backdrop-filter 非 none 的元素会成为 position:fixed 后代的包含块。
@@ -69,11 +71,12 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
   backdrop-filter: saturate(150%) blur(12px);
   -webkit-backdrop-filter: saturate(150%) blur(12px);
   border-bottom: 1px solid transparent;
-  opacity: 0;
+  opacity: 1;
+  border-bottom-color: var(--line);
   transition: opacity var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .topbar.is-stuck::before {
@@ -83,6 +86,7 @@
 .topbar-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(1rem, 3vw, 2.5rem);
 }
 
@@ -125,7 +129,8 @@
   color: var(--fg-mute);
   background: none;
   border: 0;
-  padding: 0.15rem 0.1rem;
+  min-height: 38px;
+  padding: .2rem .3rem;
   cursor: pointer;
   transition: color var(--dur) var(--ease);
 }
@@ -149,7 +154,7 @@ main, .footer { transition: opacity 140ms var(--ease); }
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--fg-dim);
-  padding-block: 0.35rem;
+  padding-block: .65rem;
   transition: color var(--dur) var(--ease);
 }
 .nav a .idx { color: var(--fg-mute); margin-right: 0.45em; transition: color var(--dur) var(--ease); }
@@ -170,7 +175,7 @@ main, .footer { transition: opacity 140ms var(--ease); }
 .nav a:hover::after, .nav a.is-active::after { transform: scaleX(1); }
 
 /* margin-left:auto 保证移动端导航变成固定抽屉后，右侧那组仍然贴右边 */
-.topbar-tail { display: flex; align-items: center; gap: 0.9rem; margin-left: auto; }
+.topbar-tail { display: flex; align-items: center; gap: .65rem; }
 .year-tag { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--fg-mute); letter-spacing: 0.1em; }
 
 /* ---------- 主题切换 ----------
@@ -180,8 +185,8 @@ main, .footer { transition: opacity 140ms var(--ease); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -202,6 +207,8 @@ main, .footer { transition: opacity 140ms var(--ease); }
 
 /* 移动端：导航收成抽屉 */
 .nav-toggle { display: none; }
+html:not(.js) .topbar-tail { display: none; }
+@media (max-width: 1020px) and (min-width: 861px) { .nav .idx { display: none; } }
 @media (max-width: 860px) {
   /* 移动端右侧只留「语言 + 菜单」，年份让位 —— 三者挤在 390px 里会打架 */
   .year-tag { display: none; }
@@ -213,13 +220,15 @@ main, .footer { transition: opacity 140ms var(--ease); }
     justify-content: center;
     align-items: flex-start;
     gap: 0.4rem;
-    padding: 0 var(--gutter) 0 calc(var(--gutter) + 4px);
+    padding: 4.5rem var(--gutter) 1.5rem;
+    justify-content: safe center;
+    overflow-y: auto;
     background: var(--bg);
     border-left: 1px solid var(--line);
     transform: translateX(100%);
     /* 关闭时同时置为 hidden：既不让键盘 Tab 进去，也不会被当成横向溢出 */
     visibility: hidden;
-    transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow);
+    transition: none;
     z-index: 60;
   }
   .nav a { font-size: clamp(1.5rem, 8vw, 2.25rem); text-transform: none; letter-spacing: -0.02em; }
@@ -234,8 +243,8 @@ main, .footer { transition: opacity 140ms var(--ease); }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     color: var(--fg);
@@ -253,6 +262,22 @@ main, .footer { transition: opacity 140ms var(--ease); }
   .nav-toggle span:nth-child(2) { transform: translateY(4px); }
   body.nav-open .nav-toggle span:nth-child(1) { transform: rotate(45deg); }
   body.nav-open .nav-toggle span:nth-child(2) { transform: rotate(-45deg); }
+  html:not(.js) .topbar { position: relative; }
+  html:not(.js) .topbar-inner { display: block; }
+  html:not(.js) .nav {
+    position: static;
+    visibility: visible;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: .25rem .9rem;
+    padding: .4rem 0 0;
+    border: 0;
+    background: transparent;
+  }
+  html:not(.js) .nav a { font-size: var(--fs-meta); }
+  html:not(.js) .hero { padding-top: 2rem; }
 }
 
 /* ---------- 滚动进度 ---------- */

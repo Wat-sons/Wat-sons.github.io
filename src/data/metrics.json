@@ -76,6 +76,9 @@
         "year": "2024",
         "tag": "START",
         "side": "left",
+        "log": "学习从人工智能课程起步，竞赛训练则从 C++ 和 Codeforces 展开。",
+        "logEn": "My coursework started with AI, while C++ and Codeforces gave me a place to practice algorithms.",
+        "jump": "about",
         "lines": [
           "入学太原理工大学人工智能学院。",
           "开始系统训练算法竞赛，主战场 Codeforces。"
@@ -94,6 +97,9 @@
         "year": "2025",
         "tag": "COMPETE",
         "side": "right",
+        "log": "第一次有了完整的赛季。从省赛到全国总决赛，竞赛页收录了这一路的公开记录。",
+        "logEn": "My first full season took me from provincial contests to national finals. The competition section has the public record.",
+        "jump": "competition",
         "lines": [
           "第一年正式参赛。",
           "从省赛一路打到全国总决赛。"
@@ -112,6 +118,9 @@
         "year": "2026",
         "tag": "BUILD",
         "side": "left",
+        "log": "我把公开评分和竞赛记录整理进这个站点。项目页的曲线可以逐场查看评分变化。",
+        "logEn": "I brought public ratings and contest records into this site. The projects section lets you explore the ratings round by round.",
+        "jump": "work",
         "lines": [
           "竞赛不再只是竞赛。",
           "开始把训练、数据和算法做成能用的工具。"
@@ -131,6 +140,9 @@
       "tag": "NEXT",
       "line": "这条路还在生成中。",
       "cta": "PATH CONTINUES",
+      "log": "如果你也对算法竞赛、人工智能或个人项目感兴趣，欢迎来聊聊。",
+      "logEn": "If you are interested in programming contests, AI, or personal projects, feel free to get in touch.",
+      "jump": "contact",
       "lineEn": "This path is still being generated."
     },
     "introEn": "A few years of algorithms, contests, and some things I decided to actually build."

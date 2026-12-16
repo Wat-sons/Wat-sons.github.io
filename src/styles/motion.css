@@ -3,8 +3,7 @@
    L0 纯 CSS（hover）      → 这里
    L1 IntersectionObserver → reveal，渐进增强
    L2 rAF + scroll         → 幽灵标题视差（由 JS 写 --shift）
-   L3 CSS animation-delay  → Hero 逐行升起（在 sections.css）
-   L4 pointermove → CSS 变量 → 鼠标微视差
+   pointermove → CSS 变量 → 首屏插画微移
    全部只动 transform / opacity，不触发 layout。
    ============================================================ */
 
@@ -14,7 +13,7 @@ html.js .reveal {
   opacity: 0;
   transform: translateY(18px);
 }
-html.js .reveal.is-in {
+html.js .reveal.is-in, html.js .reveal:focus-within {
   opacity: 1;
   transform: none;
   transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
@@ -32,32 +31,27 @@ html.js .reveal[data-delay="4"].is-in { transition-delay: 320ms; }
   will-change: transform;
 }
 
-/* ---------- L4：Hero 鼠标微视差 ---------- */
-/* JS 写 --mx / --my（-1 ~ 1），幅度压到 6px 以内 */
-.hero { --mx: 0; --my: 0; }
-.hero .hero-main {
-  transform: translate3d(calc(var(--mx) * 5px), calc(var(--my) * 4px), 0);
-  transition: transform 700ms var(--ease);
-}
-.hero-stats {
-  transform: translate3d(calc(var(--mx) * -3px), 0, 0);
-  transition: transform 700ms var(--ease);
-}
-
 /* ---------- 滚动进度条 ---------- */
 .scroll-progress { will-change: transform; }
+
+/* 沿着可见路线扫过一次，系统关闭动效时保留静态地图。 */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-frame[data-route-play] .tl-signal { animation: tl-sweep 1.8s ease-in-out .22s both; }
+  @keyframes tl-sweep {
+    0% { opacity: 0; stroke-dashoffset: .04; }
+    18% { opacity: .9; }
+    78% { opacity: .9; }
+    100% { opacity: 0; stroke-dashoffset: -1; }
+  }
+}
 
 /* ---------- 尊重 reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js .reveal { opacity: 1 !important; transform: none !important; }
-  .hero .reveal-line > span { transform: none !important; animation: none !important; }
-  .hero-fade { opacity: 1 !important; animation: none !important; }
-  .display .reveal-line:last-child .mark::after { transform: scaleX(1); animation: none !important; }
   .section-ghost .ghost { transform: none !important; }
-  .hero .hero-main, .hero-stats { transform: none !important; }
+  .hero-scenery { transform: none !important; }
   .pill .dot { animation: none !important; }
-  .work-item:hover .work-media > svg { transform: none !important; }
   .to-top:hover svg { transform: none !important; }
   .age-orbit { animation: none !important; }   /* 页脚那颗绕圈的节点 */
   * { transition-duration: 1ms !important; }

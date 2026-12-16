@@ -1,83 +1,81 @@
-/* sections/timeline.mjs — PATH SO FAR
-   ────────────────────────────────────────────────────────────
-   与 Preloader 呼应：那边是「算法正在找路」，这边是「我已经走过的路」。
-   所以它不能做成简历式时间线，而是一条贯穿区块的 path，年份是 path 上的节点。
-
-   几何不写死在模板里：节点的 x/y 由 main.js 在运行时量出来，
-   再据此生成 SVG 的 d。这样四档断点、任何文案长度都不会错位 ——
-   写死坐标的话，改一句话路径就穿到文字上去了。 */
+/* sections/timeline.mjs — 四个阶段共用一条路线，正文直接生成。 */
 
 import { esc } from "../lib/html.mjs";
 import { ghostTitle } from "../components/ghost-title.mjs";
 import { bi } from "../lib/i18n.mjs";
 import { sectionHead } from "../components/section-head.mjs";
 
-const stop = (s) => `
-  <article class="tl-stop is-${esc(s.side)}" data-tl-stop>
-    <span class="tl-node" data-tl-node aria-hidden="true">
-      <span class="tl-node-core"></span>
+export const waypointId = (index) => `waypoint-${index + 1}`;
+
+const jumps = {
+  about: ["看看我在学什么", "See what I study"],
+  competition: ["查看竞赛记录", "Browse contest records"],
+  work: ["探索项目与评分", "Explore projects and ratings"],
+  contact: ["和我聊聊", "Get in touch"],
+};
+
+const log = (s, id) => {
+  if (!s.log) return "";
+  const jump = Object.hasOwn(jumps, s.jump) ? jumps[s.jump] : null;
+  return `<details class="tl-log" id="${id}-log" name="waypoint-notes" data-waypoint-log>
+    <summary>
+      <span class="tl-log-more"${bi("查看站点记录", "View waypoint notes")}>查看站点记录</span>
+      <span class="tl-log-less"${bi("收起站点记录", "Hide waypoint notes")}>收起站点记录</span>
+      <span class="tl-log-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="tl-log-body">
+      <p${bi(s.log, s.logEn)}>${esc(s.log)}</p>
+      ${jump ? `<a href="#${esc(s.jump)}"><span${bi(...jump)}>${esc(jump[0])}</span><span aria-hidden="true">↗</span></a>` : ""}
+    </div>
+  </details>`;
+};
+
+const stop = (s, index, { next = false, latest = false } = {}) => `
+  <li class="tl-stop${next ? " is-next" : latest ? " is-latest" : ""}" id="${waypointId(index)}" data-tl-stop>
+    <span class="tl-pin">
+      <span class="tl-node" aria-hidden="true" data-tl-node></span>
+      ${s.log ? `<button class="tl-pick" type="button" data-waypoint-pick hidden tabindex="-1" aria-expanded="false"
+        aria-controls="${waypointId(index)}-log" aria-label="${esc(next ? (s.tag ?? "NEXT") : s.year)}"></button>` : ""}
     </span>
     <div class="tl-body">
-      <span class="tl-tag">${esc(s.tag)}</span>
-      <h3 class="tl-year">${esc(s.year)}</h3>
-      ${(s.lines ?? []).map((t, j) => `<p class="tl-line"${bi(t, (s.linesEn ?? [])[j])}>${esc(t)}</p>`).join("")}
-      ${(s.keys ?? []).length
-        ? `<p class="tl-keys">${s.keys.map((k) => `<span>${esc(k)}</span>`).join("")}</p>`
+      <div class="tl-stamp" lang="en">
+        <span class="tl-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <span class="tl-tag">${next ? "OUTBOUND" : esc(s.tag)}</span>
+      </div>
+      ${next ? `<h3 class="tl-year" lang="en">${esc(s.tag ?? "NEXT")}</h3>` : `<h3 class="tl-year">${esc(s.year)}</h3>`}
+      ${next
+        ? `<p class="tl-line"${bi(s.line, s.lineEn)}>${esc(s.line ?? "")}</p>`
+        : (s.lines ?? []).map((t, j) => `<p class="tl-line"${bi(t, s.linesEn?.[j])}>${esc(t)}</p>`).join("")}
+      ${(s.miles ?? s.keys)?.length
+        ? `<ul class="tl-miles">${(s.miles ?? s.keys).map((m) => `<li lang="en">${esc(m)}</li>`).join("")}</ul>`
         : ""}
-      ${(s.miles ?? []).length
-        ? `<ul class="tl-miles">${s.miles.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`
-        : ""}
+      ${log(s, waypointId(index))}
     </div>
-  </article>`;
+  </li>`;
 
 export const timeline = ({ metrics, ctx }) => {
   const tl = metrics.timeline ?? {};
-  const stops = (tl.stops ?? []).map(stop).join("");
-  const nx = tl.next ?? {};
-
-  // 未完成的节点：不是内容卡片，而是一个位置尚未确定的 algorithm node，
-  // 路径在这里淡出。所以它不写年份，只留一个空心环 + 一句话。
-  const nextStop = `
-  <article class="tl-stop is-next is-right" data-tl-stop>
-    <span class="tl-node is-open" data-tl-node aria-hidden="true">
-      <span class="tl-node-core"></span>
-    </span>
-    <div class="tl-body">
-      <span class="tl-tag">${esc(nx.tag ?? "NEXT")}</span>
-      <p class="tl-line tl-line-next"${bi(nx.line, nx.lineEn)}>${esc(nx.line ?? "")}</p>
-    </div>
-  </article>`;
-
+  const stops = tl.stops ?? [];
+  const count = String(stops.length + 1).padStart(2, "0");
   return `
 <section id="timeline" class="section has-ghost">
   ${ghostTitle("PATH SO FAR")}
   <div class="wrap">
-    ${sectionHead({
-      num: ctx.num,
-      title: "路径",
-      titleEn: "PATH SO FAR",
-      note: tl.range ?? null,
-    })}
-
-    <p class="tl-intro reveal"${bi(tl.intro, tl.introEn)}>${esc(tl.intro ?? "")}</p>
-
-    <div class="tl-track" data-tl-track>
+    ${sectionHead({ num: ctx.num, title: "路径", titleEn: "Path so far", note: tl.range })}
+    <p class="tl-intro"${bi(tl.intro, tl.introEn)}>${esc(tl.intro ?? "")}</p>
+    <div class="tl-frame" style="--tl-columns:${stops.length + 1}">
+      <p class="tl-caption meta" lang="en" aria-hidden="true"><span>FLIGHT PATH</span><span>${count} WAYPOINTS</span></p>
+      <ol class="tl-track" role="list" data-tl-track>
+        ${stops.map((s, i) => stop(s, i, { latest: i === stops.length - 1 })).join("")}
+        ${stop(tl.next ?? {}, stops.length, { next: true })}
+      </ol>
       <svg class="tl-svg" aria-hidden="true" preserveAspectRatio="none">
-        <defs>
-          <!-- 路径末端淡出：越靠近「还没有发生」的部分越轻 -->
-          <linearGradient id="tl-fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="var(--accent)"/>
-            <stop offset="0.72" stop-color="var(--accent)"/>
-            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="tl-path" d="" stroke="url(#tl-fade)"/>
+        <path class="tl-trail"/>
+        <path class="tl-path" d=""/>
+        <path class="tl-future"/>
+        <path class="tl-signal" pathLength="1"/>
       </svg>
-      ${stops}
-      ${nextStop}
     </div>
-
-    <p class="tl-cta" data-tl-cta>${esc(nx.cta ?? "PATH CONTINUES")} <span aria-hidden="true">→</span></p>
   </div>
 </section>`;
 };

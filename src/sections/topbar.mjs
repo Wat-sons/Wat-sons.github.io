@@ -17,7 +17,7 @@ import { esc } from "../lib/html.mjs";
 
 export const topbar = ({ profile, year }) => {
   const links = (profile.nav ?? [])
-    .map((n, i) => `<a href="#${esc(n.id)}"><span class="idx">${String(i + 1).padStart(2, "0")}</span>${esc(n.label)}</a>`)
+    .map((n, i) => `<a href="#${esc(n.id)}" lang="en"><span class="idx" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>${esc(n.label)}</a>`)
     .join("");
 
   return `
@@ -25,23 +25,31 @@ export const topbar = ({ profile, year }) => {
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#top">
-      <img class="brand-avatar" src="assets/avatar/avatar-navbar.webp" alt="quchen"
+      <img class="brand-avatar" src="assets/avatar/avatar-navbar.webp" alt=""
            width="32" height="32" decoding="async">
       <span class="brand-name">${esc(profile.handle)}</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="章节导航">${links}</nav>
+    <nav class="nav" id="nav" aria-label="章节导航" data-zh-label="章节导航" data-en-label="Section navigation">${links}</nav>
 
     <div class="topbar-tail">
+      <button class="site-find-trigger" type="button" data-site-find-open hidden aria-haspopup="dialog"
+        aria-controls="site-find" aria-expanded="false" aria-label="快速跳转" data-zh-label="快速跳转" data-en-label="Quick jump"
+        title="快速跳转 · Ctrl K" data-zh-title="快速跳转" data-en-title="Quick jump">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="4.75"/><path d="m12.1 12.1 4.3 4.3"/>
+        </svg>
+        <kbd aria-hidden="true" data-site-find-key>Ctrl K</kbd>
+      </button>
       <!-- 语言切换：只切「内容层」，品牌层的导航 / 区块标题 / 阶段标签两边都不变。
            中 / EN 各自是个独立按钮（不是一个开关），因为将来可能加更多语言。 -->
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="语言" data-zh-label="语言" data-en-label="Language">
         <button type="button" class="lang-btn is-on" data-lang-btn="zh" lang="zh" aria-pressed="true">中</button>
         <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
       </div>
       <span class="year-tag">[${esc(year)}]</span>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换到亮色主题">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="亮色主题">
         <!-- 图标显示的是「点了会切到哪一边」：暗色下显示太阳，亮色下显示月亮 -->
         <svg class="ti ti-sun" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"
              stroke-width="1.4" stroke-linecap="round">

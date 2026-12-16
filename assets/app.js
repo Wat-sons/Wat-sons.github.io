@@ -30,65 +30,196 @@
     nodes.forEach(function (n) { io.observe(n); });
   }
 
-  /* --------------------------------------------------------- 数字滚动 */
-  function setupCounters() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-to]"));
-    if (!nodes.length) return;
-
-    function finish(el, raw) {
-      el.textContent = raw;
-      // 单位 <small> 不参与计数，重新挂回去
-      if (el.dataset.unit) {
-        var s = document.createElement("small");
-        s.textContent = el.dataset.unit;
-        el.appendChild(s);
-      }
-    }
-
-    function run(el) {
-      var raw = el.dataset.to;
-      var to = Number(raw);
-      if (!isFinite(to)) { finish(el, raw); return; }
-      if (reduce) { finish(el, to.toLocaleString("en-US")); return; }
-
-      var dur = 1100, t0 = null, done = false;
-      function step(ts) {
-        if (done) return;
-        if (t0 === null) t0 = ts;
-        var k = Math.min(1, (ts - t0) / dur);
-        var eased = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(to * eased).toLocaleString("en-US");
-        if (el.dataset.unit) {
-          var s = document.createElement("small");
-          s.textContent = el.dataset.unit;
-          el.appendChild(s);
-        }
-        if (k < 1) requestAnimationFrame(step);
-        else { done = true; finish(el, to.toLocaleString("en-US")); }
-      }
-      requestAnimationFrame(step);
-      // 兜底：标签页被挂起 / rAF 被节流时，也必须落到终值
-      setTimeout(function () { if (!done) { done = true; finish(el, to.toLocaleString("en-US")); } }, 1600);
-    }
-
-    if (!("IntersectionObserver" in window)) { nodes.forEach(run); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+  /* 奖项的年份和搜索条件可以叠加，静态列表仍是默认界面。 */
+  function setupAwardFilters() {
+    var panel = document.querySelector("[data-award-panel]");
+    if (!panel) return;
+    var buttons = Array.from(panel.querySelectorAll("[data-award-filter]"));
+    var list = panel.querySelector(".award-list");
+    var sort = panel.querySelector("[data-award-sort]");
+    var query = panel.querySelector("input[type=search]");
+    var rows = Array.from(panel.querySelectorAll("[data-award-year]"));
+    var counter = panel.querySelector("[data-award-count]");
+    var empty = panel.querySelector("[data-award-empty]");
+    var year = "all";
+    var normalize = function (t) {
+      return t.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+    };
+    var records = rows.map(function (row) {
+      var labels = Array.from(row.querySelectorAll("[data-en]")).map(function (label) {
+        return label.dataset.en + " " + label.dataset.zh;
       });
-    }, { threshold: 0.5 });
-    nodes.forEach(function (n) { io.observe(n); });
+      return { row: row, year: row.dataset.awardYear, date: row.querySelector("time").dateTime, text: normalize(row.textContent + " " + labels.join(" ")) };
+    });
+    var newest = records.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+    sort.addEventListener("click", function () {
+      var latestFirst = sort.getAttribute("aria-pressed") !== "true";
+      sort.setAttribute("aria-pressed", String(latestFirst));
+      list.append.apply(list, (latestFirst ? newest : records).map(function (record) { return record.row; }));
+    });
+
+    function update() {
+      var terms = normalize(query.value).split(" ").filter(Boolean);
+      var shown = 0;
+      records.forEach(function (record) {
+        var match = (year === "all" || record.year === year)
+          && terms.every(function (term) { return record.text.includes(term); });
+        record.row.hidden = !match;
+        if (match) shown++;
+      });
+      buttons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.dataset.awardFilter === year));
+      });
+      counter.textContent = langIsEn()
+        ? shown + " of " + rows.length + " records"
+        : "显示 " + shown + " / " + rows.length + " 条记录";
+      empty.hidden = shown > 0;
+    }
+
+    panel.querySelector("[data-award-controls]").hidden = false;
+    counter.hidden = false;
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () { year = button.dataset.awardFilter; update(); });
+    });
+    panel.querySelector("[data-award-reset]").addEventListener("click", function () {
+      year = "all";
+      query.value = "";
+      query.focus();
+      update();
+    });
+    query.addEventListener("input", update);
+    document.addEventListener("langchange", update);
+    window.addEventListener("pageshow", update);
+    update();
+  }
+
+  function setupRatingInspector(figure) {
+    var chart = figure.querySelector(".chart");
+    var panel = figure.querySelector("[data-rating-inspector]");
+    var cursor = figure.querySelector("[data-rating-cursor]");
+    var dot = cursor.querySelector("[data-rating-dot]");
+    var guide = cursor.querySelector("[data-rating-guide]");
+    var range = panel.querySelector("[data-rating-range]");
+    var date = panel.querySelector("[data-rating-date]");
+    var handle = panel.querySelector("[data-rating-inspector-handle]");
+    var score = panel.querySelector("[data-rating-value]");
+    var delta = panel.querySelector("[data-rating-delta]");
+    var bounds = chart.dataset.plotBounds.split(" ").map(Number);
+    var all = Array.from(figure.querySelectorAll("[data-rating-rounds]")).flatMap(function (group) {
+      return JSON.parse(group.dataset.ratingRounds).map(function (round, i, rounds) {
+        return { at: round[0], rating: round[1], x: round[2], y: round[3],
+          change: i ? round[1] - rounds[i - 1][1] : null,
+          series: group.dataset.ratingSeries, handle: group.dataset.ratingHandle };
+      });
+    }).sort(function (a, b) { return a.at - b.at; });
+    var enFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
+    var zhFormat = new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeZone: "UTC" });
+    var records = all;
+    var current = null;
+
+    function read(i) {
+      var point = records[i];
+      if (!point) return;
+      current = point;
+      var formatted = (langIsEn() ? enFormat : zhFormat).format(point.at);
+      var direction = point.change === null || point.change === 0 ? "" : point.change > 0 ? "+" : "−";
+      var change = point.change === null ? "" : direction + Math.abs(point.change);
+      var account = "@" + point.handle;
+      date.textContent = formatted;
+      date.dateTime = new Date(point.at).toISOString().slice(0, 10);
+      handle.textContent = account;
+      score.textContent = String(point.rating);
+      delta.hidden = point.change === null;
+      delta.dataset.direction = direction === "+" ? "up" : direction === "−" ? "down" : "flat";
+      delta.textContent = change;
+      range.value = i;
+      range.setAttribute("aria-valuetext", [account, formatted, String(point.rating), change].filter(Boolean).join(", "));
+      guide.setAttribute("d", "M " + point.x + " " + bounds[2] + " V " + bounds[3]);
+      dot.setAttribute("cx", point.x);
+      dot.setAttribute("cy", point.y);
+      cursor.dataset.series = point.series;
+      cursor.removeAttribute("visibility");
+    }
+
+    function restrict(series) {
+      records = series === null ? all : all.filter(function (p) { return p.series === series; });
+      if (!records.length) records = all;
+      range.max = records.length - 1;
+      var closest = records.length - 1;
+      if (current) {
+        var exact = records.indexOf(current);
+        if (exact >= 0) closest = exact;
+        else {
+          for (var i = 0; i < records.length; i++) {
+            if (Math.abs(records[i].at - current.at) < Math.abs(records[closest].at - current.at)) closest = i;
+          }
+        }
+      }
+      read(closest);
+    }
+
+    function inspect(clientX, clientY) {
+      var transform = chart.getScreenCTM();
+      if (!transform) return;
+      var position = chart.createSVGPoint();
+      position.x = clientX;
+      position.y = clientY;
+      position = position.matrixTransform(transform.inverse());
+      if (position.x < bounds[0] - 8 || position.x > bounds[1] + 8
+        || position.y < bounds[2] - 8 || position.y > bounds[3] + 8) return;
+      var closest = 0, best = Infinity;
+      records.forEach(function (p, i) {
+        var distance = Math.pow(p.x - position.x, 2) + Math.pow(p.y - position.y, 2) * .8;
+        if (distance < best) { closest = i; best = distance; }
+      });
+      if (records[closest] !== current) read(closest);
+    }
+    var raf = 0, mouseX = 0, mouseY = 0;
+    chart.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; inspect(mouseX, mouseY); });
+    }, { passive: true });
+    chart.addEventListener("click", function (event) { inspect(event.clientX, event.clientY); });
+    range.addEventListener("input", function () { read(range.valueAsNumber); });
+    document.addEventListener("langchange", function () { read(range.valueAsNumber); });
+    panel.hidden = false;
+    chart.classList.add("is-explorable");
+    restrict(null);
+    return restrict;
+  }
+
+  function setupRating() {
+    var figure = document.querySelector("[data-rating]");
+    if (!figure) return;
+    var inspect = setupRatingInspector(figure);
+    var controls = figure.querySelector("[data-rating-controls]");
+    if (!controls) return;
+    var buttons = Array.from(controls.querySelectorAll("[data-rating-choice]"));
+    var series = figure.querySelectorAll("[data-rating-series]");
+    var selected = null;
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var key = button.dataset.ratingChoice;
+        selected = selected === key ? null : key;
+        buttons.forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other.dataset.ratingChoice === selected));
+        });
+        series.forEach(function (line) {
+          line.classList.toggle("is-muted", selected !== null && line.dataset.ratingSeries !== selected);
+        });
+        inspect(selected);
+      });
+    });
+    controls.hidden = false;
   }
 
   /* --------------------------------------------- L2 滚动：进度条 + 视差 */
-  /* 挂在同一个 rAF 帧里的滚动回调。setupPath 会把自己的绘制函数推进来，
-     这样整站只有一个滚动循环，不会各写各的 listener。 */
-  var scrollFns = [];
-
   function setupScroll() {
     var bar = document.querySelector(".scroll-progress");
     var ghosts = Array.prototype.slice.call(document.querySelectorAll(".section-ghost .ghost"));
-    var scenery = document.querySelector(".hero-scenery");
     var ticking = false;
 
     function frame() {
@@ -97,13 +228,6 @@
       var max = doc.scrollHeight - window.innerHeight;
 
       if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
-
-      // 首屏插画随滚动缓慢下移（幅度刻意做小，只够让人察觉"它在那儿"）
-      if (scenery && !reduce && y < window.innerHeight * 1.2) {
-        scenery.style.setProperty("--sc-sy", (y * 0.10).toFixed(1) + "px");
-      }
-
-      for (var k = 0; k < scrollFns.length; k++) scrollFns[k]();
 
       if (!reduce) {
         for (var i = 0; i < ghosts.length; i++) {
@@ -147,34 +271,231 @@
         var r = sections[i].getBoundingClientRect();
         if (r.top <= mid) active = i;
       }
-      links.forEach(function (a, i) { a.classList.toggle("is-active", i === active); });
+      links.forEach(function (a, i) {
+        a.classList.toggle("is-active", i === active);
+        if (i === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
     }
     function onScroll() {
       if (!ticking) { ticking = true; requestAnimationFrame(frame); }
     }
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     frame();
   }
 
-  /* ------------------------------------------------------- 移动端抽屉 */
+  /* 移动菜单管理焦点，关闭后返回入口或跳到目标区块。 */
   function setupDrawer() {
     var toggle = document.querySelector(".nav-toggle");
     var nav = document.querySelector(".nav");
     if (!toggle || !nav) return;
+    var small = matchMedia("(max-width: 860px)");
+    var links = Array.from(nav.querySelectorAll("a"));
+    var background = document.querySelectorAll("main, .footer, .skip-link, .brand, .theme-toggle, .lang, [data-site-find-open]");
+    var open = false;
 
-    function setOpen(open) {
-      document.body.classList.toggle("nav-open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    function label() {
+      toggle.setAttribute("aria-label", langIsEn()
+        ? (open ? "Close navigation" : "Open navigation")
+        : (open ? "关闭导航" : "打开导航"));
     }
-    toggle.addEventListener("click", function () {
-      setOpen(!document.body.classList.contains("nav-open"));
-    });
+    function setOpen(next, returnFocus) {
+      if (open === next) return;
+      open = next;
+      document.body.classList.toggle("nav-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.inert = small.matches && !open;
+      background.forEach(function (el) { el.inert = open; });
+      label();
+      if (open && links[0]) links[0].focus({ preventScroll: true });
+      if (!open && returnFocus) toggle.focus({ preventScroll: true });
+    }
+    function resize() {
+      if (!small.matches && open) setOpen(false);
+      nav.inert = small.matches && !open;
+    }
+    if (small.addEventListener) small.addEventListener("change", resize);
+    else small.addListener(resize);
+    resize();
+    label();
+    document.addEventListener("langchange", label);
+    toggle.addEventListener("click", function () { setOpen(!open, true); });
     nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setOpen(false);
+      var link = e.target.closest("a");
+      if (!open || !link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      setOpen(false);
+      var target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
+      if (!open) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false, true);
+      }
+      if (e.key !== "Tab" || !links.length) return;
+      var first = links[0], last = links[links.length - 1], active = document.activeElement;
+      if ((active === first && e.shiftKey) || (active === last && !e.shiftKey)) {
+        e.preventDefault();
+        toggle.focus();
+      } else if (active === toggle) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     });
+  }
+
+  function setupWaypoints() {
+    var stops = Array.from(document.querySelectorAll("[data-tl-stop]"));
+    stops.forEach(function (stop) {
+      var pick = stop.querySelector("[data-waypoint-pick]");
+      var log = stop.querySelector("[data-waypoint-log]");
+      if (!pick || !log) return;
+      var summary = log.querySelector("summary");
+      pick.hidden = false;
+      function sync() { pick.setAttribute("aria-expanded", String(log.open)); }
+      log.addEventListener("toggle", sync);
+      pick.addEventListener("click", function () {
+        log.open = !log.open;
+        sync();
+        summary.focus({ preventScroll: true });
+        var position = summary.getBoundingClientRect();
+        if (log.open && position.bottom > innerHeight - 20) summary.scrollIntoView({ block: "center" });
+      });
+      sync();
+    });
+    function openHash() {
+      var id = location.hash.slice(1);
+      if (!id.startsWith("waypoint-")) return;
+      var stop = document.getElementById(id);
+      var note = stop && stop.querySelector("[data-waypoint-log]");
+      if (note) note.open = true;
+    }
+    addEventListener("hashchange", openHash);
+    openHash();
+  }
+
+  function setupSiteFind() {
+    var dialog = document.querySelector("[data-site-find]");
+    var trigger = document.querySelector("[data-site-find-open]");
+    if (!dialog || !trigger || typeof dialog.showModal !== "function") return;
+    var input = dialog.querySelector("[data-site-find-input]");
+    var list = dialog.querySelector("[role=listbox]");
+    var status = dialog.querySelector("[data-site-find-count]");
+    var empty = dialog.querySelector("[data-site-find-empty]");
+    var apple = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform || "");
+    var shortcut = apple ? "⌘ K" : "Ctrl K";
+    var results = [], active = -1, returnTo = null, backdropDown = false;
+    var normalize = function (value) { return value.normalize("NFKC").toLowerCase().trim(); };
+    var options = Array.from(list.querySelectorAll("[data-find-target]")).map(function (option) {
+      return { option: option, text: normalize(option.dataset.findText) };
+    });
+
+    function updateTip() {
+      trigger.title = (langIsEn() ? "Quick jump" : "快速跳转") + " · " + shortcut;
+    }
+    function highlight(index, scroll) {
+      active = index;
+      var row = index < 0 ? null : results[index];
+      options.forEach(function (item) { item.option.setAttribute("aria-selected", String(item === row)); });
+      if (!row) { input.removeAttribute("aria-activedescendant"); return; }
+      input.setAttribute("aria-activedescendant", row.option.id);
+      if (!scroll) return;
+      var viewport = list.getBoundingClientRect();
+      var target = row.option.getBoundingClientRect();
+      if (target.top < viewport.top) list.scrollTop += target.top - viewport.top;
+      else if (target.bottom > viewport.bottom) list.scrollTop += target.bottom - viewport.bottom;
+    }
+    function filter() {
+      var terms = normalize(input.value).split(/\s+/).filter(Boolean);
+      results = options.filter(function (item) {
+        var match = terms.every(function (term) { return item.text.includes(term); });
+        item.option.hidden = !match;
+        return match;
+      });
+      list.hidden = !results.length;
+      empty.hidden = !!results.length;
+      input.setAttribute("aria-expanded", String(!!results.length));
+      status.textContent = langIsEn()
+        ? results.length + (results.length === 1 ? " result" : " results")
+        : results.length + " 个结果";
+      list.scrollTop = 0;
+      highlight(results.length ? 0 : -1, false);
+    }
+    function open() {
+      if (doc.classList.contains("is-booting") || document.body.classList.contains("nav-open")) return;
+      if (!dialog.open) {
+        returnTo = document.activeElement;
+        input.value = "";
+        filter();
+        dialog.showModal();
+        trigger.setAttribute("aria-expanded", "true");
+      }
+      input.focus();
+    }
+    function choose(option) {
+      var target = option && document.getElementById(option.dataset.findTarget);
+      if (!target) return;
+      returnTo = null;
+      dialog.close();
+      var waypoint = target.matches("[data-tl-stop]");
+      var note = waypoint && target.querySelector("[data-waypoint-log]");
+      var anchor = waypoint ? target.querySelector(".tl-body") : target;
+      if (note) note.open = true;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      if (location.hash.slice(1) !== target.id) {
+        try { history.pushState(null, "", "#" + target.id); }
+        catch (_) { location.hash = target.id; }
+      }
+      // 等弹窗解锁页面和站点展开后的布局一并生效，再对齐实际内容。
+      requestAnimationFrame(function () {
+        anchor.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    }
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", function (event) {
+      if (event.isComposing || event.keyCode === 229) return;
+      if ((event.key === "ArrowDown" || event.key === "ArrowUp") && results.length) {
+        event.preventDefault();
+        highlight((active + (event.key === "ArrowDown" ? 1 : results.length - 1)) % results.length, true);
+      } else if (event.key === "Enter" && active >= 0) {
+        event.preventDefault();
+        choose(results[active].option);
+      }
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    list.addEventListener("click", function (event) { choose(event.target.closest("[data-find-target]")); });
+    dialog.querySelector("[data-site-find-close]").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("pointerdown", function (event) { backdropDown = event.target === dialog; });
+    dialog.addEventListener("click", function (event) { if (backdropDown && event.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () {
+      trigger.setAttribute("aria-expanded", "false");
+      if (returnTo instanceof HTMLElement && returnTo !== document.body) returnTo.focus({ preventScroll: true });
+      returnTo = null;
+    });
+    document.addEventListener("langchange", function () { updateTip(); if (dialog.open) filter(); });
+    document.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey
+        || !(apple ? event.metaKey : event.ctrlKey) || event.key.toLowerCase() !== "k"
+        || doc.classList.contains("is-booting") || document.body.classList.contains("nav-open")) return;
+      event.preventDefault();
+      open();
+    });
+    trigger.querySelector("[data-site-find-key]").textContent = shortcut;
+    trigger.setAttribute("aria-keyshortcuts", apple ? "Meta+K" : "Control+K");
+    trigger.addEventListener("click", open);
+    trigger.hidden = false;
+    updateTip();
   }
 
   /* --------------------------------------------------- L4 鼠标微视差 */
@@ -184,14 +505,13 @@
     if (!hero || !window.matchMedia("(pointer: fine)").matches) return;
     var raf = 0, tx = 0, ty = 0;
 
-    window.addEventListener("pointermove", function (e) {
-      tx = (e.clientX / window.innerWidth - 0.5) * 2;
-      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    hero.addEventListener("pointermove", function (e) {
+      var box = hero.getBoundingClientRect();
+      tx = (e.clientX - box.left) / box.width * 2 - 1;
+      ty = (e.clientY - box.top) / box.height * 2 - 1;
       if (raf) return;
       raf = requestAnimationFrame(function () {
         raf = 0;
-        hero.style.setProperty("--mx", tx.toFixed(3));
-        hero.style.setProperty("--my", ty.toFixed(3));
         // 夜景插画反向微移：鼠标往右，插画往左，营造景深。幅度只有 ±7px，
         // 目标是"说不上来哪里动了，但感觉画面是活的"。
         hero.style.setProperty("--sc-x", (-tx * 7).toFixed(1) + "px");
@@ -215,6 +535,14 @@
     // 不是 document。这里要用真正的 document，别再写 doc.documentElement。
     var root = document.documentElement;
     if (!pl || !root.classList.contains("is-booting")) return;
+    if (performance.now() > 1100) {
+      root.classList.remove("is-booting");
+      return;
+    }
+    // 键盘或触屏输入可以继续访问页面，无需等待动画结束。
+    window.addEventListener("keydown", skip, { once: true, capture: true });
+    window.addEventListener("pointerdown", skip, { once: true, capture: true });
+    function skip() { finish(); }
 
     var stage = pl.querySelector(".pl-stage");
     var swarm = pl.querySelector(".pl-swarm");
@@ -401,6 +729,9 @@
        不需要手动删 DOM，也不需要清 CSS 动画。 */
     function finish() {
       cleanup();
+      window.removeEventListener("keydown", skip, true);
+      window.removeEventListener("pointerdown", skip, true);
+      try { sessionStorage.setItem("intro-seen", "1"); } catch (e) {}
       measure();                       // 再量一次，防止中途改过窗口尺寸
       root.classList.remove("is-booting");
       root.classList.add("is-ready");
@@ -460,92 +791,68 @@
     }
   }
 
-  /* ═══════════════ Timeline — PATH SO FAR ═══════════════
-     与 Preloader 同一种语言：那边是算法正在找路，这边是我走过的路。
-     路径的 d 是**运行时量出来的** —— 每个节点的实际坐标连成一条平滑曲线，
-     所以四档断点、任何文案长度都不会让路径穿到文字上。
-     滚动联动：路径的绘制进度绑定在轨道穿过视口的进度上，
-     画到哪个节点，那个节点的内容才淡入。 */
+  /* 按实际节点位置绘制已走路线、后续航线，以及一次驶过的光点。 */
   function setupPath() {
     var track = document.querySelector("[data-tl-track]");
     if (!track) return;
-    var svg = track.querySelector(".tl-svg");
-    var path = track.querySelector(".tl-path");
-    var stops = Array.prototype.slice.call(track.querySelectorAll("[data-tl-stop]"));
-    var cta = document.querySelector("[data-tl-cta]");
-    if (!svg || !path || !stops.length) return;
+    var frame = track.closest(".tl-frame");
+    var svg = frame.querySelector(".tl-svg");
+    var path = svg.querySelector(".tl-path");
+    var trail = svg.querySelector(".tl-trail");
+    var future = svg.querySelector(".tl-future");
+    var signal = svg.querySelector(".tl-signal");
+    var nodes = Array.from(track.querySelectorAll("[data-tl-node]"));
+    if (nodes.length < 2) return;
 
-    var L = 0;
-    var tipY = 0;
-
-    function build() {
-      var box = track.getBoundingClientRect();
+    var raf = 0;
+    function snap(n) { return Math.round(n * 10) / 10; }
+    function paint() {
+      raf = 0;
+      var box = svg.getBoundingClientRect();
       if (!box.width || !box.height) return;
-      // viewBox 用实测像素，1:1 映射，stroke-width 就是 px，不会被缩放
-      svg.setAttribute("viewBox", "0 0 " + box.width.toFixed(0) + " " + box.height.toFixed(0));
-
-      var pts = stops.map(function (s) {
-        var n = s.querySelector("[data-tl-node]");
-        var r = n.getBoundingClientRect();
-        var cy = r.top - box.top + r.height / 2;
-        s._tlY = cy;                                    // 供绘制时判断"画到哪了"
-        return { x: r.left - box.left + r.width / 2, y: cy };
+      frame.dataset.routeReady = "";
+      var points = nodes.map(function (node) {
+        var r = node.getBoundingClientRect();
+        return [snap(r.left - box.left + r.width / 2), snap(r.top - box.top + r.height / 2)];
       });
-
-      var d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
-      for (var i = 1; i < pts.length; i++) {
-        var a = pts[i - 1], b = pts[i], dy = b.y - a.y;
-        // 两段控制点各占一半竖直距离 —— 得到平滑的 S 形，不是折线
-        d += " C " + a.x.toFixed(1) + " " + (a.y + dy * 0.45).toFixed(1)
-           + ", " + b.x.toFixed(1) + " " + (b.y - dy * 0.45).toFixed(1)
-           + ", " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+      var vertical = getComputedStyle(frame).getPropertyValue("--tl-flow").trim() === "vertical";
+      function segment(a, b) {
+        if (vertical) return " L " + b.join(" ");
+        var mid = snap((a[0] + b[0]) / 2);
+        return " C " + [mid, a[1], mid, b[1], b[0], b[1]].join(" ");
       }
-      // 尾巴：从最后一个节点继续往外走，配合渐变淡出 —— 「路还在生成」
-      var t = pts[pts.length - 1];
-      d += " C " + t.x.toFixed(1) + " " + (t.y + 60).toFixed(1)
-         + ", " + (t.x + 26).toFixed(1) + " " + (t.y + 96).toFixed(1)
-         + ", " + (t.x + 62).toFixed(1) + " " + (t.y + 116).toFixed(1);
+      var last = points[points.length - 1];
+      var latest = points[points.length - 2];
+      var end = vertical
+        ? [last[0], Math.min(box.height - 6, last[1] + 49)]
+        : [snap(Math.min(box.width - 8, last[0] + (last[0] - latest[0]) * .78)),
+           snap(last[1] + (last[1] - latest[1]) * .44)];
+      var d = "M " + points[0].join(" ");
+      for (var i = 1; i < points.length - 1; i++) d += segment(points[i - 1], points[i]);
+      var onward = "M " + latest.join(" ") + segment(latest, last) + segment(last, end);
+      svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
       path.setAttribute("d", d);
-
-      try { L = path.getTotalLength(); } catch (e) { L = 0; }
-      path.style.setProperty("--tl-len", L.toFixed(1));
-      draw();
+      trail.setAttribute("d", d);
+      future.setAttribute("d", onward);
+      signal.setAttribute("d", d + segment(latest, last) + segment(last, end));
     }
-
-    function draw() {
-      if (!L) return;
-      if (reduce) {
-        path.style.strokeDashoffset = 0;
-        for (var j = 0; j < stops.length; j++) stops[j].classList.add("is-reached");
-        if (cta) cta.classList.add("is-in");
-        return;
-      }
-      var box = track.getBoundingClientRect();
-      var vh = window.innerHeight;
-      // 轨道顶部到达视口 88% 处为 0，轨道底部到达 42% 处为 1
-      var p = (vh * 0.88 - box.top) / (box.height + vh * 0.46);
-      p = p < 0 ? 0 : (p > 1 ? 1 : p);
-
-      var drawn = L * p;
-      path.style.strokeDashoffset = (L - drawn).toFixed(1);
-
-      // 画笔尖端到哪，哪个节点才亮 —— 用真实曲线长度定位，不是按 y 估算
-      try { tipY = path.getPointAtLength(drawn).y; } catch (e) { tipY = 0; }
-      for (var i = 0; i < stops.length; i++) {
-        if (!stops[i]._tlY && stops[i]._tlY !== 0) continue;
-        stops[i].classList.toggle("is-reached", tipY >= stops[i]._tlY - 3);
-      }
-      if (cta) cta.classList.toggle("is-in", p > 0.9);
+    if (!reduce && "IntersectionObserver" in window) {
+      var arrival = new IntersectionObserver(function (entries) {
+        if (entries[0].intersectionRatio < .7) return;
+        frame.dataset.routePlay = "";
+        arrival.disconnect();
+      }, { rootMargin: "0px 0px -8%", threshold: .7 });
+      arrival.observe(nodes[0]);
     }
-
-    scrollFns.push(draw);
-    // resize 会改变所有节点的坐标，必须重算几何
-    var rt = 0;
-    window.addEventListener("resize", function () {
-      clearTimeout(rt);
-      rt = setTimeout(build, 180);
-    }, { passive: true });
-    build();
+    function schedule() { if (!raf) raf = requestAnimationFrame(paint); }
+    if ("ResizeObserver" in window) {
+      var observer = new ResizeObserver(schedule);
+      observer.observe(frame);
+      nodes.forEach(function (node) { observer.observe(node.parentElement); });
+    }
+    document.addEventListener("langchange", schedule);
+    window.addEventListener("resize", schedule, { passive: true });
+    paint();
   }
 
   /* ═══════════════ 主题切换 ═══════════════
@@ -560,6 +867,11 @@
     var meta = document.querySelector("#meta-theme-color");
     var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
     var SWATCH = { dark: "#17191E", light: "#F5F5F2" };
+    function label() {
+      if (btn) btn.setAttribute("aria-label", langIsEn() ? "Light theme" : "亮色主题");
+    }
+    document.addEventListener("langchange", label);
+    label();
     var animTimer = 0;
 
     function savedTheme() {
@@ -571,7 +883,6 @@
       if (meta) meta.setAttribute("content", SWATCH[theme] || SWATCH.dark);
       if (btn) {
         btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
-        btn.setAttribute("aria-label", theme === "light" ? "切换到暗色主题" : "切换到亮色主题");
       }
       // 只在切换的那一刻挂过渡类。常驻的话，页面里其它属性的变化也会被拖慢。
       if (animate && !reduce) {
@@ -620,7 +931,9 @@
     var root = document.documentElement;
     var btns = document.querySelectorAll("[data-lang-btn]");
     var nodes = document.querySelectorAll("[data-en]");
-    var titles = document.querySelectorAll("[data-en-title]");
+    var attrs = ["title", "label", "placeholder"].map(function (key) {
+      return [key, document.querySelectorAll("[data-en-" + key + "]")];
+    });
     var htmls = document.querySelectorAll("[data-en-html]");
     var fadeTimer = 0;
 
@@ -636,14 +949,17 @@
         }
         if (textNodes.length) textNodes[0].nodeValue = next;
         else n.textContent = next;
+        n.setAttribute("lang", isEn ? "en" : "zh-CN");
       });
       // 内容里本来带标签的（about 的 |高亮|）：换 innerHTML。
       // 两边的 HTML 都是构建期我们自己生成的，不含用户输入。
       Array.prototype.forEach.call(htmls, function (n) {
         n.innerHTML = isEn ? n.getAttribute("data-en-html") : n.getAttribute("data-zh-html");
+        n.setAttribute("lang", isEn ? "en" : "zh-CN");
       });
-      Array.prototype.forEach.call(titles, function (n) {
-        n.setAttribute("title", isEn ? n.getAttribute("data-en-title") : n.getAttribute("data-zh-title"));
+      attrs.forEach(function (entry) {
+        var key = entry[0], name = key === "label" ? "aria-label" : key;
+        entry[1].forEach(function (n) { n.setAttribute(name, n.getAttribute("data-" + lang + "-" + key)); });
       });
       Array.prototype.forEach.call(btns, function (b) {
         var on = b.getAttribute("data-lang-btn") === lang;
@@ -739,19 +1055,24 @@
     // 组件卸载 / 页面离开：清掉定时器
     // 语言切换后单位要跟着换（天 / days）
     document.addEventListener("langchange", render);
+    window.addEventListener("pageshow", function () {
+      if (!document.hidden) { render(); start(); }
+    });
     window.addEventListener("pagehide", stop);
-    window.addEventListener("beforeunload", stop);
   }
 
   /* ------------------------------------------------------------------ */
   setupReveal();
-  setupCounters();
   setupScroll();
   setupPath();
   setupTheme();
   setupLang();
+  setupAwardFilters();
+  setupRating();
   setupTopbar();
   setupDrawer();
+  setupWaypoints();
+  setupSiteFind();
   setupSiteAge();
   setupPointer();
 

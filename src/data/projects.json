@@ -1,5 +1,5 @@
 {
-  "_comment": "Selected Work。只放能确认的真实项目 —— 不编造。加项目：往 items 里加一条即可，有 visual 的自动交替左右布局。visual 取值见 src/lib/visuals.mjs：rating / none。没有能一眼读懂的图就用 none，宁可留白也别摆一张说不清的东西。",
+  "_comment": "Selected Work。加项目时往 items 加一条。visual 支持 rating 和 none。",
   "updatedAt": "2026-10-01",
   "items": [
     {
@@ -8,7 +8,7 @@
       "year": "2026",
       "title": "Data-Driven Homepage",
       "titleCn": "数据驱动个人主页",
-      "desc": "这个站本身。所有内容来自 src/data/*.json 单一事实来源，构建脚本产出纯静态 HTML —— 线上零运行时依赖、零 CDN、零字体外链，整站只有三个文件。内建发布前隐私闸门：任何可能泄露个人信息的内容都会直接阻断推送。另有单文件导出，离线双击即可打开。",
+      "desc": "当前这座个人站。项目、奖项和评分记录由结构化数据生成静态页面，部署前自动检查隐私内容。支持导出为单个 HTML 文件，断网时也能浏览。",
       "tags": [
         "Static Site",
         "Zero Dependency",
@@ -18,16 +18,18 @@
         {
           "label": "访问",
           "url": "https://wat-sons.github.io/",
-          "ico": "site"
+          "ico": "site",
+          "labelEn": "Live site"
         },
         {
           "label": "源码",
           "url": "https://github.com/Wat-sons/Wat-sons.github.io",
-          "ico": "code"
+          "ico": "code",
+          "labelEn": "Source code"
         }
       ],
       "visual": "none",
-      "descEn": "This site itself. Everything comes from a single source of truth in src/data/*.json, and a build script turns it into plain static HTML — no runtime dependencies, no CDN, no external fonts; the whole site is three files. A privacy gate runs before every publish and blocks the push outright if anything personal slips in. There's also a single-file export you can open offline with a double-click."
+      "descEn": "This portfolio generates static pages from structured project, award, and rating data. A privacy check runs before publication. The site can also be exported as a single HTML file for offline reading."
     },
     {
       "id": "competitive-programming",
@@ -35,7 +37,7 @@
       "year": "2024 —",
       "title": "Competitive Programming",
       "titleCn": "算法竞赛训练体系",
-      "desc": "两年 ACM 赛制训练：Codeforces 两个账号累计 67 场 rated、2749 次提交，横跨在线赛与线下全国邀请赛。主语言 C++，主攻图论、动态规划与数据结构。右边的曲线是这两个账号的真实 rating 变化。",
+      "desc": "以 C++ 参加线上算法赛和线下邀请赛，重点训练图论、动态规划与数据结构。图表记录了两个 Codeforces 账号的公开评分变化。",
       "tags": [
         "C++",
         "Algorithms",
@@ -55,7 +57,7 @@
         }
       ],
       "visual": "rating",
-      "descEn": "Two years of ACM-style training: 67 rated contests and 2,749 submissions across two Codeforces accounts, spanning online rounds and offline national invitationals. C++ is my main language; I focus on graph theory, dynamic programming and data structures. The curve on the right is the real rating history of both accounts."
+      "descEn": "I compete in online rounds and on-site invitationals using C++, with a focus on graph theory, dynamic programming, and data structures. The chart shows the public rating history of both Codeforces accounts."
     }
   ]
 }

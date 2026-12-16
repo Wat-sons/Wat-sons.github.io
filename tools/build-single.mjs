@@ -23,7 +23,10 @@ const OUT = resolve(outArg || join(ROOT, 'dist', 'quchen-homepage.html'));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 /** 内联进 <script>/<style> 时，必须打断可能提前闭合标签的序列 */
 const safeForInline = (s) => s.replace(/<\/(script|style)/gi, '<\\/$1');
-const dataUri = (buf, mime) => `data:${mime};base64,${buf.toString('base64')}`;
+const dataUri = (buf, mime) => {
+  if (!Buffer.isBuffer(buf)) throw new TypeError('内联资源必须以 Buffer 读取');
+  return `data:${mime};base64,${buf.toString('base64')}`;
+};
 
 if (!existsSync(join(ROOT, 'index.html'))) {
   console.error('没有 index.html，先跑 `npm run build`。');
@@ -83,15 +86,10 @@ html = html.replace(
     html = html.replace(new RegExp(`<link rel="(?:icon|apple-touch-icon)"[^>]*${rel.replace(/[./]/g, '\\$&')}[^>]*>\\s*`), '');
   }
   // 导航头像：单文件版也要能离线显示
-  const av = read('assets/avatar/avatar-navbar.webp');
+  const av = readFileSync(join(ROOT, 'assets/avatar/avatar-navbar.webp'));
   if (!html.includes('src="assets/avatar/avatar-navbar.webp"')) throw new Error('index.html 里找不到导航头像的引用');
   html = html.replaceAll('src="assets/avatar/avatar-navbar.webp"',
     `src="${dataUri(av, 'image/webp')}"`);
-  // 首尾插画改成 CSS 背景了，两套主题各内联一份
-  for (const rel of ['orbit.webp', 'orbit-light.webp']) {
-    const buf = read(`assets/scenery/${rel}`);
-    html = html.replaceAll(`url(scenery/${rel})`, `url("${dataUri(buf, 'image/webp')}")`);
-  }
 }
 
 // 4) 外链脚本 → 内联

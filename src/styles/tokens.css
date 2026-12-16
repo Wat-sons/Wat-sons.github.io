@@ -14,7 +14,7 @@
   --bg-sunken:   #121317;
   --fg:          #F0EEE8;   /* 柔和暖白，比纯白低一点刺激 */
   --fg-dim:      #9B978F;
-  --fg-mute:     #86827B;   /* 在 #17191E 上约 4.6:1，过 WCAG AA */
+  --fg-mute:     #969189;
   --fg-ghost:    #23262D;   /* 幽灵标题：只比底色亮一点点 */
   --line:        #2A2D35;
   --line-strong: #3C404A;
@@ -50,7 +50,8 @@
   /* ---------- 字号阶梯 ---------- */
   /* 显示字 / 正文 / meta ≈ 8 : 1.3 : 1，靠比值而非绝对值制造层级 */
   --fs-display: clamp(2.75rem, 9.5vw, 8rem);      /* Hero 宣言     44 → 128px */
-  --fs-ghost:   clamp(3.5rem, 14vw, 11rem);       /* 幽灵区块标题  56 → 176px  */  --fs-h2:      clamp(1.75rem, 4.4vw, 3rem);      /* 区块标题      28 → 48px  */
+  --fs-ghost:   clamp(3.5rem, 14vw, 11rem);
+  --fs-h2:      clamp(1.75rem, 4.4vw, 3rem);
   --fs-h3:      clamp(1.25rem, 2.4vw, 1.875rem);  /* 卡片标题      20 → 30px  */
   --fs-num:     clamp(2.25rem, 6vw, 4.5rem);      /* 大数字        36 → 72px  */
   --fs-num-sm:  clamp(1.5rem, 3vw, 2.25rem);
@@ -60,8 +61,8 @@
 
   /* ---------- 空间 ---------- */
   --gutter:  clamp(1rem, 3.5vw, 2.5rem);
-  --maxw:    1440px;
-  --sec-y:   clamp(4.5rem, 13vh, 10rem);   /* 区块上下留白：全站节奏的主要来源 */
+  --maxw:    1280px;
+  --sec-y:   clamp(3.25rem, 6.75vw, 6.5rem);
   --stack:   clamp(1.25rem, 2.5vw, 2.25rem);
 
   /* ---------- 形状与运动 ---------- */
@@ -91,14 +92,14 @@
   --bg-sunken:   #EBEBE6;
   --fg:          #111111;
   --fg-dim:      #57554F;
-  --fg-mute:     #766F67;
+  --fg-mute:     #6A645C;
   --fg-ghost:    #E4E2DB;
   --line:        #DADADA;
   --line-strong: #C2C0B9;
 
-  --accent:      #5C7500;   /* 同色相压暗：在 #F5F5F2 上对比度约 4.9:1 */
+  --accent:      #566D00;
   --accent-deep: #46590A;
-  --accent-glow: rgba(92, 117, 0, 0.12);
+  --accent-glow: rgba(86, 109, 0, 0.10);
 
   --glow:        rgba(90, 110, 180, 0.07);
   --tone-gold:   #8A6A12;

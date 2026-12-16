@@ -12,7 +12,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { esc, embedJson } from "./lib/html.mjs";
+import { esc } from "./lib/html.mjs";
 import { topbar } from "./sections/topbar.mjs";
 import { hero } from "./sections/hero.mjs";
 import { preloader } from "./lib/preloader.mjs";
@@ -24,6 +24,7 @@ import { timeline } from "./sections/timeline.mjs";
 import { about } from "./sections/about.mjs";
 import { contact } from "./sections/contact.mjs";
 import { footer } from "./sections/footer.mjs";
+import { siteSearch } from "./components/site-search.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -54,7 +55,7 @@ try {
 /* ---------- 1b. 奖项统计：从 competitions.json 算，不手写 ---------- */
 // metrics.json 里带 from 的条目会在这里被填上真实数值；
 // note 里的 {total} {national} {provincial} {cert} 也会被替换。
-// 这样删/加一条奖，首屏和竞赛区的数字自动跟着变，不会脱节。
+// 这样删/加一条奖，首屏的数字会自动更新。
 const NATIONAL_LEVELS = new Set(["gold", "first", "second", "silver", "third", "bronze", "finalist"]);
 const AW = competitions.awards;
 const awardStats = {
@@ -74,7 +75,6 @@ const resolveMetric = (s) => {
   return { ...s, value, note: fill(s.note), noteEn: fill(s.noteEn) };
 };
 metrics.hero = metrics.hero.map(resolveMetric);
-metrics.competition = metrics.competition.map(resolveMetric);
 
 // profile.json 里也可以写 {total} 这类占位（目前用在 About 的 Currently 一行）。
 // 只处理文案字段，别的地方不碰。
@@ -99,12 +99,12 @@ if (profile.about?.currently) {
 const ctx = (num, note, noteEn) => ({ num, note, noteEn });
 
 const sections = [
-  work({ projects, cf, ctx: ctx("/01", "只放能确认的真实项目，没有把握的一律不写。",
-      "Only projects I can stand behind. If I am not sure about it, it does not go here.") }),
+  work({ projects, cf, ctx: ctx("/01", "个人项目与算法竞赛训练。",
+      "Personal projects and competitive programming.") }),
   competition({
-    competitions, metrics, cf,
-    ctx: ctx("/02", `${competitions.awards.length} 条记录 · 按获奖时间先后排列 · 数字均来自真实数据`,
-      `${competitions.awards.length} records, oldest first. Every number comes from real data.`),
+    competitions,
+    ctx: ctx("/02", `${competitions.awards.length} 条公开记录，可按年份或赛事检索。`,
+      `${competitions.awards.length} public records, searchable by year or contest.`),
   }),
   timeline({ metrics, ctx: ctx("/03", null) }),
   about({ profile, ctx: ctx("/04", null) }),
@@ -167,7 +167,7 @@ for (const [rel, svg] of brandFiles) {
 
 /* ---------- 3. 页面 ---------- */
 const title = `${profile.handle} — AI / Algorithms / Building`;
-const description = "Artificial Intelligence student exploring algorithms, optimization and intelligent systems.";
+const description = "quchen 的个人主页，记录人工智能项目、算法竞赛成绩与学习历程。";
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -206,50 +206,51 @@ const html = `<!doctype html>
 </script>
 <style>${criticalCss}</style>
 <link rel="stylesheet" href="assets/style.css">
-<!-- 渐进增强：只有 JS 真跑起来才隐藏待入场元素；app.js 若加载失败，2.5s 后自动解除隐藏。
-     Preloader 同理 —— is-booting 只在这里加，所以「无 JS」时它根本不会出现。
-     两道兜底：2.5s 解除入场隐藏；3.6s 无条件撤掉 Preloader（防止动画卡住盖住整页）。 -->
+<!-- 脚本加载失败时恢复静态内容，新访客的桌面开场动画也有独立超时保护。 -->
 <script>
 (function () {
   var d = document.documentElement;
   d.classList.add("js");
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  // 减少动效时仍然走一遍简化版（START → PATH FOUND → 首页），但不跑粒子
-  if (d.classList && typeof requestAnimationFrame === "function") d.classList.add("is-booting");
-  d.setAttribute("data-reduced", reduce ? "1" : "0");
+  // 桌面端每个标签页只播放一次。直接访问区块和低动效模式立即展示正文。
+  var first = false;
+  try { first = !sessionStorage.getItem("intro-seen"); } catch (e) {}
+  var eligible = !reduce && first && !location.hash && !document.hidden && !(navigator.connection && navigator.connection.saveData)
+    && window.matchMedia("(min-width: 861px) and (min-height: 640px)").matches;
+  if (eligible && typeof requestAnimationFrame === "function") d.classList.add("is-booting");
   setTimeout(function () { if (!window.__SITE_READY) d.classList.remove("js"); }, 2500);
-  setTimeout(function () { d.classList.remove("is-booting"); }, 3600);
+  if (eligible) setTimeout(function () { d.classList.remove("is-booting"); }, 2600);
 })();
 </script>
 </head>
 <body>
-<a class="skip-link" href="#work">跳到主要内容</a>
+<a class="skip-link" href="#main-content" data-zh="跳到主要内容" data-en="Skip to main content">跳到主要内容</a>
 ${preloader()}
 ${topbar({ profile, year })}
 
-<main>
+<main id="main-content" tabindex="-1">
 ${hero({ profile, metrics })}
 ${sections}
 </main>
 
 ${footer({ profile, year, accent: "var(--accent)", glyph: GLYPH })}
+${siteSearch({ profile, projects, metrics })}
 
 <noscript>
-  <div class="noscript-note">浏览器禁用了 JavaScript：全部文字内容仍可正常阅读，仅导航高亮、滚动进度与数字动画不可用。</div>
+  <div class="noscript-note">全部内容可直接阅读。启用 JavaScript 后可以切换语言与主题，并筛选奖项。</div>
 </noscript>
 
-<script id="site-data" type="application/json">${embedJson({ cf: cf?.codeforces ?? null })}</script>
 <script src="assets/app.js"></script>
 </body>
 </html>
 `;
 
-await writeFile(join(ROOT, "index.html"), html, "utf8");
+await writeFile(join(ROOT, "index.html"), html.replace(/^[\t ]+$/gm, ""), "utf8");
 
 /* ---------- 4. 样式：按固定顺序拼接 ---------- */
 const CSS_ORDER = ["tokens.css", "base.css", "typography.css", "layout.css",
-                   "sections.css", "preloader.css", "motion.css", "print.css"];
+                   "sections.css", "interactions.css", "preloader.css", "motion.css", "print.css"];
 const cssParts = [];
 for (const f of CSS_ORDER) {
   cssParts.push(`/* ==== src/styles/${f} ==== */\n` + await readFile(join(SRC, "styles", f), "utf8"));

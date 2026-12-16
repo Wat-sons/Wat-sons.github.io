@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>quchen — AI / Algorithms / Building</title>
-<meta name="description" content="Artificial Intelligence student exploring algorithms, optimization and intelligent systems.">
+<meta name="description" content="quchen 的个人主页，记录人工智能项目、算法竞赛成绩与学习历程。">
 <meta name="author" content="quchen">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#17191E" id="meta-theme-color">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="quchen — AI / Algorithms / Building">
-<meta property="og:description" content="Artificial Intelligence student exploring algorithms, optimization and intelligent systems.">
+<meta property="og:description" content="quchen 的个人主页，记录人工智能项目、算法竞赛成绩与学习历程。">
 <meta property="og:locale" content="zh_CN">
 <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
@@ -33,27 +33,28 @@
   d.setAttribute("data-lang", lang === "en" ? "en" : "zh");
 })();
 </script>
-<style>:root{--bg: #17191E;--bg-raise: #1E2027;--bg-sunken: #121317;--fg: #F0EEE8;--fg-dim: #9B978F;--fg-mute: #86827B;--fg-ghost: #23262D;--line: #2A2D35;--line-strong: #3C404A;--accent: #D8FF4A;--accent-deep: #A7C93A;--accent-glow: rgba(216,255,74,0.14);--glow: rgba(120,140,255,0.06);--tone-gold: #F0C45A;--tone-silver: #C6CDD8;--tone-bronze: #D08A55;--cf-1: #FDD367;--cf-2: #1C97D3;--cf-3: #E5484D;--chart-grid: var(--line);--chart-axis: var(--fg-mute);color-scheme: dark;--font-sans: "Space Grotesk Variable","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;--font-mono: ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;--fs-display: clamp(2.75rem,9.5vw,8rem);--fs-ghost: clamp(3.5rem,14vw,11rem);--fs-h2: clamp(1.75rem,4.4vw,3rem);--fs-h3: clamp(1.25rem,2.4vw,1.875rem);--fs-num: clamp(2.25rem,6vw,4.5rem);--fs-num-sm: clamp(1.5rem,3vw,2.25rem);--fs-lead: clamp(1rem,1.7vw,1.3125rem);--fs-body: clamp(0.9375rem,1.05vw,1.0625rem);--fs-meta: clamp(0.6875rem,0.85vw,0.8125rem);--gutter: clamp(1rem,3.5vw,2.5rem);--maxw: 1440px;--sec-y: clamp(4.5rem,13vh,10rem);--stack: clamp(1.25rem,2.5vw,2.25rem);--radius: 14px;--radius-sm: 9px;--ease: cubic-bezier(0.22,0.61,0.36,1);--dur: 280ms;--dur-slow: 620ms;}[data-theme="light"]{--bg: #F5F5F2;--bg-raise: #FFFFFF;--bg-sunken: #EBEBE6;--fg: #111111;--fg-dim: #57554F;--fg-mute: #766F67;--fg-ghost: #E4E2DB;--line: #DADADA;--line-strong: #C2C0B9;--accent: #5C7500;--accent-deep: #46590A;--accent-glow: rgba(92,117,0,0.12);--glow: rgba(90,110,180,0.07);--tone-gold: #8A6A12;--tone-silver: #5A6270;--tone-bronze: #8A5228;--cf-1: #B8860B;--cf-2: #1C97D3;--cf-3: #BA1F23;--chart-grid: var(--line);--chart-axis: var(--fg-mute);color-scheme: light;}@media (prefers-reduced-motion: no-preference){html.is-theming,html.is-theming body,html.is-theming body *{transition: background-color 200ms var(--ease),border-color 200ms var(--ease),color 200ms var(--ease),fill 200ms var(--ease),stroke 200ms var(--ease) !important;}}@media (prefers-reduced-motion: reduce){:root{--dur: 1ms;--dur-slow: 1ms;}}@media (max-width: 720px){:root{--fs-ghost: clamp(2.5rem,13vw,7rem);}}.preloader{display: none;}@keyframes pl-fade{from{opacity: 0;}to{opacity: 1;}}html.is-booting .preloader{display: grid;place-items: center;position: fixed;inset: 0;z-index: 200;background: var(--bg);cursor: default;}html.is-booting{overflow: hidden;}.pl-inner{display: flex;flex-direction: column;align-items: center;gap: clamp(1.5rem,3.5vh,2.5rem);padding: var(--gutter);}.pl-word{margin: 0;font-size: clamp(1.6rem,4.6vw,2.6rem);font-weight: 500;letter-spacing: -0.02em;color: var(--fg);opacity: 0;animation: pl-fade 620ms var(--ease) 60ms forwards;}.pl-stage{position: relative;width: min(58vh,34vw,460px);aspect-ratio: 1 / 1;}.pl-space{display: block;width: 100%;height: 100%;overflow: visible;}.pl-grid{opacity: 0;animation: pl-grid-in 900ms var(--ease) 120ms forwards;}@keyframes pl-grid-in{to{opacity: 0.55;}}.pl-obstacles{opacity: 0;animation: pl-fade 700ms var(--ease) 260ms forwards;}.pl-obstacles > *{fill: color-mix(in srgb,var(--fg) 4%,transparent);stroke: var(--line-strong);stroke-width: 0.35;}.pl-path{fill: none;stroke: var(--accent);stroke-width: 0.9;stroke-linecap: round;stroke-linejoin: round;opacity: 0;}.pl-stage.is-found .pl-path{opacity: 1;}.pl-node{opacity: 0;animation: pl-fade 600ms var(--ease) 380ms forwards;}.pl-node-start circle{fill: var(--fg-mute);}.pl-node-target .pl-ring{fill: var(--accent);}.pl-node-target .pl-halo{fill: none;stroke: var(--accent);stroke-width: 0.4;transform-origin: 88px 12px;animation: pl-halo 2200ms var(--ease) 600ms infinite;}@keyframes pl-halo{0%{transform: scale(1);opacity: 0.7;}70%{transform: scale(3.4);opacity: 0;}100%{transform: scale(3.4);opacity: 0;}}.pl-tag{fill: var(--fg-mute);font-family: var(--font-mono);font-size: 3.1px;letter-spacing: 0.16em;}.pl-swarm{opacity: 0;animation: pl-fade 500ms var(--ease) 300ms forwards;}.pl-swarm.is-done{opacity: 0;transition: opacity 420ms var(--ease);}.pl-particle{fill: var(--fg-dim);transition: fill 500ms var(--ease);}.pl-swarm.is-converging .pl-particle.is-best{fill: var(--accent);}.pl-trail{fill: none;stroke: var(--fg-mute);stroke-width: 0.28;stroke-linecap: round;opacity: 0.5;}.pl-swarm.is-converging .pl-trail{opacity: 0.75;}.pl-status{position: absolute;left: 0;right: 0;bottom: -2.4rem;margin: 0;text-align: center;font-family: var(--font-mono);font-size: 0.6875rem;letter-spacing: 0.24em;text-transform: uppercase;color: var(--fg-mute);opacity: 0;animation: pl-fade 400ms var(--ease) 520ms forwards;}.pl-status::after{content: "…";}.pl-stage.is-found .pl-status::after{content: "";}.pl-verdict{position: absolute;inset: 0;margin: 0;display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 0.5rem;text-align: center;opacity: 0;pointer-events: none;}.pl-verdict b{display: block;font-family: var(--font-mono);font-size: clamp(0.9rem,1.6vw,1.15rem);font-weight: 500;letter-spacing: 0.3em;text-indent: 0.3em;color: var(--accent);background: var(--bg);padding: 0.35em 0.5em;}.pl-verdict i{font-family: var(--font-mono);font-style: normal;font-size: 0.625rem;letter-spacing: 0.28em;text-indent: 0.28em;color: var(--fg-mute);background: var(--bg);padding: 0.3em 0.5em;}.pl-stage.is-found .pl-verdict{animation: pl-fade 300ms var(--ease) forwards;}.pl-egg{position: absolute;right: -1.2rem;top: 4%;margin: 0;font-size: 0.75rem;letter-spacing: 0.06em;color: var(--fg-mute);opacity: 0;pointer-events: none;}.pl-stage.is-found .pl-egg{animation: pl-egg 1500ms var(--ease) 120ms forwards;}@keyframes pl-egg{0%{opacity: 0;transform: translateY(5px);}18%{opacity: 0.9;transform: translateY(0);}62%{opacity: 0.9;}100%{opacity: 0;}}.pl-stage,.pl-word,.pl-status{transition: opacity 420ms var(--ease),transform 620ms var(--ease);}.preloader.is-enter .pl-stage{opacity: 0;transform: scale(1.08);}.preloader.is-enter .pl-word{opacity: 0;transform: translateY(-8px);}.preloader.is-enter .pl-status{opacity: 0;}.pl-line{position: fixed;left: var(--pl-x,50%);top: var(--pl-y,50%);width: var(--pl-w,0px);height: var(--pl-h,3px);background: var(--accent);transform: scaleX(0);transform-origin: left center;opacity: 0;pointer-events: none;}.preloader.is-enter .pl-line{transform: scaleX(1);opacity: 1;transition: transform 480ms var(--ease),opacity 160ms linear;}.preloader.is-exit{transition: opacity 520ms var(--ease);opacity: 0;}@media (max-width: 860px){.pl-stage{width: min(66vh,78vw,340px);}.pl-egg{right: -0.5rem;}}@media (max-width: 480px){.pl-status{bottom: -2rem;font-size: 0.625rem;letter-spacing: 0.18em;}}.preloader.is-reduced .pl-swarm,.preloader.is-reduced .pl-obstacles,.preloader.is-reduced .pl-grid{opacity: 0.5;animation: none;}.preloader.is-reduced .pl-path{opacity: 1;}.preloader.is-reduced .pl-node-target .pl-halo{animation: none;opacity: 0.4;}.preloader.is-reduced .pl-egg{display: none;}</style>
+<style>:root{--bg: #17191E;--bg-raise: #1E2027;--bg-sunken: #121317;--fg: #F0EEE8;--fg-dim: #9B978F;--fg-mute: #969189;--fg-ghost: #23262D;--line: #2A2D35;--line-strong: #3C404A;--accent: #D8FF4A;--accent-deep: #A7C93A;--accent-glow: rgba(216,255,74,0.14);--glow: rgba(120,140,255,0.06);--tone-gold: #F0C45A;--tone-silver: #C6CDD8;--tone-bronze: #D08A55;--cf-1: #FDD367;--cf-2: #1C97D3;--cf-3: #E5484D;--chart-grid: var(--line);--chart-axis: var(--fg-mute);color-scheme: dark;--font-sans: "Space Grotesk Variable","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;--font-mono: ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;--fs-display: clamp(2.75rem,9.5vw,8rem);--fs-ghost: clamp(3.5rem,14vw,11rem);--fs-h2: clamp(1.75rem,4.4vw,3rem);--fs-h3: clamp(1.25rem,2.4vw,1.875rem);--fs-num: clamp(2.25rem,6vw,4.5rem);--fs-num-sm: clamp(1.5rem,3vw,2.25rem);--fs-lead: clamp(1rem,1.7vw,1.3125rem);--fs-body: clamp(0.9375rem,1.05vw,1.0625rem);--fs-meta: clamp(0.6875rem,0.85vw,0.8125rem);--gutter: clamp(1rem,3.5vw,2.5rem);--maxw: 1280px;--sec-y: clamp(3.25rem,6.75vw,6.5rem);--stack: clamp(1.25rem,2.5vw,2.25rem);--radius: 14px;--radius-sm: 9px;--ease: cubic-bezier(0.22,0.61,0.36,1);--dur: 280ms;--dur-slow: 620ms;}[data-theme="light"]{--bg: #F5F5F2;--bg-raise: #FFFFFF;--bg-sunken: #EBEBE6;--fg: #111111;--fg-dim: #57554F;--fg-mute: #6A645C;--fg-ghost: #E4E2DB;--line: #DADADA;--line-strong: #C2C0B9;--accent: #566D00;--accent-deep: #46590A;--accent-glow: rgba(86,109,0,0.10);--glow: rgba(90,110,180,0.07);--tone-gold: #8A6A12;--tone-silver: #5A6270;--tone-bronze: #8A5228;--cf-1: #B8860B;--cf-2: #1C97D3;--cf-3: #BA1F23;--chart-grid: var(--line);--chart-axis: var(--fg-mute);color-scheme: light;}@media (prefers-reduced-motion: no-preference){html.is-theming,html.is-theming body,html.is-theming body *{transition: background-color 200ms var(--ease),border-color 200ms var(--ease),color 200ms var(--ease),fill 200ms var(--ease),stroke 200ms var(--ease) !important;}}@media (prefers-reduced-motion: reduce){:root{--dur: 1ms;--dur-slow: 1ms;}}@media (max-width: 720px){:root{--fs-ghost: clamp(2.5rem,13vw,7rem);}}.preloader{display: none;}@keyframes pl-fade{from{opacity: 0;}to{opacity: 1;}}html.is-booting .preloader{display: grid;place-items: center;position: fixed;inset: 0;z-index: 200;background: var(--bg);cursor: default;}html.is-booting{overflow: hidden;}.pl-inner{display: flex;flex-direction: column;align-items: center;gap: clamp(1.5rem,3.5vh,2.5rem);padding: var(--gutter);}.pl-word{margin: 0;font-size: clamp(1.6rem,4.6vw,2.6rem);font-weight: 500;letter-spacing: -0.02em;color: var(--fg);opacity: 0;animation: pl-fade 620ms var(--ease) 60ms forwards;}.pl-stage{position: relative;width: min(58vh,34vw,460px);aspect-ratio: 1 / 1;}.pl-space{display: block;width: 100%;height: 100%;overflow: visible;}.pl-grid{opacity: 0;animation: pl-grid-in 900ms var(--ease) 120ms forwards;}@keyframes pl-grid-in{to{opacity: 0.55;}}.pl-obstacles{opacity: 0;animation: pl-fade 700ms var(--ease) 260ms forwards;}.pl-obstacles > *{fill: color-mix(in srgb,var(--fg) 4%,transparent);stroke: var(--line-strong);stroke-width: 0.35;}.pl-path{fill: none;stroke: var(--accent);stroke-width: 0.9;stroke-linecap: round;stroke-linejoin: round;opacity: 0;}.pl-stage.is-found .pl-path{opacity: 1;}.pl-node{opacity: 0;animation: pl-fade 600ms var(--ease) 380ms forwards;}.pl-node-start circle{fill: var(--fg-mute);}.pl-node-target .pl-ring{fill: var(--accent);}.pl-node-target .pl-halo{fill: none;stroke: var(--accent);stroke-width: 0.4;transform-origin: 88px 12px;animation: pl-halo 2200ms var(--ease) 600ms infinite;}@keyframes pl-halo{0%{transform: scale(1);opacity: 0.7;}70%{transform: scale(3.4);opacity: 0;}100%{transform: scale(3.4);opacity: 0;}}.pl-tag{fill: var(--fg-mute);font-family: var(--font-mono);font-size: 3.1px;letter-spacing: 0.16em;}.pl-swarm{opacity: 0;animation: pl-fade 500ms var(--ease) 300ms forwards;}.pl-swarm.is-done{opacity: 0;transition: opacity 420ms var(--ease);}.pl-particle{fill: var(--fg-dim);transition: fill 500ms var(--ease);}.pl-swarm.is-converging .pl-particle.is-best{fill: var(--accent);}.pl-trail{fill: none;stroke: var(--fg-mute);stroke-width: 0.28;stroke-linecap: round;opacity: 0.5;}.pl-swarm.is-converging .pl-trail{opacity: 0.75;}.pl-status{position: absolute;left: 0;right: 0;bottom: -2.4rem;margin: 0;text-align: center;font-family: var(--font-mono);font-size: 0.6875rem;letter-spacing: 0.24em;text-transform: uppercase;color: var(--fg-mute);opacity: 0;animation: pl-fade 400ms var(--ease) 520ms forwards;}.pl-status::after{content: "…";}.pl-stage.is-found .pl-status::after{content: "";}.pl-verdict{position: absolute;inset: 0;margin: 0;display: flex;flex-direction: column;align-items: center;justify-content: center;gap: 0.5rem;text-align: center;opacity: 0;pointer-events: none;}.pl-verdict b{display: block;font-family: var(--font-mono);font-size: clamp(0.9rem,1.6vw,1.15rem);font-weight: 500;letter-spacing: 0.3em;text-indent: 0.3em;color: var(--accent);background: var(--bg);padding: 0.35em 0.5em;}.pl-verdict i{font-family: var(--font-mono);font-style: normal;font-size: 0.625rem;letter-spacing: 0.28em;text-indent: 0.28em;color: var(--fg-mute);background: var(--bg);padding: 0.3em 0.5em;}.pl-stage.is-found .pl-verdict{animation: pl-fade 300ms var(--ease) forwards;}.pl-egg{position: absolute;right: -1.2rem;top: 4%;margin: 0;font-size: 0.75rem;letter-spacing: 0.06em;color: var(--fg-mute);opacity: 0;pointer-events: none;}.pl-stage.is-found .pl-egg{animation: pl-egg 1500ms var(--ease) 120ms forwards;}@keyframes pl-egg{0%{opacity: 0;transform: translateY(5px);}18%{opacity: 0.9;transform: translateY(0);}62%{opacity: 0.9;}100%{opacity: 0;}}.pl-stage,.pl-word,.pl-status{transition: opacity 420ms var(--ease),transform 620ms var(--ease);}.preloader.is-enter .pl-stage{opacity: 0;transform: scale(1.08);}.preloader.is-enter .pl-word{opacity: 0;transform: translateY(-8px);}.preloader.is-enter .pl-status{opacity: 0;}.pl-line{position: fixed;left: var(--pl-x,50%);top: var(--pl-y,50%);width: var(--pl-w,0px);height: var(--pl-h,3px);background: var(--accent);transform: scaleX(0);transform-origin: left center;opacity: 0;pointer-events: none;}.preloader.is-enter .pl-line{transform: scaleX(1);opacity: 1;transition: transform 480ms var(--ease),opacity 160ms linear;}.preloader.is-exit{transition: opacity 520ms var(--ease);opacity: 0;}@media (max-width: 860px){.pl-stage{width: min(66vh,78vw,340px);}.pl-egg{right: -0.5rem;}}@media (max-width: 480px){.pl-status{bottom: -2rem;font-size: 0.625rem;letter-spacing: 0.18em;}}.preloader.is-reduced .pl-swarm,.preloader.is-reduced .pl-obstacles,.preloader.is-reduced .pl-grid{opacity: 0.5;animation: none;}.preloader.is-reduced .pl-path{opacity: 1;}.preloader.is-reduced .pl-node-target .pl-halo{animation: none;opacity: 0.4;}.preloader.is-reduced .pl-egg{display: none;}</style>
 <link rel="stylesheet" href="assets/style.css">
-<!-- 渐进增强：只有 JS 真跑起来才隐藏待入场元素；app.js 若加载失败，2.5s 后自动解除隐藏。
-     Preloader 同理 —— is-booting 只在这里加，所以「无 JS」时它根本不会出现。
-     两道兜底：2.5s 解除入场隐藏；3.6s 无条件撤掉 Preloader（防止动画卡住盖住整页）。 -->
+<!-- 脚本加载失败时恢复静态内容，新访客的桌面开场动画也有独立超时保护。 -->
 <script>
 (function () {
   var d = document.documentElement;
   d.classList.add("js");
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  // 减少动效时仍然走一遍简化版（START → PATH FOUND → 首页），但不跑粒子
-  if (d.classList && typeof requestAnimationFrame === "function") d.classList.add("is-booting");
-  d.setAttribute("data-reduced", reduce ? "1" : "0");
+  // 桌面端每个标签页只播放一次。直接访问区块和低动效模式立即展示正文。
+  var first = false;
+  try { first = !sessionStorage.getItem("intro-seen"); } catch (e) {}
+  var eligible = !reduce && first && !location.hash && !document.hidden && !(navigator.connection && navigator.connection.saveData)
+    && window.matchMedia("(min-width: 861px) and (min-height: 640px)").matches;
+  if (eligible && typeof requestAnimationFrame === "function") d.classList.add("is-booting");
   setTimeout(function () { if (!window.__SITE_READY) d.classList.remove("js"); }, 2500);
-  setTimeout(function () { d.classList.remove("is-booting"); }, 3600);
+  if (eligible) setTimeout(function () { d.classList.remove("is-booting"); }, 2600);
 })();
 </script>
 </head>
 <body>
-<a class="skip-link" href="#work">跳到主要内容</a>
+<a class="skip-link" href="#main-content" data-zh="跳到主要内容" data-en="Skip to main content">跳到主要内容</a>
 
 <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="正在为这个页面寻找路径">
   <div class="pl-inner">
@@ -104,23 +105,31 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#top">
-      <img class="brand-avatar" src="assets/avatar/avatar-navbar.webp" alt="quchen"
+      <img class="brand-avatar" src="assets/avatar/avatar-navbar.webp" alt=""
            width="32" height="32" decoding="async">
       <span class="brand-name">quchen</span>
     </a>
 
-    <nav class="nav" id="nav" aria-label="章节导航"><a href="#work"><span class="idx">01</span>Work</a><a href="#competition"><span class="idx">02</span>Competition</a><a href="#timeline"><span class="idx">03</span>Timeline</a><a href="#about"><span class="idx">04</span>About</a><a href="#contact"><span class="idx">05</span>Contact</a></nav>
+    <nav class="nav" id="nav" aria-label="章节导航" data-zh-label="章节导航" data-en-label="Section navigation"><a href="#work" lang="en"><span class="idx" aria-hidden="true">01</span>Work</a><a href="#competition" lang="en"><span class="idx" aria-hidden="true">02</span>Competition</a><a href="#timeline" lang="en"><span class="idx" aria-hidden="true">03</span>Timeline</a><a href="#about" lang="en"><span class="idx" aria-hidden="true">04</span>About</a><a href="#contact" lang="en"><span class="idx" aria-hidden="true">05</span>Contact</a></nav>
 
     <div class="topbar-tail">
+      <button class="site-find-trigger" type="button" data-site-find-open hidden aria-haspopup="dialog"
+        aria-controls="site-find" aria-expanded="false" aria-label="快速跳转" data-zh-label="快速跳转" data-en-label="Quick jump"
+        title="快速跳转 · Ctrl K" data-zh-title="快速跳转" data-en-title="Quick jump">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="4.75"/><path d="m12.1 12.1 4.3 4.3"/>
+        </svg>
+        <kbd aria-hidden="true" data-site-find-key>Ctrl K</kbd>
+      </button>
       <!-- 语言切换：只切「内容层」，品牌层的导航 / 区块标题 / 阶段标签两边都不变。
            中 / EN 各自是个独立按钮（不是一个开关），因为将来可能加更多语言。 -->
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="语言" data-zh-label="语言" data-en-label="Language">
         <button type="button" class="lang-btn is-on" data-lang-btn="zh" lang="zh" aria-pressed="true">中</button>
         <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
       </div>
       <span class="year-tag">[2026]</span>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换到亮色主题">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="亮色主题">
         <!-- 图标显示的是「点了会切到哪一边」：暗色下显示太阳，亮色下显示月亮 -->
         <svg class="ti ti-sun" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"
              stroke-width="1.4" stroke-linecap="round">
@@ -139,33 +148,37 @@
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <section id="top" class="hero">
-  <div class="hero-scenery" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="rail hero-fade"><span>[QUCHEN]</span><span>AI · ALGORITHMS · BUILDING</span></div>
-
-    <div class="hero-main">
-      <span class="eyebrow hero-fade">Artificial Intelligence · Competitive Programming</span>
-      <h1 class="display"><span class="reveal-line"><span>I BUILD</span></span><span class="reveal-line"><span>THINGS WITH</span></span><span class="reveal-line"><span><span class="mark">AI &amp; ALGORITHMS.</span></span></span></h1>
-      <p class="lead hero-fade" data-zh="太原理工大学人工智能学院在读，日常在 Codeforces 上刷题，也把算法写成能跑起来、能被人用的小工具。这里放我做过的东西、拿到的成绩，以及正在琢磨的问题。" data-en="I&#39;m studying in the AI college at Taiyuan University of Technology. Most days I&#39;m on Codeforces, and I like turning algorithms into small tools that actually run and that people can use. This is where I keep what I&#39;ve made, what I&#39;ve won, and whatever I&#39;m still puzzling over.">太原理工大学人工智能学院在读，日常在 Codeforces 上刷题，也把算法写成能跑起来、能被人用的小工具。这里放我做过的东西、拿到的成绩，以及正在琢磨的问题。</p>
+    <div class="hero-layout">
+      <div class="hero-main">
+        <p class="eyebrow hero-kicker" lang="en"><span aria-hidden="true"></span>Artificial Intelligence · Competitive Programming</p>
+        <h1 class="display" lang="en"><span class="reveal-line"><span>I BUILD</span></span><span class="reveal-line"><span>THINGS WITH</span></span><span class="reveal-line"><span><span class="mark">AI &amp; ALGORITHMS.</span></span></span></h1>
+        <p class="lead" data-zh="我在太原理工大学学习人工智能，参加算法竞赛，也把训练中遇到的问题做成实用的小工具。" data-en="I study artificial intelligence at Taiyuan University of Technology, compete in programming contests, and build tools from what I learn.">我在太原理工大学学习人工智能，参加算法竞赛，也把训练中遇到的问题做成实用的小工具。</p>
+        <div class="hero-actions">
+          <a class="pill is-solid hero-primary" href="#work"><span data-zh="查看项目" data-en="View work">查看项目</span><span aria-hidden="true">↘</span></a>
+          <a class="pill hero-secondary" href="#competition"><span data-zh="竞赛记录" data-en="Competition record">竞赛记录</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><div class="hero-scenery"></div></div>
     </div>
 
-    <div class="hero-stats"><div class="hero-stat reveal" data-delay="0">
-    <span class="stat-num" data-to="355" data-unit="分">355<small>分</small></span>
+    <div class="hero-stats"><div class="hero-stat">
+    <span class="stat-num is-plain">355<small>分</small></span>
     <div class="stat-label" data-zh="CCF-CSP 最高分" data-en="CCF-CSP Best">CCF-CSP 最高分</div>
     <div class="stat-note" data-zh="累计排名前 1.76%" data-en="Top 1.76% overall">累计排名前 1.76%</div>
-  </div><div class="hero-stat reveal" data-delay="1">
-    <span class="stat-num" data-to="2089" data-unit="">2,089</span>
+  </div><div class="hero-stat">
+    <span class="stat-num">2,089</span>
     <div class="stat-label" data-zh="Codeforces 历史最高" data-en="Codeforces Peak">Codeforces 历史最高</div>
     <div class="stat-note">Candidate Master</div>
-  </div><div class="hero-stat reveal" data-delay="2">
-    <span class="stat-num" data-to="2225" data-unit="">2,225</span>
+  </div><div class="hero-stat">
+    <span class="stat-num is-plain">2,225</span>
     <div class="stat-label" data-zh="牛客 Rating" data-en="Nowcoder Rating">牛客 Rating</div>
     <div class="stat-note" data-zh="Rating 排名 465 · 参赛 90 次" data-en="Rank 465 · 90 contests">Rating 排名 465 · 参赛 90 次</div>
-  </div><div class="hero-stat reveal" data-delay="3">
-    <span class="stat-num" data-to="20" data-unit="项">20<small>项</small></span>
+  </div><div class="hero-stat">
+    <span class="stat-num is-plain">20<small>项</small></span>
     <div class="stat-label" data-zh="竞赛获奖" data-en="Competition Awards">竞赛获奖</div>
     <div class="stat-note" data-zh="其中全国性 17 项" data-en="17 national-level">其中全国性 17 项</div>
   </div></div>
@@ -175,119 +188,110 @@
 <section id="work" class="section has-ghost">
   <div class="section-ghost" aria-hidden="true"><div class="wrap"><div class="ghost">WORK</div></div></div>
   <div class="wrap">
-    
-  <header class="sec-head reveal">
-    <span class="sec-num">/01</span>
-    <h2 class="sec-title">项目<span class="en">Selected Work</span></h2>
-    <p class="sec-note" data-zh="只放能确认的真实项目，没有把握的一律不写。" data-en="Only projects I can stand behind. If I am not sure about it, it does not go here.">只放能确认的真实项目，没有把握的一律不写。</p>
+
+  <header class="sec-head">
+    <span class="sec-num" aria-hidden="true">/01</span>
+    <h2 class="sec-title"><span lang="zh-CN">项目</span><span class="en" lang="en">Selected Work</span></h2>
+    <p class="sec-note" data-zh="个人项目与算法竞赛训练。" data-en="Personal projects and competitive programming.">个人项目与算法竞赛训练。</p>
   </header>
     <div class="work-list">
-  <article class="work-item reveal is-textonly">
-    
+  <article class="work-item is-textonly" id="project-homepage">
     <div class="work-body">
-      <span class="work-index">01 — 2026</span>
-      <h3 class="work-title">
-        Data-Driven Homepage
-        <span class="cn">数据驱动个人主页</span>
-      </h3>
-      <p class="work-desc" data-zh="这个站本身。所有内容来自 src/data/*.json 单一事实来源，构建脚本产出纯静态 HTML —— 线上零运行时依赖、零 CDN、零字体外链，整站只有三个文件。内建发布前隐私闸门：任何可能泄露个人信息的内容都会直接阻断推送。另有单文件导出，离线双击即可打开。" data-en="This site itself. Everything comes from a single source of truth in src/data/*.json, and a build script turns it into plain static HTML — no runtime dependencies, no CDN, no external fonts; the whole site is three files. A privacy gate runs before every publish and blocks the push outright if anything personal slips in. There&#39;s also a single-file export you can open offline with a double-click.">这个站本身。所有内容来自 src/data/*.json 单一事实来源，构建脚本产出纯静态 HTML —— 线上零运行时依赖、零 CDN、零字体外链，整站只有三个文件。内建发布前隐私闸门：任何可能泄露个人信息的内容都会直接阻断推送。另有单文件导出，离线双击即可打开。</p>
-      <div class="work-tags"><span class="tag">Static Site</span><span class="tag" data-zh="Zero Dependency" data-en="1">Zero Dependency</span><span class="tag" data-zh="GitHub Pages" data-en="2">GitHub Pages</span></div>
-      <div class="work-links">
+      <div class="work-index"><span>PROJECT / 01</span><span>2026</span></div>
+      <h3 class="work-title" lang="en">Data-Driven Homepage</h3>
+      <p class="work-title-cn cn" lang="zh-CN">数据驱动个人主页</p>
+      <p class="work-desc" data-zh="当前这座个人站。项目、奖项和评分记录由结构化数据生成静态页面，部署前自动检查隐私内容。支持导出为单个 HTML 文件，断网时也能浏览。" data-en="This portfolio generates static pages from structured project, award, and rating data. A privacy check runs before publication. The site can also be exported as a single HTML file for offline reading.">当前这座个人站。项目、奖项和评分记录由结构化数据生成静态页面，部署前自动检查隐私内容。支持导出为单个 HTML 文件，断网时也能浏览。</p>
+      <div class="work-footer">
+        <div class="work-tags"><span class="tag">Static Site</span><span class="tag">Zero Dependency</span><span class="tag">GitHub Pages</span></div>
+        <div class="work-links">
   <a class="link" href="https://wat-sons.github.io/" target="_blank" rel="noopener">
-    <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.8" ry="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 12h17.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>访问<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+    <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="3.8" ry="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 12h17.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span data-zh="访问" data-en="Live site">访问</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
   <a class="link" href="https://github.com/Wat-sons/Wat-sons.github.io" target="_blank" rel="noopener">
-    <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 7 3.8 12l4.7 5M15.5 7l4.7 5-4.7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>源码<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+    <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 7 3.8 12l4.7 5M15.5 7l4.7 5-4.7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-zh="源码" data-en="Source code">源码</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a></div>
+      </div>
     </div>
+
   </article>
-  <article class="work-item reveal is-flipped">
-    <div class="work-media"><svg class="chart" viewBox="0 0 880 605" role="img" aria-label="Codeforces rating 曲线：quchen 当前 1799，历史最高 1799；quchen666 当前 1992，历史最高 2089" preserveAspectRatio="xMidYMid meet">
-    <text x="30" y="46" fill="var(--fg-mute)" font-family="var(--font-mono)" font-size="11" letter-spacing="1.8">CODEFORCES RATING · 67 RATED CONTESTS · 2,749 SUBMISSIONS</text>
-    
-      <circle cx="35" cy="84" r="4" fill="var(--accent)"/>
-      <text x="52" y="88" fill="var(--accent)" font-family="var(--font-mono)" font-size="15">quchen</text>
-      <text x="220" y="88" fill="var(--fg)" font-family="var(--font-mono)" font-size="16" font-weight="600">1,799</text>
-      <text x="298" y="88" fill="var(--fg-mute)" font-family="var(--font-mono)" font-size="12.5">· max 1,799 · expert</text>
-      <circle cx="35" cy="118" r="4" fill="var(--fg-dim)"/>
-      <text x="52" y="122" fill="var(--fg-dim)" font-family="var(--font-mono)" font-size="15">quchen666</text>
-      <text x="220" y="122" fill="var(--fg)" font-family="var(--font-mono)" font-size="16" font-weight="600">1,992</text>
-      <text x="298" y="122" fill="var(--fg-mute)" font-family="var(--font-mono)" font-size="12.5">· max 2,089 · candidate master</text>
-    <line x1="30" y1="150" x2="850" y2="150" stroke="var(--line)"/>
-    
-      <line class="grid-line" x1="84" y1="541.0" x2="720" y2="541.0"/>
-      <text class="axis" x="74" y="545.0" text-anchor="end">0</text>
-      <line class="grid-line" x1="84" y1="510.6" x2="720" y2="510.6"/>
-      <text class="axis" x="74" y="514.6" text-anchor="end">200</text>
-      <line class="grid-line" x1="84" y1="480.2" x2="720" y2="480.2"/>
-      <text class="axis" x="74" y="484.2" text-anchor="end">400</text>
-      <line class="grid-line" x1="84" y1="449.8" x2="720" y2="449.8"/>
-      <text class="axis" x="74" y="453.8" text-anchor="end">600</text>
-      <line class="grid-line" x1="84" y1="419.3" x2="720" y2="419.3"/>
-      <text class="axis" x="74" y="423.3" text-anchor="end">800</text>
-      <line class="grid-line" x1="84" y1="388.9" x2="720" y2="388.9"/>
-      <text class="axis" x="74" y="392.9" text-anchor="end">1000</text>
-      <line class="grid-line" x1="84" y1="358.5" x2="720" y2="358.5"/>
-      <text class="axis" x="74" y="362.5" text-anchor="end">1200</text>
-      <text class="axis" x="730" y="362.5" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">newbie</text>
-      <line class="grid-line" x1="84" y1="328.1" x2="720" y2="328.1"/>
-      <text class="axis" x="74" y="332.1" text-anchor="end">1400</text>
-      <text class="axis" x="730" y="332.1" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">pupil</text>
-      <line class="grid-line" x1="84" y1="297.7" x2="720" y2="297.7"/>
-      <text class="axis" x="74" y="301.7" text-anchor="end">1600</text>
-      <text class="axis" x="730" y="301.7" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">specialist</text>
-      <line class="grid-line" x1="84" y1="267.3" x2="720" y2="267.3"/>
-      <text class="axis" x="74" y="271.3" text-anchor="end">1800</text>
-      <text class="axis" x="730" y="271.3" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">expert</text>
-      <line class="grid-line" x1="84" y1="236.8" x2="720" y2="236.8"/>
-      <text class="axis" x="74" y="240.8" text-anchor="end">2000</text>
-      <text class="axis" x="730" y="240.8" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">candidate master</text>
-      <line class="grid-line" x1="84" y1="206.4" x2="720" y2="206.4"/>
-      <text class="axis" x="74" y="210.4" text-anchor="end">2200</text>
-      <text class="axis" x="730" y="210.4" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">master</text>
-      <line class="grid-line" x1="84" y1="176.0" x2="720" y2="176.0"/>
-      <text class="axis" x="74" y="180.0" text-anchor="end">2400</text>
-      <text class="axis" x="730" y="180.0" text-anchor="start"
-            style="font-size:9.6px;letter-spacing:0">international master</text>
-    
-      <path class="series series-0" d="M 84.0 479.4 L 92.4 423.6 L 102.2 392.9 L 105.0 371.4 L 116.3 360.0 L 123.3 357.6 L 135.9 357.3 L 180.9 362.6 L 185.1 357.7 L 192.1 345.4 L 197.8 345.4 L 211.8 346.6 L 227.2 336.1 L 231.4 321.5 L 234.2 319.6 L 253.9 326.7 L 262.3 314.7 L 265.1 311.4 L 269.4 306.6 L 270.7 318.7 L 274.8 310.6 L 276.3 304.2 L 287.6 297.4 L 290.5 302.1 L 291.8 311.5 L 297.4 312.6 L 300.2 317.9 L 307.2 317.7 L 310.0 322.2 L 358.9 298.1 L 367.6 298.0 L 384.4 301.8 L 395.7 299.0 L 401.3 292.5 L 407.0 277.9 L 536.1 286.0 L 568.4 267.4"/>
-      <circle cx="568.4" cy="267.4" r="3.4"
-              style="fill:var(--accent)"/>
-      <path class="series series-1" d="M 322.7 460.2 L 340.9 418.3 L 346.5 371.9 L 349.3 311.4 L 355.0 295.1 L 444.8 281.4 L 453.3 278.0 L 471.5 274.1 L 485.5 286.0 L 488.4 268.5 L 491.1 272.3 L 492.6 273.3 L 506.6 279.3 L 515.0 277.0 L 517.8 266.5 L 524.8 254.2 L 534.7 248.1 L 557.1 223.3 L 574.0 223.8 L 578.2 230.1 L 606.3 239.6 L 623.1 234.4 L 649.9 226.8 L 663.8 240.8 L 675.1 248.5 L 689.2 237.9 L 691.9 230.9 L 703.2 237.4 L 718.6 235.8 L 720.0 238.1"/>
-      <circle cx="720.0" cy="238.1" r="3.4"
-              style="fill:var(--fg-dim)"/>
-    <line x1="84" y1="541" x2="720" y2="541" stroke="var(--line)"/>
-    
-    <text class="axis" x="84.0" y="565" text-anchor="start">2025-05</text>
-    <text class="axis" x="402.0" y="565" text-anchor="middle">2025-12</text>
-    <text class="axis" x="720.0" y="565" text-anchor="end">2026-08</text>
-  </svg></div>
+  <article class="work-item" id="project-competitive-programming">
     <div class="work-body">
-      <span class="work-index">02 — 2024 —</span>
-      <h3 class="work-title">
-        Competitive Programming
-        <span class="cn">算法竞赛训练体系</span>
-      </h3>
-      <p class="work-desc" data-zh="两年 ACM 赛制训练：Codeforces 两个账号累计 67 场 rated、2749 次提交，横跨在线赛与线下全国邀请赛。主语言 C++，主攻图论、动态规划与数据结构。右边的曲线是这两个账号的真实 rating 变化。" data-en="Two years of ACM-style training: 67 rated contests and 2,749 submissions across two Codeforces accounts, spanning online rounds and offline national invitationals. C++ is my main language; I focus on graph theory, dynamic programming and data structures. The curve on the right is the real rating history of both accounts.">两年 ACM 赛制训练：Codeforces 两个账号累计 67 场 rated、2749 次提交，横跨在线赛与线下全国邀请赛。主语言 C++，主攻图论、动态规划与数据结构。右边的曲线是这两个账号的真实 rating 变化。</p>
-      <div class="work-tags"><span class="tag">C++</span><span class="tag" data-zh="Algorithms" data-en="1">Algorithms</span><span class="tag" data-zh="Codeforces" data-en="2">Codeforces</span><span class="tag" data-zh="CCPC" data-en="3">CCPC</span></div>
-      <div class="work-links">
+      <div class="work-index"><span>PROJECT / 02</span><span>2024 —</span></div>
+      <h3 class="work-title" lang="en">Competitive Programming</h3>
+      <p class="work-title-cn cn" lang="zh-CN">算法竞赛训练体系</p>
+      <p class="work-desc" data-zh="以 C++ 参加线上算法赛和线下邀请赛，重点训练图论、动态规划与数据结构。图表记录了两个 Codeforces 账号的公开评分变化。" data-en="I compete in online rounds and on-site invitationals using C++, with a focus on graph theory, dynamic programming, and data structures. The chart shows the public rating history of both Codeforces accounts.">以 C++ 参加线上算法赛和线下邀请赛，重点训练图论、动态规划与数据结构。图表记录了两个 Codeforces 账号的公开评分变化。</p>
+      <div class="work-footer">
+        <div class="work-tags"><span class="tag">C++</span><span class="tag">Algorithms</span><span class="tag">Codeforces</span><span class="tag">CCPC</span></div>
+        <div class="work-links">
   <a class="link" href="https://codeforces.com/profile/quchen666" target="_blank" rel="noopener">
-    <span class="ico ico-cf"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="7.5" width="6" height="13.5" rx="1" fill="var(--cf-1)"/><rect x="9" y="3" width="6" height="18" rx="1" fill="var(--cf-2)"/><rect x="18" y="10.5" width="6" height="10.5" rx="1" fill="var(--cf-3)"/></svg></span>Codeforces @quchen666<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+    <span class="ico ico-cf"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="7.5" width="6" height="13.5" rx="1" fill="var(--cf-1)"/><rect x="9" y="3" width="6" height="18" rx="1" fill="var(--cf-2)"/><rect x="18" y="10.5" width="6" height="10.5" rx="1" fill="var(--cf-3)"/></svg></span><span>Codeforces @quchen666</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
   <a class="link" href="https://codeforces.com/profile/quchen" target="_blank" rel="noopener">
-    <span class="ico ico-cf"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="7.5" width="6" height="13.5" rx="1" fill="var(--cf-1)"/><rect x="9" y="3" width="6" height="18" rx="1" fill="var(--cf-2)"/><rect x="18" y="10.5" width="6" height="10.5" rx="1" fill="var(--cf-3)"/></svg></span>Codeforces @quchen<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+    <span class="ico ico-cf"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0" y="7.5" width="6" height="13.5" rx="1" fill="var(--cf-1)"/><rect x="9" y="3" width="6" height="18" rx="1" fill="var(--cf-2)"/><rect x="18" y="10.5" width="6" height="10.5" rx="1" fill="var(--cf-3)"/></svg></span><span>Codeforces @quchen</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a></div>
+      </div>
     </div>
+    <div class="work-media">
+<figure class="rating-figure" data-rating>
+  <figcaption class="rating-heading">
+    <span lang="en">CODEFORCES RATING</span>
+    <span data-zh="各账号历史最高" data-en="Peak by account">各账号历史最高</span>
+  </figcaption>
+  <ul class="rating-accounts">
+    <li class="rating-account" data-rating-account="0">
+      <span class="rating-key" aria-hidden="true"></span>
+      <span class="rating-handle" lang="en">@quchen</span>
+      <strong>1,799</strong>
+    </li>
+    <li class="rating-account" data-rating-account="1">
+      <span class="rating-key" aria-hidden="true"></span>
+      <span class="rating-handle" lang="en">@quchen666</span>
+      <strong>2,089</strong>
+    </li></ul>
+  <svg class="chart" id="rating-chart" viewBox="0 0 513 224" role="img"
+    aria-label="Codeforces 评分历史" data-zh-label="Codeforces 评分历史" data-en-label="Codeforces rating history"
+    data-plot-bounds="47 501 17 187">
+    <line class="grid-line" x1="47" x2="501" y1="187" y2="187"/>
+      <text class="axis" x="37" y="191" text-anchor="end">0</text><line class="grid-line" x1="47" x2="501" y1="144.5" y2="144.5"/>
+      <text class="axis" x="37" y="148.5" text-anchor="end">600</text><line class="grid-line" x1="47" x2="501" y1="102" y2="102"/>
+      <text class="axis" x="37" y="106" text-anchor="end">1200</text><line class="grid-line" x1="47" x2="501" y1="59.5" y2="59.5"/>
+      <text class="axis" x="37" y="63.5" text-anchor="end">1800</text><line class="grid-line" x1="47" x2="501" y1="17" y2="17"/>
+      <text class="axis" x="37" y="21" text-anchor="end">2400</text>
+    <g class="chart-series" data-rating-series="0" data-rating-handle="quchen" data-rating-rounds="[[1746983100000,405,47,158.3],[1747500600000,772,53,132.3],[1748104500000,974,60,118],[1748278200000,1115,62,108],[1748968500000,1190,70,102.7],[1749401400000,1206,75.1,101.6],[1750179000000,1208,84.1,101.4],[1752943800000,1173,116.1,103.9],[1753202100000,1205,119.1,101.6],[1753634100000,1286,124.2,95.9],[1753983300000,1286,128.2,95.9],[1754844600000,1278,138.2,96.5],[1755795000000,1347,149.2,91.6],[1756053300000,1443,152.2,84.8],[1756226100000,1456,154.2,83.9],[1757435700000,1409,168.3,87.2],[1757954100000,1488,174.3,81.6],[1758126900000,1510,176.3,80],[1758389700000,1541,179.3,77.8],[1758473400000,1462,180.3,83.4],[1758725400000,1515,183.2,79.7],[1758819000000,1557,184.3,76.7],[1759512900000,1602,192.3,73.5],[1759689300000,1571,194.4,75.7],[1759768500000,1509,195.3,80.1],[1760115000000,1502,199.3,80.6],[1760288700000,1467,201.3,83.1],[1760719800000,1468,206.3,83],[1760891700000,1439,208.3,85.1],[1763901300000,1597,243.3,73.9],[1764434100000,1598,249.4,73.8],[1765470900000,1573,261.5,75.6],[1766163900000,1591,269.5,74.3],[1766510100000,1634,273.5,71.3],[1766856900000,1730,277.5,64.5],[1774803000000,1677,369.7,68.2],[1776789300000,1799,392.8,59.6]]">
+      <path class="series series-0" d="M 47.0 158.3 L 53.0 132.3 L 60.0 118.0 L 62.0 108.0 L 70.0 102.7 L 75.1 101.6 L 84.1 101.4 L 116.1 103.9 L 119.1 101.6 L 124.2 95.9 L 128.2 95.9 L 138.2 96.5 L 149.2 91.6 L 152.2 84.8 L 154.2 83.9 L 168.3 87.2 L 174.3 81.6 L 176.3 80.0 L 179.3 77.8 L 180.3 83.4 L 183.2 79.7 L 184.3 76.7 L 192.3 73.5 L 194.4 75.7 L 195.3 80.1 L 199.3 80.6 L 201.3 83.1 L 206.3 83.0 L 208.3 85.1 L 243.3 73.9 L 249.4 73.8 L 261.5 75.6 L 269.5 74.3 L 273.5 71.3 L 277.5 64.5 L 369.7 68.2 L 392.8 59.6"/>
+      <circle class="chart-peak" cx="392.8" cy="59.6" r="4"/>
+    </g>
+    <g class="chart-series" data-rating-series="1" data-rating-handle="quchen666" data-rating-rounds="[[1761670200000,531,217.4,149.4],[1762794300000,807,230.4,129.8],[1763138100000,1112,234.4,108.2],[1763310900000,1510,236.4,80],[1763658300000,1617,240.4,72.5],[1769186100000,1707,304.6,66.1],[1769708100000,1729,310.6,64.5],[1770831300000,1755,323.6,62.7],[1771691700000,1677,333.6,68.2],[1771866300000,1792,335.6,60.1],[1772037300000,1767,337.6,61.8],[1772125500000,1760,338.7,62.3],[1772991300000,1721,348.7,65.1],[1773506100000,1736,354.7,64],[1773679800000,1805,356.7,59.1],[1774110900000,1886,361.7,53.4],[1774718100000,1926,368.7,50.6],[1776098100000,2089,384.7,39],[1777136700000,2086,396.8,39.2],[1777395000000,2044,399.8,42.2],[1779122100000,1982,419.8,46.6],[1780158900000,2016,431.8,44.2],[1781804100000,2066,450.9,40.7],[1782664500000,1974,460.9,47.2],[1783355700000,1923,468.9,50.8],[1784222100000,1993,479,45.8],[1784392500000,2039,481,42.6],[1785085500000,1996,489,45.6],[1786034100000,2007,500,44.8],[1786120500000,1992,501,45.9]]">
+      <path class="series series-1" d="M 217.4 149.4 L 230.4 129.8 L 234.4 108.2 L 236.4 80.0 L 240.4 72.5 L 304.6 66.1 L 310.6 64.5 L 323.6 62.7 L 333.6 68.2 L 335.6 60.1 L 337.6 61.8 L 338.7 62.3 L 348.7 65.1 L 354.7 64.0 L 356.7 59.1 L 361.7 53.4 L 368.7 50.6 L 384.7 39.0 L 396.8 39.2 L 399.8 42.2 L 419.8 46.6 L 431.8 44.2 L 450.9 40.7 L 460.9 47.2 L 468.9 50.8 L 479.0 45.8 L 481.0 42.6 L 489.0 45.6 L 500.0 44.8 L 501.0 45.9"/>
+      <circle class="chart-peak" cx="384.7" cy="39.0" r="4"/>
+    </g><text class="axis" x="47" y="213" text-anchor="start">2025-05</text><text class="axis" x="274" y="213" text-anchor="middle">2025-12</text><text class="axis" x="501" y="213" text-anchor="end">2026-08</text>
+    <g class="chart-cursor" data-rating-cursor aria-hidden="true" visibility="hidden">
+      <path class="chart-guide" data-rating-guide/>
+      <circle class="chart-dot" data-rating-dot r="5"/>
+    </g>
+  </svg>
+  <div class="rating-switch" data-rating-controls role="group" aria-label="突出显示账号曲线"
+    data-zh-label="突出显示账号曲线" data-en-label="Highlight an account" hidden>
+    <span data-zh="突出曲线" data-en="Highlight">突出曲线</span><button class="rating-choice" type="button" data-rating-choice="0" aria-controls="rating-chart" aria-pressed="false">@quchen</button><button class="rating-choice" type="button" data-rating-choice="1" aria-controls="rating-chart" aria-pressed="false">@quchen666</button>
+  </div>
+  <div class="rating-inspector" data-rating-inspector hidden>
+    <div class="rating-readout">
+      <div>
+        <span class="rating-inspector-kicker" lang="en">ROUND / <time data-rating-date></time></span>
+        <p class="rating-inspector-handle" lang="en" data-rating-inspector-handle></p>
+      </div>
+      <div class="rating-inspector-score">
+        <strong data-rating-value></strong><span data-rating-delta></span>
+      </div>
+    </div>
+    <label class="rating-inspector-label" for="rating-round" data-zh="拖动滑杆或点击曲线，查看每场评分" data-en="Drag the slider or tap the chart to explore rounds">拖动滑杆或点击曲线，查看每场评分</label>
+    <input class="rating-range" type="range" min="0" step="1" id="rating-round" data-rating-range>
+  </div>
+</figure></div>
   </article></div>
   </div>
 </section>
@@ -295,229 +299,222 @@
 <section id="competition" class="section has-ghost">
   <div class="section-ghost" aria-hidden="true"><div class="wrap"><div class="ghost">COMPETITION</div></div></div>
   <div class="wrap">
-    
-  <header class="sec-head reveal">
-    <span class="sec-num">/02</span>
-    <h2 class="sec-title">竞赛<span class="en">Competition Record</span></h2>
-    <p class="sec-note" data-zh="23 条记录 · 按获奖时间先后排列 · 数字均来自真实数据" data-en="23 records, oldest first. Every number comes from real data.">23 条记录 · 按获奖时间先后排列 · 数字均来自真实数据</p>
+
+  <header class="sec-head">
+    <span class="sec-num" aria-hidden="true">/02</span>
+    <h2 class="sec-title"><span lang="zh-CN">竞赛</span><span class="en" lang="en">Competition Record</span></h2>
+    <p class="sec-note" data-zh="23 条公开记录，可按年份或赛事检索。" data-en="23 public records, searchable by year or contest.">23 条公开记录，可按年份或赛事检索。</p>
   </header>
 
-    <div class="comp-stats">
-  <div class="reveal" data-delay="0">
-    <span class="stat-num" data-to="2089" data-unit="">
-      2,089
-    </span>
-    <div class="stat-label" data-zh="Codeforces 峰值 rating" data-en="Codeforces Peak Rating">Codeforces 峰值 rating</div>
-    <div class="stat-note">Candidate Master · @quchen666</div>
-  </div>
-  <div class="reveal" data-delay="1">
-    <span class="stat-num" data-to="2225" data-unit="">
-      2,225
-    </span>
-    <div class="stat-label" data-zh="牛客 Rating" data-en="Nowcoder Rating">牛客 Rating</div>
-    <div class="stat-note" data-zh="Rating 排名 465 · @quchen666" data-en="Rank 465 · @quchen666">Rating 排名 465 · @quchen666</div>
-  </div>
-  <div class="reveal" data-delay="2">
-    <span class="stat-num" data-to="355" data-unit="分">
-      355<small>分</small>
-    </span>
-    <div class="stat-label" data-zh="CCF-CSP 最高分" data-en="CCF-CSP Best">CCF-CSP 最高分</div>
-    <div class="stat-note" data-zh="第 43 次认证 · 前 1.76%" data-en="43rd round · Top 1.76%">第 43 次认证 · 前 1.76%</div>
-  </div>
-  <div class="reveal" data-delay="3">
-    <span class="stat-num" data-to="20" data-unit="项">
-      20<small>项</small>
-    </span>
-    <div class="stat-label" data-zh="竞赛获奖" data-en="Competition Awards">竞赛获奖</div>
-    <div class="stat-note" data-zh="全国性 17 · 省赛区域 3" data-en="17 national · 3 regional">全国性 17 · 省赛区域 3</div>
-  </div></div>
-
-    <ul class="award-list">
-  <li class="award-row reveal">
-    <span class="award-date">2025-04-14</span>
+    <div class="award-panel" data-award-panel>
+      <div class="award-toolbar" data-award-controls hidden>
+        <div class="award-years" role="group" aria-label="按年份筛选" data-zh-label="按年份筛选" data-en-label="Filter by year">
+          <button type="button" class="award-filter" data-award-filter="all" aria-pressed="true" aria-controls="award-list" data-zh="全部年份" data-en="All years">全部年份</button>
+          <button type="button" class="award-filter" data-award-filter="2026" aria-pressed="false" aria-controls="award-list">2026</button><button type="button" class="award-filter" data-award-filter="2025" aria-pressed="false" aria-controls="award-list">2025</button>
+        </div>
+        <div class="award-tools">
+          <button type="button" class="award-filter award-sort" data-award-sort aria-pressed="false" aria-controls="award-list">
+            <span aria-hidden="true">⇅</span><span data-zh="最新优先" data-en="Newest first">最新优先</span>
+          </button>
+          <div class="award-search">
+            <label class="sr-only" for="award-query" data-zh="搜索奖项" data-en="Search awards">搜索奖项</label>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.2" cy="8.2" r="4.9"/><path d="m12 12 4 4" stroke-linecap="round"/></svg>
+            <input type="search" id="award-query" placeholder="搜索赛事或奖项" data-zh-placeholder="搜索赛事或奖项" data-en-placeholder="Search contests or awards" aria-controls="award-list">
+          </div>
+        </div>
+      </div>
+      <p class="award-count meta" data-award-count role="status" hidden></p>
+      <ul class="award-list" id="award-list">
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-04-14">2025-04-14</time>
     <span>
       <span class="award-name">第 37 次 CCF-CSP 认证</span>
       <span class="award-meta">CCF-CSP</span>
     </span>
     <span class="award-badge tone-blue"><span data-zh="270 分" data-en="270 pts">270 分</span> · <span data-zh="累计排名前 7.2%" data-en="Top 7.2% overall">累计排名前 7.2%</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-05-06</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-05-06">2025-05-06</time>
     <span>
       <span class="award-name">中国高校计算机大赛 · 团体程序设计天梯赛（2025）</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 中国高校计算机大赛</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="团队三等奖" data-en="Team Third Prize">团队三等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-06-02</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-06-02">2025-06-02</time>
     <span>
       <span class="award-name">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 郑州</span>
       <span class="award-meta"><span data-zh="全国邀请赛" data-en="National Invitational">全国邀请赛</span> · CCPC</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜牌" data-en="Bronze Medal">铜牌</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-07</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-07">2025-07</time>
     <span>
       <span class="award-name">中国高校计算机大赛 · 网络技术挑战赛</span>
       <span class="award-meta"><span data-zh="西北赛区" data-en="Northwest Region">西北赛区</span> · 中国高校计算机大赛</span>
     </span>
     <span class="award-badge tone-blue"><span data-zh="一等奖" data-en="First Prize">一等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-08</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-08">2025-08</time>
     <span>
       <span class="award-name">睿抗机器人开发者大赛（RAICOM）编程技能赛道 省赛</span>
       <span class="award-meta"><span data-zh="省赛" data-en="Provincial">省赛</span> · RAICOM</span>
     </span>
     <span class="award-badge tone-blue"><span data-zh="二等奖" data-en="Second Prize">二等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-08-27</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-08-27">2025-08-27</time>
     <span>
       <span class="award-name">睿抗机器人开发者大赛（RAICOM）编程技能赛道</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · RAICOM</span>
     </span>
     <span class="award-badge tone-gold"><span data-zh="一等奖" data-en="First Prize">一等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-08-30</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-08-30">2025-08-30</time>
     <span>
       <span class="award-name">第 21 届百度之星程序设计大赛（人才专项赛道）</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 百度之星</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜奖" data-en="Bronze Award">铜奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-08-30</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-08-30">2025-08-30</time>
     <span>
       <span class="award-name">第七届码蹄杯程序设计大赛 · 本科院校赛道国赛</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 码蹄杯</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜奖" data-en="Bronze Award">铜奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-09</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-09">2025-09</time>
     <span>
       <span class="award-name">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 南昌</span>
       <span class="award-meta"><span data-zh="全国邀请赛" data-en="National Invitational">全国邀请赛</span> · CCPC</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜牌" data-en="Bronze Medal">铜牌</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-09</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-09">2025-09</time>
     <span>
       <span class="award-name">第八届牛客暑期多校训练营</span>
       <span class="award-meta">牛客</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="三等奖" data-en="Third Prize">三等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2025-12-31</span>
+  <li class="award-row" data-award-year="2025">
+    <time class="award-date" datetime="2025-12-31">2025-12-31</time>
     <span>
       <span class="award-name">第二届 CCF 算法能力大赛（CACC）</span>
       <span class="award-meta">CACC</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="三等奖" data-en="Third Prize">三等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-02</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-02">2026-02</time>
     <span>
       <span class="award-name">第九届牛客寒假算法基础集训营</span>
       <span class="award-meta">牛客</span>
     </span>
     <span class="award-badge tone-gold"><span data-zh="一等奖" data-en="First Prize">一等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-05-06</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-05-06">2026-05-06</time>
     <span>
       <span class="award-name">中国高校计算机大赛 · 团体程序设计天梯赛</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 中国高校计算机大赛</span>
     </span>
     <span class="award-badge tone-silver"><span data-zh="个人二等奖" data-en="Individual Second Prize">个人二等奖</span> · <span data-zh="团队二等奖" data-en="Team Second Prize">团队二等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-05-24</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-05-24">2026-05-24</time>
     <span>
       <span class="award-name">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 秦皇岛</span>
       <span class="award-meta"><span data-zh="全国邀请赛" data-en="National Invitational">全国邀请赛</span> · CCPC</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜牌" data-en="Bronze Medal">铜牌</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-06-03</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-06-03">2026-06-03</time>
     <span>
       <span class="award-name">第 42 次 CCF-CSP 认证</span>
       <span class="award-meta">CCF-CSP</span>
     </span>
     <span class="award-badge tone-blue"><span data-zh="310 分" data-en="310 pts">310 分</span> · <span data-zh="累计排名前 3.46%" data-en="Top 3.46% overall">累计排名前 3.46%</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-06-07</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-06-07">2026-06-07</time>
     <span>
       <span class="award-name">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 贵阳</span>
       <span class="award-meta"><span data-zh="全国邀请赛" data-en="National Invitational">全国邀请赛</span> · CCPC</span>
     </span>
     <span class="award-badge tone-silver"><span data-zh="银牌" data-en="Silver Medal">银牌</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-06-11</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-06-11">2026-06-11</time>
     <span>
       <span class="award-name">第十七届蓝桥杯 · C/C++ 大学 A 组 省赛</span>
       <span class="award-meta"><span data-zh="省赛" data-en="Provincial">省赛</span> · 蓝桥杯</span>
     </span>
     <span class="award-badge tone-blue"><span data-zh="一等奖" data-en="First Prize">一等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-06-17</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-06-17">2026-06-17</time>
     <span>
       <span class="award-name">第十七届蓝桥杯 · C/C++ 大学 A 组 全国总决赛</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 蓝桥杯</span>
     </span>
     <span class="award-badge tone-silver"><span data-zh="二等奖" data-en="Second Prize">二等奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-08</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-08">2026-08</time>
     <span>
       <span class="award-name">第九届牛客暑期多校训练营</span>
       <span class="award-meta">牛客</span>
     </span>
     <span class="award-badge tone-silver"><span data-zh="二等奖" data-en="Second Prize">二等奖</span> · <span data-zh="最终排名 219" data-en="Final rank 219">最终排名 219</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-08-21</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-08-21">2026-08-21</time>
     <span>
       <span class="award-name">第 22 届百度之星程序设计大赛（人才专项赛道）</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 百度之星</span>
     </span>
     <span class="award-badge tone-gold"><span data-zh="金奖" data-en="Gold Award">金奖</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-09-16</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-09-16">2026-09-16</time>
     <span>
       <span class="award-name">第 43 次 CCF-CSP 认证</span>
       <span class="award-meta">CCF-CSP</span>
     </span>
     <span class="award-badge tone-blue"><span data-zh="355 分" data-en="355 pts">355 分</span> · <span data-zh="累计排名前 1.76%" data-en="Top 1.76% overall">累计排名前 1.76%</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-10</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-10">2026-10</time>
     <span>
       <span class="award-name">中国大学生程序设计竞赛（CCPC）· 全国赛 长春站</span>
       <span class="award-meta"><span data-zh="全国赛" data-en="National Contest">全国赛</span> · CCPC</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜牌" data-en="Bronze Medal">铜牌</span></span>
   </li>
-  <li class="award-row reveal">
-    <span class="award-date">2026-10</span>
+  <li class="award-row" data-award-year="2026">
+    <time class="award-date" datetime="2026-10">2026-10</time>
     <span>
       <span class="award-name">第 22 届百度之星程序设计大赛 · 决赛</span>
       <span class="award-meta"><span data-zh="全国总决赛" data-en="National Final">全国总决赛</span> · 百度之星</span>
     </span>
     <span class="award-badge tone-bronze"><span data-zh="铜奖" data-en="Bronze Award">铜奖</span></span>
   </li></ul>
-    
+      <div class="award-empty" data-award-empty hidden>
+        <p data-zh="没有符合筛选条件的奖项。" data-en="No awards match the current filters.">没有符合筛选条件的奖项。</p>
+        <button class="award-filter" type="button" data-award-reset data-zh="清除筛选" data-en="Clear filters">清除筛选</button>
+      </div>
+    </div>
+
     <details class="award-more">
       <summary class="pill" data-zh="证书清单 · 25" data-en="Certificates · 25">证书清单 · 25</summary>
       <ul class="cert-items"><li><span class="award-name">CCF-CSP 第 37 次认证成绩单</span><span class="award-meta">第 37 次 CCF-CSP 认证</span></li><li><span class="award-name">2025 团体程序设计天梯赛 全国总决赛 团队三等奖证书</span><span class="award-meta">中国高校计算机大赛 · 团体程序设计天梯赛（2025）</span></li><li><span class="award-name">2025 CCPC 全国邀请赛（郑州）铜牌证书</span><span class="award-meta">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 郑州</span></li><li><span class="award-name">中国高校计算机大赛 · 网络技术挑战赛 西北赛区 一等奖证书</span><span class="award-meta">中国高校计算机大赛 · 网络技术挑战赛</span></li><li><span class="award-name">睿抗机器人开发者大赛（RAICOM）编程技能赛道 省赛 二等奖证书</span><span class="award-meta">睿抗机器人开发者大赛（RAICOM）编程技能赛道 省赛</span></li><li><span class="award-name">睿抗机器人开发者大赛（RAICOM）编程技能赛道 全国总决赛 一等奖证书</span><span class="award-meta">睿抗机器人开发者大赛（RAICOM）编程技能赛道</span></li><li><span class="award-name">第 21 届百度之星程序设计大赛 决赛（人才专项赛道）铜奖证书</span><span class="award-meta">第 21 届百度之星程序设计大赛（人才专项赛道）</span></li><li><span class="award-name">第 21 届百度之星程序设计大赛 初赛（人才专项赛道）获奖证书</span><span class="award-meta">第 21 届百度之星程序设计大赛（人才专项赛道）</span></li><li><span class="award-name">第七届码蹄杯程序设计大赛 本科院校赛道国赛 铜奖证书</span><span class="award-meta">第七届码蹄杯程序设计大赛 · 本科院校赛道国赛</span></li><li><span class="award-name">2025 CCPC 全国邀请赛（南昌）铜奖证书</span><span class="award-meta">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 南昌</span></li><li><span class="award-name">第八届牛客暑期多校训练营 三等奖证书</span><span class="award-meta">第八届牛客暑期多校训练营</span></li><li><span class="award-name">第八届牛客暑期多校训练营 排名证书</span><span class="award-meta">第八届牛客暑期多校训练营</span></li><li><span class="award-name">第二届 CCF 算法能力大赛（CACC）三等奖证书</span><span class="award-meta">第二届 CCF 算法能力大赛（CACC）</span></li><li><span class="award-name">第九届牛客寒假算法基础集训营 一等奖证书</span><span class="award-meta">第九届牛客寒假算法基础集训营</span></li><li><span class="award-name">2026 团体程序设计天梯赛 全国总决赛 个人二等奖证书</span><span class="award-meta">中国高校计算机大赛 · 团体程序设计天梯赛</span></li><li><span class="award-name">2026 团体程序设计天梯赛 全国总决赛 团队二等奖证书（团队）</span><span class="award-meta">中国高校计算机大赛 · 团体程序设计天梯赛</span></li><li><span class="award-name">2026 团体程序设计天梯赛 全国总决赛 团队二等奖证书（队员）</span><span class="award-meta">中国高校计算机大赛 · 团体程序设计天梯赛</span></li><li><span class="award-name">2026 CCPC 全国邀请赛（秦皇岛）铜奖证书</span><span class="award-meta">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 秦皇岛</span></li><li><span class="award-name">2026 CCPC 全国邀请赛（贵阳）银奖证书</span><span class="award-meta">中国大学生程序设计竞赛（CCPC）全国邀请赛 · 贵阳</span></li><li><span class="award-name">第十七届蓝桥杯 C/C++ 大学 A 组 省赛 一等奖证书</span><span class="award-meta">第十七届蓝桥杯 · C/C++ 大学 A 组 省赛</span></li><li><span class="award-name">第十七届蓝桥杯 C/C++ 大学 A 组 全国总决赛 二等奖证书</span><span class="award-meta">第十七届蓝桥杯 · C/C++ 大学 A 组 全国总决赛</span></li><li><span class="award-name">第九届牛客暑期多校训练营 二等奖证书</span><span class="award-meta">第九届牛客暑期多校训练营</span></li><li><span class="award-name">第九届牛客暑期多校训练营 排名证书（最终排名 219）</span><span class="award-meta">第九届牛客暑期多校训练营</span></li><li><span class="award-name">第 22 届百度之星程序设计大赛 决赛（人才专项赛道）金奖证书</span><span class="award-meta">第 22 届百度之星程序设计大赛（人才专项赛道）</span></li><li><span class="award-name">第 22 届百度之星程序设计大赛 决赛 铜奖证书</span><span class="award-meta">第 22 届百度之星程序设计大赛 · 决赛</span></li></ul>
@@ -528,87 +525,144 @@
 <section id="timeline" class="section has-ghost">
   <div class="section-ghost" aria-hidden="true"><div class="wrap"><div class="ghost">PATH SO FAR</div></div></div>
   <div class="wrap">
-    
-  <header class="sec-head reveal">
-    <span class="sec-num">/03</span>
-    <h2 class="sec-title">路径<span class="en">PATH SO FAR</span></h2>
+
+  <header class="sec-head">
+    <span class="sec-num" aria-hidden="true">/03</span>
+    <h2 class="sec-title"><span lang="zh-CN">路径</span><span class="en" lang="en">Path so far</span></h2>
     <p class="sec-note">2024 — 2026</p>
   </header>
+    <p class="tl-intro" data-zh="几年算法、竞赛，以及一些我决定动手做出来的东西。" data-en="A few years of algorithms, contests, and some things I decided to actually build.">几年算法、竞赛，以及一些我决定动手做出来的东西。</p>
+    <div class="tl-frame" style="--tl-columns:4">
+      <p class="tl-caption meta" lang="en" aria-hidden="true"><span>FLIGHT PATH</span><span>04 WAYPOINTS</span></p>
+      <ol class="tl-track" role="list" data-tl-track>
 
-    <p class="tl-intro reveal" data-zh="几年算法、竞赛，以及一些我决定动手做出来的东西。" data-en="A few years of algorithms, contests, and some things I decided to actually build.">几年算法、竞赛，以及一些我决定动手做出来的东西。</p>
-
-    <div class="tl-track" data-tl-track>
-      <svg class="tl-svg" aria-hidden="true" preserveAspectRatio="none">
-        <defs>
-          <!-- 路径末端淡出：越靠近「还没有发生」的部分越轻 -->
-          <linearGradient id="tl-fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="var(--accent)"/>
-            <stop offset="0.72" stop-color="var(--accent)"/>
-            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="tl-path" d="" stroke="url(#tl-fade)"/>
-      </svg>
-      
-  <article class="tl-stop is-left" data-tl-stop>
-    <span class="tl-node" data-tl-node aria-hidden="true">
-      <span class="tl-node-core"></span>
+  <li class="tl-stop" id="waypoint-1" data-tl-stop>
+    <span class="tl-pin">
+      <span class="tl-node" aria-hidden="true" data-tl-node></span>
+      <button class="tl-pick" type="button" data-waypoint-pick hidden tabindex="-1" aria-expanded="false"
+        aria-controls="waypoint-1-log" aria-label="2024"></button>
     </span>
     <div class="tl-body">
-      <span class="tl-tag">START</span>
+      <div class="tl-stamp" lang="en">
+        <span class="tl-index" aria-hidden="true">01</span>
+        <span class="tl-tag">START</span>
+      </div>
       <h3 class="tl-year">2024</h3>
       <p class="tl-line" data-zh="入学太原理工大学人工智能学院。" data-en="Started at the AI college, Taiyuan University of Technology.">入学太原理工大学人工智能学院。</p><p class="tl-line" data-zh="开始系统训练算法竞赛，主战场 Codeforces。" data-en="Began training for competitive programming in earnest, mostly on Codeforces.">开始系统训练算法竞赛，主战场 Codeforces。</p>
-      <p class="tl-keys"><span>AI</span><span>C++</span><span>Algorithms</span></p>
-      
+      <ul class="tl-miles"><li lang="en">AI</li><li lang="en">C++</li><li lang="en">Algorithms</li></ul>
+      <details class="tl-log" id="waypoint-1-log" name="waypoint-notes" data-waypoint-log>
+    <summary>
+      <span class="tl-log-more" data-zh="查看站点记录" data-en="View waypoint notes">查看站点记录</span>
+      <span class="tl-log-less" data-zh="收起站点记录" data-en="Hide waypoint notes">收起站点记录</span>
+      <span class="tl-log-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="tl-log-body">
+      <p data-zh="学习从人工智能课程起步，竞赛训练则从 C++ 和 Codeforces 展开。" data-en="My coursework started with AI, while C++ and Codeforces gave me a place to practice algorithms.">学习从人工智能课程起步，竞赛训练则从 C++ 和 Codeforces 展开。</p>
+      <a href="#about"><span data-zh="看看我在学什么" data-en="See what I study">看看我在学什么</span><span aria-hidden="true">↗</span></a>
     </div>
-  </article>
-  <article class="tl-stop is-right" data-tl-stop>
-    <span class="tl-node" data-tl-node aria-hidden="true">
-      <span class="tl-node-core"></span>
+  </details>
+    </div>
+  </li>
+  <li class="tl-stop" id="waypoint-2" data-tl-stop>
+    <span class="tl-pin">
+      <span class="tl-node" aria-hidden="true" data-tl-node></span>
+      <button class="tl-pick" type="button" data-waypoint-pick hidden tabindex="-1" aria-expanded="false"
+        aria-controls="waypoint-2-log" aria-label="2025"></button>
     </span>
     <div class="tl-body">
-      <span class="tl-tag">COMPETE</span>
+      <div class="tl-stamp" lang="en">
+        <span class="tl-index" aria-hidden="true">02</span>
+        <span class="tl-tag">COMPETE</span>
+      </div>
       <h3 class="tl-year">2025</h3>
       <p class="tl-line" data-zh="第一年正式参赛。" data-en="First year of real competition.">第一年正式参赛。</p><p class="tl-line" data-zh="从省赛一路打到全国总决赛。" data-en="Worked my way up from provincial rounds to national finals.">从省赛一路打到全国总决赛。</p>
-      
-      <ul class="tl-miles"><li>CSP 270</li><li>CCPC × 2</li><li>RAICOM</li></ul>
+      <ul class="tl-miles"><li lang="en">CSP 270</li><li lang="en">CCPC × 2</li><li lang="en">RAICOM</li></ul>
+      <details class="tl-log" id="waypoint-2-log" name="waypoint-notes" data-waypoint-log>
+    <summary>
+      <span class="tl-log-more" data-zh="查看站点记录" data-en="View waypoint notes">查看站点记录</span>
+      <span class="tl-log-less" data-zh="收起站点记录" data-en="Hide waypoint notes">收起站点记录</span>
+      <span class="tl-log-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="tl-log-body">
+      <p data-zh="第一次有了完整的赛季。从省赛到全国总决赛，竞赛页收录了这一路的公开记录。" data-en="My first full season took me from provincial contests to national finals. The competition section has the public record.">第一次有了完整的赛季。从省赛到全国总决赛，竞赛页收录了这一路的公开记录。</p>
+      <a href="#competition"><span data-zh="查看竞赛记录" data-en="Browse contest records">查看竞赛记录</span><span aria-hidden="true">↗</span></a>
     </div>
-  </article>
-  <article class="tl-stop is-left" data-tl-stop>
-    <span class="tl-node" data-tl-node aria-hidden="true">
-      <span class="tl-node-core"></span>
+  </details>
+    </div>
+  </li>
+  <li class="tl-stop is-latest" id="waypoint-3" data-tl-stop>
+    <span class="tl-pin">
+      <span class="tl-node" aria-hidden="true" data-tl-node></span>
+      <button class="tl-pick" type="button" data-waypoint-pick hidden tabindex="-1" aria-expanded="false"
+        aria-controls="waypoint-3-log" aria-label="2026"></button>
     </span>
     <div class="tl-body">
-      <span class="tl-tag">BUILD</span>
+      <div class="tl-stamp" lang="en">
+        <span class="tl-index" aria-hidden="true">03</span>
+        <span class="tl-tag">BUILD</span>
+      </div>
       <h3 class="tl-year">2026</h3>
       <p class="tl-line" data-zh="竞赛不再只是竞赛。" data-en="Competition stopped being just competition.">竞赛不再只是竞赛。</p><p class="tl-line" data-zh="开始把训练、数据和算法做成能用的工具。" data-en="Started turning training, data and algorithms into tools I could actually use.">开始把训练、数据和算法做成能用的工具。</p>
-      
-      <ul class="tl-miles"><li>CSP 355</li><li>CF 2089</li><li>Website</li></ul>
+      <ul class="tl-miles"><li lang="en">CSP 355</li><li lang="en">CF 2089</li><li lang="en">Website</li></ul>
+      <details class="tl-log" id="waypoint-3-log" name="waypoint-notes" data-waypoint-log>
+    <summary>
+      <span class="tl-log-more" data-zh="查看站点记录" data-en="View waypoint notes">查看站点记录</span>
+      <span class="tl-log-less" data-zh="收起站点记录" data-en="Hide waypoint notes">收起站点记录</span>
+      <span class="tl-log-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="tl-log-body">
+      <p data-zh="我把公开评分和竞赛记录整理进这个站点。项目页的曲线可以逐场查看评分变化。" data-en="I brought public ratings and contest records into this site. The projects section lets you explore the ratings round by round.">我把公开评分和竞赛记录整理进这个站点。项目页的曲线可以逐场查看评分变化。</p>
+      <a href="#work"><span data-zh="探索项目与评分" data-en="Explore projects and ratings">探索项目与评分</span><span aria-hidden="true">↗</span></a>
     </div>
-  </article>
-      
-  <article class="tl-stop is-next is-right" data-tl-stop>
-    <span class="tl-node is-open" data-tl-node aria-hidden="true">
-      <span class="tl-node-core"></span>
+  </details>
+    </div>
+  </li>
+
+  <li class="tl-stop is-next" id="waypoint-4" data-tl-stop>
+    <span class="tl-pin">
+      <span class="tl-node" aria-hidden="true" data-tl-node></span>
+      <button class="tl-pick" type="button" data-waypoint-pick hidden tabindex="-1" aria-expanded="false"
+        aria-controls="waypoint-4-log" aria-label="NEXT"></button>
     </span>
     <div class="tl-body">
-      <span class="tl-tag">NEXT</span>
-      <p class="tl-line tl-line-next" data-zh="这条路还在生成中。" data-en="This path is still being generated.">这条路还在生成中。</p>
-    </div>
-  </article>
-    </div>
+      <div class="tl-stamp" lang="en">
+        <span class="tl-index" aria-hidden="true">04</span>
+        <span class="tl-tag">OUTBOUND</span>
+      </div>
+      <h3 class="tl-year" lang="en">NEXT</h3>
+      <p class="tl-line" data-zh="这条路还在生成中。" data-en="This path is still being generated.">这条路还在生成中。</p>
 
-    <p class="tl-cta" data-tl-cta>PATH CONTINUES <span aria-hidden="true">→</span></p>
+      <details class="tl-log" id="waypoint-4-log" name="waypoint-notes" data-waypoint-log>
+    <summary>
+      <span class="tl-log-more" data-zh="查看站点记录" data-en="View waypoint notes">查看站点记录</span>
+      <span class="tl-log-less" data-zh="收起站点记录" data-en="Hide waypoint notes">收起站点记录</span>
+      <span class="tl-log-icon" aria-hidden="true"></span>
+    </summary>
+    <div class="tl-log-body">
+      <p data-zh="如果你也对算法竞赛、人工智能或个人项目感兴趣，欢迎来聊聊。" data-en="If you are interested in programming contests, AI, or personal projects, feel free to get in touch.">如果你也对算法竞赛、人工智能或个人项目感兴趣，欢迎来聊聊。</p>
+      <a href="#contact"><span data-zh="和我聊聊" data-en="Get in touch">和我聊聊</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </details>
+    </div>
+  </li>
+      </ol>
+      <svg class="tl-svg" aria-hidden="true" preserveAspectRatio="none">
+        <path class="tl-trail"/>
+        <path class="tl-path" d=""/>
+        <path class="tl-future"/>
+        <path class="tl-signal" pathLength="1"/>
+      </svg>
+    </div>
   </div>
 </section>
 
 <section id="about" class="section has-ghost">
   <div class="section-ghost" aria-hidden="true"><div class="wrap"><div class="ghost">ABOUT</div></div></div>
   <div class="wrap">
-    
-  <header class="sec-head reveal">
-    <span class="sec-num">/04</span>
-    <h2 class="sec-title">关于<span class="en">About</span></h2>
+
+  <header class="sec-head">
+    <span class="sec-num" aria-hidden="true">/04</span>
+    <h2 class="sec-title"><span lang="zh-CN">关于</span><span class="en" lang="en">About</span></h2>
     <p class="sec-note" data-zh="关于我在做什么，而不是一串履历字段。" data-en="About what I&#39;m actually doing, not a list of résumé fields.">关于我在做什么，而不是一串履历字段。</p>
   </header>
 
@@ -662,12 +716,12 @@
       <div class="c-8-12">
     <div class="reveal">
       <div class="meta" data-zh="2026.01 – 至今" data-en="2026.01 – present">2026.01 – 至今</div>
-      <h3 class="work-title" style="font-size:var(--fs-h3)" data-zh="太原理工大学 ACM 校队" data-en="ACM Competitive Programming Team, TYUT">太原理工大学 ACM 校队 <span class="campus-role" data-zh="队长" data-en="Captain">队长</span></h3>
-      
+      <h3 class="work-title" style="font-size:var(--fs-h3)"><span data-zh="太原理工大学 ACM 校队" data-en="ACM Competitive Programming Team, TYUT">太原理工大学 ACM 校队</span> <span class="campus-role" data-zh="队长" data-en="Captain">队长</span></h3>
+
     </div>
     <div class="reveal">
       <div class="meta">2024.09 – 2025.06</div>
-      <h3 class="work-title" style="font-size:var(--fs-h3)" data-zh="太原理工大学 自律委员会 学风建设部" data-en="Self-Discipline Committee · Academic Atmosphere Dept., TYUT">太原理工大学 自律委员会 学风建设部</h3>
+      <h3 class="work-title" style="font-size:var(--fs-h3)"><span data-zh="太原理工大学 自律委员会 学风建设部" data-en="Self-Discipline Committee · Academic Atmosphere Dept., TYUT">太原理工大学 自律委员会 学风建设部</span></h3>
       <ul class="tl-items" style="margin-top:.9rem"><li data-zh="参与学院日常学风督查，负责课堂出勤与自习纪律检查并做记录上报。" data-en="Took part in daily academic-conduct inspections: checked class attendance and study-room discipline, kept records and reported them.">参与学院日常学风督查，负责课堂出勤与自习纪律检查并做记录上报。</li><li data-zh="对接班级学习委员协调检查时间与结果反馈，保证检查按计划推进。" data-en="Coordinated schedules and result feedback with each class&#39;s academic representative so inspections stayed on plan.">对接班级学习委员协调检查时间与结果反馈，保证检查按计划推进。</li></ul>
     </div></div>
     </div>
@@ -677,11 +731,11 @@
 <section id="contact" class="section has-ghost">
   <div class="section-ghost" aria-hidden="true"><div class="wrap"><div class="ghost">CONTACT</div></div></div>
   <div class="wrap">
-    
-  <header class="sec-head reveal">
-    <span class="sec-num">/05</span>
-    <h2 class="sec-title">联系<span class="en">Contact</span></h2>
-    
+
+  <header class="sec-head">
+    <span class="sec-num" aria-hidden="true">/05</span>
+    <h2 class="sec-title"><span lang="zh-CN">联系</span><span class="en" lang="en">Contact</span></h2>
+
   </header>
 
     <p class="contact-kicker reveal">The path continues</p>
@@ -696,11 +750,11 @@
       有想法、想聊算法或竞赛，或者只是想指出这个站哪里做得不好 —— 都欢迎写信给我。
     </p>
 
-    <div class="contact-links reveal" data-delay="2"><a class="pill is-solid" href="mailto:2673052046@qq.com"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7 12 13.2 20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>2673052046@qq.com</a><a class="pill" href="https://github.com/Wat-sons" target="_blank" rel="noopener"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.9 5.7-5.6 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span>GitHub · Wat-sons<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+    <div class="contact-links reveal" data-delay="2"><a class="pill is-solid" href="mailto:2673052046@qq.com"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7 12 13.2 20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>2673052046@qq.com</span></a><a class="pill" href="https://github.com/Wat-sons" target="_blank" rel="noopener"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.9 5.7-5.6 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span><span>GitHub · Wat-sons</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a><a class="pill" href="https://ac.nowcoder.com/acm/contest/profile/951251697" target="_blank" rel="noopener"><span class="ico"><img src="data:image/png;base64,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" alt="" width="14" height="14" loading="lazy" decoding="async"></span>牛客 · quchen666<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+  <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a><a class="pill" href="https://ac.nowcoder.com/acm/contest/profile/951251697" target="_blank" rel="noopener"><span class="ico"><img src="data:image/png;base64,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" alt="" width="14" height="14" loading="lazy" decoding="async"></span><span data-zh="牛客 · quchen666" data-en="Nowcoder · quchen666">牛客 · quchen666</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a><a class="pill" href="https://www.cnblogs.com/quchen-blog" target="_blank" rel="noopener"><span class="ico"><img src="data:image/png;base64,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" alt="" width="14" height="14" loading="lazy" decoding="async"></span>技术博客<svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
+  <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a><a class="pill" href="https://www.cnblogs.com/quchen-blog" target="_blank" rel="noopener"><span class="ico"><img src="data:image/png;base64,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" alt="" width="14" height="14" loading="lazy" decoding="async"></span><span data-zh="技术博客" data-en="Technical blog">技术博客</span><svg class="arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none"
   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a></div>
 
@@ -731,7 +785,7 @@
         AI · Algorithms · Building
       </div>
     </div>
-    
+
       <div class="site-age" data-site-age data-since="2026-10-01T13:43:21Z"
             data-zh-title="自 2026-10-01 首次上线至今的墙钟时间，不代表服务器在线时长" data-en-title="Wall-clock time since the first deploy on 2026-10-01. Not server uptime.">
         <svg class="age-orbit" viewBox="0 0 16 16" aria-hidden="true">
@@ -749,12 +803,113 @@
   <path d="M7 12V2M3 6l4-4 4 4"/></svg></a>
   </div>
 </footer>
+<dialog class="site-find" id="site-find" aria-labelledby="site-find-title" data-site-find>
+    <div class="site-find-inner">
+      <div class="site-find-head">
+        <div>
+          <p class="site-find-kicker meta" lang="en"><span></span> QUCHEN / SITE INDEX</p>
+          <h2 id="site-find-title" data-zh="快速跳转" data-en="Quick jump">快速跳转</h2>
+        </div>
+        <button class="site-find-close" type="button" data-site-find-close aria-label="关闭"
+          data-zh-label="关闭" data-en-label="Close">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="site-find-query">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.75"/><path d="m12.1 12.1 4.3 4.3"/></svg>
+        <input type="search" role="combobox" aria-autocomplete="list" aria-controls="site-find-list" aria-expanded="true"
+          aria-label="搜索区块、项目或年份" data-zh-label="搜索区块、项目或年份" data-en-label="Search sections, projects, or years"
+          placeholder="搜索项目、竞赛或年份…" data-zh-placeholder="搜索项目、竞赛或年份…" data-en-placeholder="Search projects, contests, or years…"
+          data-site-find-input autocomplete="off" spellcheck="false" autofocus>
+      </div>
+      <p class="site-find-count" role="status" data-site-find-count></p>
+      <ul class="site-find-list" id="site-find-list" role="listbox" aria-label="跳转目标"
+        data-zh-label="跳转目标" data-en-label="Jump targets"><li class="site-find-option" id="site-result-0" role="option" aria-selected="false"
+      data-find-target="top" data-find-text="首页 Home 首屏 introduction top 区块 Section">
+      <span class="site-find-code" aria-hidden="true">01</span>
+      <span class="site-find-name" data-zh="首页" data-en="Home">首页</span>
+      <span class="site-find-kind" data-zh="区块" data-en="Section">区块</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-1" role="option" aria-selected="false"
+      data-find-target="work" data-find-text="项目 Selected Work 作品 工作 projects work 区块 Section">
+      <span class="site-find-code" aria-hidden="true">01</span>
+      <span class="site-find-name" data-zh="项目" data-en="Selected Work">项目</span>
+      <span class="site-find-kind" data-zh="区块" data-en="Section">区块</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-2" role="option" aria-selected="false"
+      data-find-target="competition" data-find-text="竞赛记录 Competition 奖项 获奖 awards contests competition 区块 Section">
+      <span class="site-find-code" aria-hidden="true">01</span>
+      <span class="site-find-name" data-zh="竞赛记录" data-en="Competition">竞赛记录</span>
+      <span class="site-find-kind" data-zh="区块" data-en="Section">区块</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-3" role="option" aria-selected="false"
+      data-find-target="timeline" data-find-text="路径 Timeline 航线 时间线 年份 flight path timeline 区块 Section">
+      <span class="site-find-code" aria-hidden="true">01</span>
+      <span class="site-find-name" data-zh="路径" data-en="Timeline">路径</span>
+      <span class="site-find-kind" data-zh="区块" data-en="Section">区块</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-4" role="option" aria-selected="false"
+      data-find-target="about" data-find-text="关于我 About 学习 个人简介 profile education about 区块 Section">
+      <span class="site-find-code" aria-hidden="true">01</span>
+      <span class="site-find-name" data-zh="关于我" data-en="About">关于我</span>
+      <span class="site-find-kind" data-zh="区块" data-en="Section">区块</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-5" role="option" aria-selected="false"
+      data-find-target="contact" data-find-text="联系 Contact 邮箱 邮件 email blog github contact 区块 Section">
+      <span class="site-find-code" aria-hidden="true">01</span>
+      <span class="site-find-name" data-zh="联系" data-en="Contact">联系</span>
+      <span class="site-find-kind" data-zh="区块" data-en="Section">区块</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-6" role="option" aria-selected="false"
+      data-find-target="project-homepage" data-find-text="数据驱动个人主页 Data-Driven Homepage Static Site Zero Dependency GitHub Pages project-homepage 项目 Project">
+      <span class="site-find-code" aria-hidden="true">02</span>
+      <span class="site-find-name" data-zh="数据驱动个人主页" data-en="Data-Driven Homepage">数据驱动个人主页</span>
+      <span class="site-find-kind" data-zh="项目" data-en="Project">项目</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-7" role="option" aria-selected="false"
+      data-find-target="project-competitive-programming" data-find-text="算法竞赛训练体系 Competitive Programming C++ Algorithms Codeforces CCPC project-competitive-programming 项目 Project">
+      <span class="site-find-code" aria-hidden="true">02</span>
+      <span class="site-find-name" data-zh="算法竞赛训练体系" data-en="Competitive Programming">算法竞赛训练体系</span>
+      <span class="site-find-kind" data-zh="项目" data-en="Project">项目</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-8" role="option" aria-selected="false"
+      data-find-target="waypoint-1" data-find-text="2024 / START 2024 / START 路径 航线 时间线 timeline flight path waypoint-1 站点 Waypoint">
+      <span class="site-find-code" aria-hidden="true">03</span>
+      <span class="site-find-name" lang="en">2024 / START</span>
+      <span class="site-find-kind" data-zh="站点" data-en="Waypoint">站点</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-9" role="option" aria-selected="false"
+      data-find-target="waypoint-2" data-find-text="2025 / COMPETE 2025 / COMPETE 路径 航线 时间线 timeline flight path waypoint-2 站点 Waypoint">
+      <span class="site-find-code" aria-hidden="true">03</span>
+      <span class="site-find-name" lang="en">2025 / COMPETE</span>
+      <span class="site-find-kind" data-zh="站点" data-en="Waypoint">站点</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-10" role="option" aria-selected="false"
+      data-find-target="waypoint-3" data-find-text="2026 / BUILD 2026 / BUILD 路径 航线 时间线 timeline flight path waypoint-3 站点 Waypoint">
+      <span class="site-find-code" aria-hidden="true">03</span>
+      <span class="site-find-name" lang="en">2026 / BUILD</span>
+      <span class="site-find-kind" data-zh="站点" data-en="Waypoint">站点</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li><li class="site-find-option" id="site-result-11" role="option" aria-selected="false"
+      data-find-target="waypoint-4" data-find-text="NEXT NEXT 路径 航线 时间线 timeline flight path waypoint-4 站点 Waypoint">
+      <span class="site-find-code" aria-hidden="true">03</span>
+      <span class="site-find-name" lang="en">NEXT</span>
+      <span class="site-find-kind" data-zh="站点" data-en="Waypoint">站点</span>
+      <span class="site-find-arrow" aria-hidden="true">↗</span>
+    </li></ul>
+      <p class="site-find-empty" data-site-find-empty hidden data-zh="没有匹配项，试试 2025、Codeforces 或竞赛。" data-en="No matches. Try 2025, Codeforces, or competition.">没有匹配项，试试 2025、Codeforces 或竞赛。</p>
+      <p class="site-find-foot" aria-hidden="true">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择" data-en="Select">选择</span></span>
+        <span><kbd>↵</kbd> <span data-zh="前往" data-en="Go">前往</span></span>
+        <span><kbd>Esc</kbd> <span data-zh="关闭" data-en="Close">关闭</span></span>
+      </p>
+    </div>
+  </dialog>
 
 <noscript>
-  <div class="noscript-note">浏览器禁用了 JavaScript：全部文字内容仍可正常阅读，仅导航高亮、滚动进度与数字动画不可用。</div>
+  <div class="noscript-note">全部内容可直接阅读。启用 JavaScript 后可以切换语言与主题，并筛选奖项。</div>
 </noscript>
 
-<script id="site-data" type="application/json">{"cf":{"primary":"quchen","handles":[{"handle":"quchen","rating":1799,"maxRating":1799,"rank":"expert","maxRank":"expert","titlePhoto":"https://userpic.codeforces.org/4469329/title/c5ed9270d6b4d30c.jpg","ratingHistory":[{"contestId":2102,"name":"Codeforces Round 1024 (Div. 2)","rating":405,"delta":405,"at":"2025-05-11T17:05:00.000Z"},{"contestId":2109,"name":"Codeforces Round 1025 (Div. 2)","rating":772,"delta":367,"at":"2025-05-17T16:50:00.000Z"},{"contestId":2110,"name":"Codeforces Round 1026 (Div. 2)","rating":974,"delta":202,"at":"2025-05-24T16:35:00.000Z"},{"contestId":2114,"name":"Codeforces Round 1027 (Div. 3)","rating":1115,"delta":141,"at":"2025-05-26T16:50:00.000Z"},{"contestId":2111,"name":"Educational Codeforces Round 179 (Rated for Div. 2)","rating":1190,"delta":75,"at":"2025-06-03T16:35:00.000Z"},{"contestId":2117,"name":"Codeforces Round 1029 (Div. 3)","rating":1206,"delta":16,"at":"2025-06-08T16:50:00.000Z"},{"contestId":2121,"name":"Codeforces Round 1032 (Div. 3)","rating":1208,"delta":2,"at":"2025-06-17T16:50:00.000Z"},{"contestId":2122,"name":"Order Capital Round 1 (Codeforces Round 1038, Div. 1 + Div. 2)","rating":1173,"delta":-35,"at":"2025-07-19T16:50:00.000Z"},{"contestId":2125,"name":"Educational Codeforces Round 181 (Rated for Div. 2)","rating":1205,"delta":32,"at":"2025-07-22T16:35:00.000Z"},{"contestId":2128,"name":"Codeforces Round 1039 (Div. 2)","rating":1286,"delta":81,"at":"2025-07-27T16:35:00.000Z"},{"contestId":2130,"name":"Codeforces Round 1040 (Div. 2)","rating":1286,"delta":0,"at":"2025-07-31T17:35:00.000Z"},{"contestId":2131,"name":"Codeforces Round 1042 (Div. 3)","rating":1278,"delta":-8,"at":"2025-08-10T16:50:00.000Z"},{"contestId":2132,"name":"Codeforces Round 1043 (Div. 3)","rating":1347,"delta":69,"at":"2025-08-21T16:50:00.000Z"},{"contestId":2133,"name":"Codeforces Round 1044 (Div. 2)","rating":1443,"delta":96,"at":"2025-08-24T16:35:00.000Z"},{"contestId":2134,"name":"Codeforces Round 1045 (Div. 2)","rating":1456,"delta":13,"at":"2025-08-26T16:35:00.000Z"},{"contestId":2140,"name":"Codeforces Round 1049 (Div. 2)","rating":1409,"delta":-47,"at":"2025-09-09T16:35:00.000Z"},{"contestId":2144,"name":"Educational Codeforces Round 182 (Rated for Div. 2)","rating":1488,"delta":79,"at":"2025-09-15T16:35:00.000Z"},{"contestId":2143,"name":"Codeforces Round 1051 (Div. 2)","rating":1510,"delta":22,"at":"2025-09-17T16:35:00.000Z"},{"contestId":2147,"name":"Codeforces Global Round 29 (Div. 1 + Div. 2)","rating":1541,"delta":31,"at":"2025-09-20T17:35:00.000Z"},{"contestId":2146,"name":"Codeforces Round 1052 (Div. 2)","rating":1462,"delta":-79,"at":"2025-09-21T16:50:00.000Z"},{"contestId":2151,"name":"Codeforces Round 1053 (Div. 2)","rating":1515,"delta":53,"at":"2025-09-24T14:50:00.000Z"},{"contestId":2149,"name":"Codeforces Round 1054 (Div. 3)","rating":1557,"delta":42,"at":"2025-09-25T16:50:00.000Z"},{"contestId":2152,"name":"Squarepoint Challenge (Codeforces Round 1055, Div. 1 + Div. 2)","rating":1602,"delta":45,"at":"2025-10-03T17:35:00.000Z"},{"contestId":2155,"name":"Codeforces Round 1056 (Div. 2)","rating":1571,"delta":-31,"at":"2025-10-05T18:35:00.000Z"},{"contestId":2145,"name":"Educational Codeforces Round 183 (Rated for Div. 2)","rating":1509,"delta":-62,"at":"2025-10-06T16:35:00.000Z"},{"contestId":2153,"name":"Codeforces Round 1057 (Div. 2)","rating":1502,"delta":-7,"at":"2025-10-10T16:50:00.000Z"},{"contestId":2160,"name":"Codeforces Round 1058 (Div. 2)","rating":1467,"delta":-35,"at":"2025-10-12T17:05:00.000Z"},{"contestId":2162,"name":"Codeforces Round 1059 (Div. 3)","rating":1468,"delta":1,"at":"2025-10-17T16:50:00.000Z"},{"contestId":2154,"name":"Codeforces Round 1060 (Div. 2)","rating":1439,"delta":-29,"at":"2025-10-19T16:35:00.000Z"},{"contestId":2157,"name":"Codeforces Round 1066 (Div. 1 + Div. 2)","rating":1597,"delta":158,"at":"2025-11-23T12:35:00.000Z"},{"contestId":2158,"name":"Codeforces Round 1067 (Div. 2)","rating":1598,"delta":1,"at":"2025-11-29T16:35:00.000Z"},{"contestId":2176,"name":"Codeforces Round 1070 (Div. 2)","rating":1573,"delta":-25,"at":"2025-12-11T16:35:00.000Z"},{"contestId":2180,"name":"Codeforces Global Round 31 (Div. 1 + Div. 2)","rating":1591,"delta":18,"at":"2025-12-19T17:05:00.000Z"},{"contestId":2179,"name":"Codeforces Round 1071 (Div. 3)","rating":1634,"delta":43,"at":"2025-12-23T17:15:00.000Z"},{"contestId":2178,"name":"Good Bye 2025","rating":1730,"delta":96,"at":"2025-12-27T17:35:00.000Z"},{"contestId":2210,"name":"Codeforces Round 1089 (Div. 2)","rating":1677,"delta":-53,"at":"2026-03-29T16:50:00.000Z"},{"contestId":2225,"name":"Educational Codeforces Round 189 (Rated for Div. 2)","rating":1799,"delta":122,"at":"2026-04-21T16:35:00.000Z"}]},{"handle":"quchen666","rating":1992,"maxRating":2089,"rank":"candidate master","maxRank":"candidate master","titlePhoto":"https://userpic.codeforces.org/5285244/title/131bcb0792fdc229.jpg","ratingHistory":[{"contestId":2167,"name":"Codeforces Round 1062 (Div. 4)","rating":531,"delta":531,"at":"2025-10-28T16:50:00.000Z"},{"contestId":2163,"name":"Codeforces Round 1063 (Div. 2)","rating":807,"delta":276,"at":"2025-11-10T17:05:00.000Z"},{"contestId":2169,"name":"Educational Codeforces Round 184 (Rated for Div. 2)","rating":1112,"delta":305,"at":"2025-11-14T16:35:00.000Z"},{"contestId":2166,"name":"Codeforces Round 1064 (Div. 2)","rating":1510,"delta":398,"at":"2025-11-16T16:35:00.000Z"},{"contestId":2171,"name":"Codeforces Round 1065 (Div. 3)","rating":1617,"delta":107,"at":"2025-11-20T17:05:00.000Z"},{"contestId":2189,"name":"Codeforces Round 1075 (Div. 2)","rating":1707,"delta":90,"at":"2026-01-23T16:35:00.000Z"},{"contestId":2188,"name":"Codeforces Round 1077 (Div. 2)","rating":1729,"delta":22,"at":"2026-01-29T17:35:00.000Z"},{"contestId":2197,"name":"Codeforces Round 1079 (Div. 2)","rating":1755,"delta":26,"at":"2026-02-11T17:35:00.000Z"},{"contestId":2192,"name":"Codeforces Round 1081 (Div. 2)","rating":1677,"delta":-78,"at":"2026-02-21T16:35:00.000Z"},{"contestId":2202,"name":"Codeforces Round 1082 (Div. 2)","rating":1792,"delta":115,"at":"2026-02-23T17:05:00.000Z"},{"contestId":2203,"name":"Educational Codeforces Round 187 (Rated for Div. 2)","rating":1767,"delta":-25,"at":"2026-02-25T16:35:00.000Z"},{"contestId":2205,"name":"Codeforces Round 1083 (Div. 2)","rating":1760,"delta":-7,"at":"2026-02-26T17:05:00.000Z"},{"contestId":2207,"name":"Codeforces Round 1085 (Div. 1 + Div. 2)","rating":1721,"delta":-39,"at":"2026-03-08T17:35:00.000Z"},{"contestId":2208,"name":"Codeforces Round 1086 (Div. 2)","rating":1736,"delta":15,"at":"2026-03-14T16:35:00.000Z"},{"contestId":2204,"name":"Educational Codeforces Round 188 (Rated for Div. 2)","rating":1805,"delta":69,"at":"2026-03-16T16:50:00.000Z"},{"contestId":2209,"name":"Codeforces Round 1087 (Div. 2)","rating":1886,"delta":81,"at":"2026-03-21T16:35:00.000Z"},{"contestId":2211,"name":"Nebius Round 2 (Codeforces Round 1088, Div. 1 + Div. 2)","rating":1926,"delta":40,"at":"2026-03-28T17:15:00.000Z"},{"contestId":2219,"name":"Codeforces Round 1093 (Div. 1)","rating":2089,"delta":163,"at":"2026-04-13T16:35:00.000Z"},{"contestId":2222,"name":"Spectral::Cup 2026 Round 1 (Codeforces Round 1094, Div. 1 + Div. 2)","rating":2086,"delta":-3,"at":"2026-04-25T17:05:00.000Z"},{"contestId":2226,"name":"Codeforces Round 1095 (Div. 2)","rating":2044,"delta":-42,"at":"2026-04-28T16:50:00.000Z"},{"contestId":2230,"name":"Educational Codeforces Round 190 (Rated for Div. 2)","rating":1982,"delta":-62,"at":"2026-05-18T16:35:00.000Z"},{"contestId":2232,"name":"Codeforces Round 1101 (Div. 2)","rating":2016,"delta":34,"at":"2026-05-30T16:35:00.000Z"},{"contestId":2237,"name":"Order Capital Round 2 (Codeforces Round 1104, Div. 1 + Div. 2)","rating":2066,"delta":50,"at":"2026-06-18T17:35:00.000Z"},{"contestId":2238,"name":"Codeforces Round 1106 (Div. 2)","rating":1974,"delta":-92,"at":"2026-06-28T16:35:00.000Z"},{"contestId":2242,"name":"Educational Codeforces Round 192 (Rated for Div. 2)","rating":1923,"delta":-51,"at":"2026-07-06T16:35:00.000Z"},{"contestId":2245,"name":"Spectral::Cup 2026 Round 3 (Codeforces Round 1110, Div. 1 + Div. 2)","rating":1993,"delta":70,"at":"2026-07-16T17:15:00.000Z"},{"contestId":2247,"name":"Codeforces Round 1111 (Div. 2)","rating":2039,"delta":46,"at":"2026-07-18T16:35:00.000Z"},{"contestId":2249,"name":"Codeforces Round 1112 (Div. 1)","rating":1996,"delta":-43,"at":"2026-07-26T17:05:00.000Z"},{"contestId":2252,"name":"Codeforces Round 1115 (Div. 2)","rating":2007,"delta":11,"at":"2026-08-06T16:35:00.000Z"},{"contestId":2253,"name":"Educational Codeforces Round 193 (Rated for Div. 2)","rating":1992,"delta":-15,"at":"2026-08-07T16:35:00.000Z"}]}],"ratedContests":67,"peak":{"handle":"quchen666","maxRating":2089,"maxRank":"candidate master"},"stats":{"submissions":{"quchen":2266,"quchen666":483},"contestsSeen":506,"byStatus":{"practice":393,"other":5,"vp":40,"contest":68},"generatedAt":"2026-10-01T00:20:16+0800"}}}</script>
 <script src="assets/app.js"></script>
 </body>
 </html>

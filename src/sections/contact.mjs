@@ -13,8 +13,8 @@ export const contact = ({ profile, ctx }) => {
     pill({ href: `mailto:${profile.email}`, label: profile.email, variant: "is-solid",
            external: false, arrow: false, ico: "email" }),
     pill({ href: `https://github.com/${profile.github}`, label: `GitHub · ${profile.github}`, ico: "github" }),
-    pill({ href: profile.nowcoder, label: `牛客 · ${profile.nowcoderHandle}`, ico: "nowcoder" }),
-    pill({ href: profile.blog, label: "技术博客", ico: "blog" }),
+    pill({ href: profile.nowcoder, label: `牛客 · ${profile.nowcoderHandle}`, labelEn: `Nowcoder · ${profile.nowcoderHandle}`, ico: "nowcoder" }),
+    pill({ href: profile.blog, label: "技术博客", labelEn: "Technical blog", ico: "blog" }),
   ].join("");
 
   return `

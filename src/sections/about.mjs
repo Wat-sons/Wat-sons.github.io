@@ -41,7 +41,7 @@ export const about = ({ profile, ctx }) => {
     return `
     <div class="reveal">
       <div class="meta"${bi(c.period, c.periodEn)}>${esc(c.period)}</div>
-      <h3 class="work-title" style="font-size:var(--fs-h3)"${bi(c.org, c.orgEn)}>${esc(c.org)}${role}</h3>
+      <h3 class="work-title" style="font-size:var(--fs-h3)"><span${bi(c.org, c.orgEn)}>${esc(c.org)}</span>${role}</h3>
       ${pts}
     </div>`;
   }).join("");

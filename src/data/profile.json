@@ -31,8 +31,6 @@
     }
   ],
   "hero": {
-    "railLeft": "[QUCHEN]",
-    "railRight": "AI · ALGORITHMS · BUILDING",
     "eyebrow": "Artificial Intelligence · Competitive Programming",
     "headline": [
       "I BUILD",
@@ -40,8 +38,8 @@
       "AI & ALGORITHMS."
     ],
     "markLine": 2,
-    "lead": "太原理工大学人工智能学院在读，日常在 Codeforces 上刷题，也把算法写成能跑起来、能被人用的小工具。这里放我做过的东西、拿到的成绩，以及正在琢磨的问题。",
-    "leadEn": "I'm studying in the AI college at Taiyuan University of Technology. Most days I'm on Codeforces, and I like turning algorithms into small tools that actually run and that people can use. This is where I keep what I've made, what I've won, and whatever I'm still puzzling over."
+    "lead": "我在太原理工大学学习人工智能，参加算法竞赛，也把训练中遇到的问题做成实用的小工具。",
+    "leadEn": "I study artificial intelligence at Taiyuan University of Technology, compete in programming contests, and build tools from what I learn."
   },
   "about": {
     "secNote": "关于我在做什么，而不是一串履历字段。",

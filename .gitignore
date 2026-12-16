@@ -20,6 +20,7 @@ build_assets.py
 # ------------------------------------------------------------
 dist/
 预览/
+.superpowers/
 _shot-*.png
 _crop-*.png
 _*.png

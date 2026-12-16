@@ -29,21 +29,15 @@
   bottom: -0.015em;
   height: 0.055em;
   background: var(--accent);
-  transform: scaleX(0);
+  transform: scaleX(1);
   transform-origin: left;
-  animation: mark-in 800ms var(--ease) 1000ms forwards;
 }
-@keyframes mark-in { to { transform: scaleX(1); } }
 
 /* 有 Preloader 时，下划线不再自己画。
    Preloader 最后会让它那条路径飞到这个下划线的**精确位置**并画满，
    然后在这里瞬间就位（scaleX(1)），视觉上是同一条线继续存在 —— 不是切页。
    没装 Preloader（无 JS / 不支持）时，上面那条 mark-in 照常播。 */
-html.js.is-booting .display .reveal-line:last-child .mark::after { animation: none; }
-html.js.is-ready .display .reveal-line:last-child .mark::after {
-  animation: none;
-  transform: scaleX(1);
-}
+html.js.is-booting .hero .display .reveal-line:last-child .mark::after { transform: scaleX(0); }
 
 /* ---------- 幽灵区块标题 ---------- */
 /* 全站的节奏锚点：巨型、极低对比、被左边缘裁掉一截 */
@@ -150,6 +144,7 @@ html.js.is-ready .display .reveal-line:last-child .mark::after {
   color: var(--fg-dim);
   margin-left: 0.25em;
 }
+[data-lang="en"] .stat-num small { display: none; }
 .stat-label {
   font-size: var(--fs-meta);
   letter-spacing: 0.12em;
