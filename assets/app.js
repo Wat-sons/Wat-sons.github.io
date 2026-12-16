@@ -535,7 +535,9 @@
     // 不是 document。这里要用真正的 document，别再写 doc.documentElement。
     var root = document.documentElement;
     if (!pl || !root.classList.contains("is-booting")) return;
-    if (performance.now() > 1100) {
+    // 从准备显示开场时算起，导航和 HTML 下载时间不算作动画等待。
+    var lag = performance.now() - (window.__INTRO_START || 0);
+    if (lag > 1100) {
       root.classList.remove("is-booting");
       return;
     }
@@ -570,7 +572,7 @@
     var N = reduce ? 0 : (cores <= 4 ? Math.round(base * 0.6) : base);
 
     /* ---------- 时钟补偿 ----------
-       动画的时钟应该从**首次绘制**起算，而不是从 app.js 执行到这里起算。
+       动画的时钟从头部脚本准备显示开场起算，避开导航和资源下载的前置耗时。
        慢网下 app.js 可能 2 秒后才到，用户已经等过了；如果那时再放满 2.4s，
        总时长就成了「加载 + 动画」的叠加（实测线上到过 4.9s）。
        所以在这里把已经流逝的时间从时间线里扣掉：
@@ -578,8 +580,6 @@
          · 加载慢了一点    → 压缩播放，总墙钟时间仍然控制在 ~2.5s 左右
          · 加载本来就很久  → 只留最后的交接，不再让用户额外等
        （关键 CSS 已经内联，所以首帧就是 Preloader，量到的 lag 是真实的等待） */
-    var lag = 0;
-    try { lag = performance.now(); } catch (e) {}
     /* grace：这段不算「等待」。
        关键 CSS 已经内联，所以从首帧起就有东西在动（QUCHEN / 网格 / 障碍物
        依次浮现，约 900ms）。这段时间用户是在看动画，不是在干等，

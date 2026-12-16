@@ -217,7 +217,10 @@ const html = `<!doctype html>
   var first = false;
   try { first = !sessionStorage.getItem("intro-seen"); } catch (e) {}
   var eligible = !reduce && first && !location.hash && !document.hidden && !(navigator.connection && navigator.connection.saveData);
-  if (eligible && typeof requestAnimationFrame === "function") d.classList.add("is-booting");
+  if (eligible && typeof requestAnimationFrame === "function") {
+    window.__INTRO_START = performance.now();
+    d.classList.add("is-booting");
+  }
   setTimeout(function () { if (!window.__SITE_READY) d.classList.remove("js"); }, 2500);
   if (eligible) setTimeout(function () { d.classList.remove("is-booting"); }, 2600);
 })();
