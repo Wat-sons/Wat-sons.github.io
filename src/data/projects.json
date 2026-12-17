@@ -1,6 +1,6 @@
 {
   "_comment": "Selected Work。加项目时往 items 加一条。visual 支持 rating 和 none。",
-  "updatedAt": "2026-10-01",
+  "updatedAt": "2026-12-17",
   "items": [
     {
       "id": "homepage",
@@ -58,6 +58,36 @@
       ],
       "visual": "rating",
       "descEn": "I compete in online rounds and on-site invitationals using C++, with a focus on graph theory, dynamic programming, and data structures. The chart shows the public rating history of both Codeforces accounts."
+    },
+    {
+      "id": "study-archive",
+      "index": "03",
+      "year": "2026",
+      "title": "Study Archive",
+      "titleCn": "刷题小站",
+      "desc": "自建静态刷题空间。题库按目录动态读取，支持单选、多选、判断、模拟考试、错题复习与 DOCX/XLSX 导入。作答和导入记录只保存在访客当前浏览器。",
+      "tags": [
+        "Static Site",
+        "PWA",
+        "JavaScript",
+        "Local Storage"
+      ],
+      "links": [
+        {
+          "label": "访问",
+          "url": "https://wat-sons.github.io/quiz/",
+          "ico": "site",
+          "labelEn": "Live site"
+        },
+        {
+          "label": "源码",
+          "url": "https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz",
+          "ico": "code",
+          "labelEn": "Source code"
+        }
+      ],
+      "visual": "none",
+      "descEn": "A hand-built static quiz archive with a dynamic question-bank index, single choice, multiple choice, true-or-false, mock exams, a wrong-answer notebook, and DOCX/XLSX imports. Practice progress and imported questions stay in each visitor's browser."
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "name": "习近平新时代中国特色社会主义思想自测题库",
+  "short_name": "习思想自测",
+  "description": "346 道习思想单选、多选和判断题，支持练习、考试及错题回顾。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F0EEE7",
+  "theme_color": "#F0EEE7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

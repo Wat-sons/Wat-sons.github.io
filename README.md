@@ -244,6 +244,8 @@ CONTACT   THE PATH CONTINUES
 
 修改正文、项目、奖项或时间线后，运行 npm run page 更新静态页面和检查公开内容。评分记录来自本地 cf.json 的同步快照。日期接受 YYYY-MM 或 YYYY-MM-DD，按已知精度填写。
 
+刷题小站部署在 `/quiz/` 子路径，源码与静态资源保存在 `quiz/` 目录。更改子站时，使用其项目目录运行 `node --test tests/smoke.test.mjs`；根目录 `npm run page` 仍负责生成并检查个人主页。刷题小站的题目数据随站点公开，答题进度及用户导入的题目留在各自浏览器中。
+
 ### 恢复「科研方向」区块
 
 ```

@@ -1,0 +1,515 @@
+let QUESTIONS = BASE_QUESTIONS.map(q => ({...q, imported:false}));
+const BASE_COUNT = QUESTIONS.length;
+let TOTAL = QUESTIONS.length;
+const STORAGE_KEY = document.body.dataset.storageKey || "blockchain_mcq_100_v1";
+
+const state = {
+  answers: Array(TOTAL).fill(null),
+  confirmed: Array(TOTAL).fill(false),
+  wrongBook: [],
+  current: 0,
+  mode: "practice",
+  filter: "全部",
+  wrongBookOnly: false,
+  resultVisible: false,
+  submitted: false
+};
+
+const $ = (id) => document.getElementById(id);
+const letter = (i) => String.fromCharCode(65 + i);
+let cats = [];
+const selectedOptions = value => Array.isArray(value) ? value : value === null || value === undefined ? [] : [value];
+function answersMatch(q, selected) {
+  if (q.type !== "multi") return selected === q.answer;
+  if (!Array.isArray(selected) || selected.length !== q.answer.length) return false;
+  const a = [...selected].sort((x,y) => x-y), b = [...q.answer].sort((x,y) => x-y);
+  return a.every((n,i) => n === b[i]);
+}
+function answerLabel(q) {
+  if (q.type === "judge") return selectedOptions(q.answer).map(i => q.options[i]).join("、");
+  return selectedOptions(q.answer).map(letter).join("、");
+}
+
+function refreshCats() {
+  cats = ["全部", ...Array.from(new Set(QUESTIONS.map(q => q.cat)))];
+  if (!cats.includes(state.filter)) state.filter = "全部";
+}
+
+refreshCats();
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      confirmed: state.confirmed,
+      wrongBook: state.wrongBook,
+      importedQuestions: QUESTIONS.slice(BASE_COUNT).map(q => ({
+        cat: q.cat, type: q.type, q: q.q, options: q.options, answer: q.answer,
+        explain: q.explain, source: q.source
+      })),
+      current: state.current,
+      mode: state.mode,
+      filter: state.filter,
+      wrongBookOnly: state.wrongBookOnly,
+      resultVisible: state.resultVisible,
+      submitted: state.submitted
+    }));
+    $("saveWarning").hidden = true;
+    return true;
+  } catch (e) {
+    $("saveWarning").hidden = false;
+    return false;
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) { refreshCats(); return; }
+    const s = JSON.parse(raw);
+    if (Array.isArray(s.importedQuestions)) appendImportedQuestions(s.importedQuestions, false);
+    if (Array.isArray(s.answers)) {
+      const arr = Array(TOTAL).fill(null);
+      for (let i = 0; i < Math.min(s.answers.length, TOTAL); i++) arr[i] = s.answers[i];
+      state.answers = arr;
+    }
+    if (Array.isArray(s.confirmed)) state.confirmed = s.confirmed.slice(0, TOTAL).map(Boolean);
+    if (Array.isArray(s.wrongBook)) {
+      state.wrongBook = Array.from(new Set(s.wrongBook.filter(id => Number.isInteger(id) && id >= 1 && id <= TOTAL)));
+    }
+    if (Number.isInteger(s.current) && s.current >= 0 && s.current < TOTAL) state.current = s.current;
+    if (s.mode === "practice" || s.mode === "exam") state.mode = s.mode;
+    if (typeof s.filter === "string" && cats.includes(s.filter)) state.filter = s.filter;
+    state.wrongBookOnly = !!s.wrongBookOnly;
+    state.resultVisible = !!s.resultVisible;
+    state.submitted = !!s.submitted;
+  } catch (e) {
+    $("saveWarning").hidden = false;
+  }
+  refreshCats();
+}
+
+function visibleIds() {
+  return QUESTIONS.filter(q => {
+    if (state.filter !== "全部" && q.cat !== state.filter) return false;
+    if (state.wrongBookOnly && !state.wrongBook.includes(q.id)) return false;
+    return true;
+  }).map(q => q.id - 1);
+}
+
+function isMarked(qid) {
+  return state.wrongBook.includes(qid);
+}
+
+function addWrongBook(qid) {
+  if (!isMarked(qid)) state.wrongBook.push(qid);
+}
+
+function removeWrongBook(qid) {
+  state.wrongBook = state.wrongBook.filter(id => id !== qid);
+}
+
+function toggleWrongBook(qid) {
+  if (isMarked(qid)) removeWrongBook(qid); else addWrongBook(qid);
+  ensureCurrentVisible();
+  saveState();
+  renderAll();
+}
+
+function syncWrongBookFromAnswers() {
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[q.id - 1];
+    if (answered(q, ans) && !answersMatch(q, ans)) addWrongBook(q.id);
+  });
+}
+
+function answered(q, answer) {
+  if (answer === null || answer === undefined) return false;
+  if (q.type !== "multi") return true;
+  return selectedOptions(answer).length > 0 && (state.mode === "exam" || state.confirmed[q.id - 1]);
+}
+
+function ensureCurrentVisible() {
+  const ids = visibleIds();
+  if (ids.length === 0) return;
+  if (!ids.includes(state.current)) state.current = ids[0];
+}
+
+function answeredCount() {
+  return QUESTIONS.reduce((n,q) => n + (answered(q, state.answers[q.id - 1]) ? 1 : 0), 0);
+}
+
+function correctCount() {
+  return QUESTIONS.reduce((n, q) => n + (answersMatch(q, state.answers[q.id - 1]) ? 1 : 0), 0);
+}
+
+function isFeedbackShown(q) {
+  if (!answered(q, state.answers[q.id - 1])) return false;
+  if (state.mode === "practice") return true;
+  return state.resultVisible;
+}
+
+function updateToolbar() {
+  const done = answeredCount();
+  $("progressBar").style.width = (done / TOTAL * 100) + "%";
+  $("progressText").textContent = `已答 ${done} / ${TOTAL}`;
+  $("mobileProgress").textContent = $("progressText").textContent;
+  $("sideProgress").textContent = `${state.wrongBookOnly ? "错题本" : state.filter} · ${visibleIds().length} 题`;
+  const importedCount = TOTAL - BASE_COUNT;
+  $("bankPill").textContent = importedCount > 0
+    ? `题库 ${TOTAL} 题（内置 ${BASE_COUNT} + 导入 ${importedCount}）`
+    : `${TOTAL} 道题`;
+  $("bankPill").textContent = document.body.dataset.bankLabel || $("bankPill").textContent;
+  $("moduleCount").textContent = `${cats.length - 1} 个模块`;
+  $("modeHint").textContent = state.mode === "exam" ? "提交后统一评分" : "单选/判断即时解析，多选确认后解析";
+  $("modeSelect").value = state.mode;
+  $("wrongBookCount").textContent = state.wrongBook.length;
+  $("wrongBookBtn").setAttribute("aria-pressed", String(state.wrongBookOnly));
+  $("retryWrongBtn").disabled = state.wrongBook.length === 0;
+  $("submitBtn").hidden = state.mode !== "exam";
+  $("resultBtn").hidden = state.mode === "exam";
+  $("resultBtn").textContent = state.resultVisible ? "刷新成绩" : "查看成绩";
+}
+
+function buildFilters() {
+  const box = $("filters");
+  box.innerHTML = "";
+  const wb = document.createElement("button");
+  wb.type = "button";
+  wb.className = "filter-chip" + (state.wrongBookOnly ? " active" : "");
+  wb.textContent = `错题本 (${state.wrongBook.length})`;
+  wb.title = "只显示已收入错题本的题目";
+  wb.setAttribute("aria-pressed", String(state.wrongBookOnly));
+  wb.addEventListener("click", () => applyFilter("全部", !state.wrongBookOnly));
+  box.appendChild(wb);
+  cats.forEach(cat => {
+    const b = document.createElement("button");
+    b.className = "filter-chip" + (state.filter === cat && !state.wrongBookOnly ? " active" : "");
+    b.type = "button";
+    b.textContent = cat;
+    b.setAttribute("aria-pressed", String(state.filter === cat && !state.wrongBookOnly));
+    b.addEventListener("click", () => applyFilter(cat, false));
+    box.appendChild(b);
+  });
+}
+
+function buildSheet() {
+  const sheet = $("sheet");
+  sheet.innerHTML = "";
+  const ids = visibleIds();
+  ids.forEach(idx => {
+    const q = QUESTIONS[idx];
+    const ans = state.answers[idx];
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = q.id;
+    b.dataset.idx = idx;
+    b.className = "";
+    if (answered(q, ans)) b.classList.add("answered");
+    if (isFeedbackShown(q)) {
+      b.classList.add(answersMatch(q, ans) ? "correct" : "wrong");
+    }
+    if (idx === state.current) {
+      b.classList.add("current");
+      b.setAttribute("aria-current", "step");
+    }
+    const status = isFeedbackShown(q) ? (answersMatch(q, ans) ? "正确" : "错误") : (answered(q, ans) ? "已答" : "未答");
+    b.setAttribute("aria-label", `第 ${q.id} 题，${status}`);
+    b.addEventListener("click", () => goToQuestion(idx));
+    sheet.appendChild(b);
+  });
+}
+
+function renderFeedback(q, selected) {
+  const fb = document.createElement("div");
+  const correct = answersMatch(q, selected);
+  if (!isFeedbackShown(q)) return null;
+  fb.className = "feedback " + (correct ? "ok" : "bad");
+  const title = document.createElement("div");
+  title.className = "title";
+  title.textContent = (correct ? "回答正确" : "回答错误") + " · 正确答案 " + answerLabel(q);
+  const ex = document.createElement("div");
+  ex.className = "explain";
+  ex.textContent = q.explain;
+  const src = document.createElement("div");
+  src.className = "source";
+  src.textContent = q.source ? "来源 · " + q.source : "";
+  fb.appendChild(title); fb.appendChild(ex); fb.appendChild(src);
+  return fb;
+}
+
+function applyFilter(category, wrongOnly) {
+  state.filter = category;
+  state.wrongBookOnly = wrongOnly;
+  ensureCurrentVisible();
+  saveState();
+  renderAll();
+  revealQuestion();
+}
+
+function revealQuestion() {
+  const card = $("questionCard");
+  const top = card.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight / 2) {
+    card.scrollIntoView({block: "start"});
+  }
+}
+
+function goToQuestion(index) {
+  if (index === undefined) return;
+  state.current = index;
+  saveState();
+  renderAll();
+  revealQuestion();
+}
+
+function moveQuestion(step) {
+  const ids = visibleIds();
+  const position = ids.indexOf(state.current);
+  if (position >= 0) goToQuestion(ids[position + step]);
+}
+
+function selectAnswer(choice) {
+  const q = QUESTIONS[state.current];
+  if ($("questionArea").hidden || isFeedbackShown(q) || (state.mode === "exam" && state.resultVisible)) return;
+  if (q.type === "multi") {
+    const selected = selectedOptions(state.answers[state.current]);
+    state.answers[state.current] = (selected.includes(choice) ? selected.filter(n => n !== choice) : [...selected, choice]).sort((a,b) => a-b);
+    state.confirmed[state.current] = false;
+    saveState();
+    renderAll();
+    return;
+  }
+  state.answers[state.current] = choice;
+  state.confirmed[state.current] = true;
+  if (state.mode === "practice" && !answersMatch(q, choice)) addWrongBook(q.id);
+  saveState();
+  renderAll();
+}
+
+function renderQuestion() {
+  const ids = visibleIds();
+  const empty = ids.length === 0;
+  $("questionArea").hidden = empty;
+  $("emptyQuestions").hidden = !empty;
+  if (empty) {
+    $("emptyTitle").textContent = state.wrongBookOnly ? "错题本还是空的" : "当前分类没有题目";
+    $("options").replaceChildren();
+    $("feedbackSlot").replaceChildren();
+    return;
+  }
+
+  const q = QUESTIONS[state.current];
+  const selected = state.answers[state.current];
+  const selectedSet = new Set(selectedOptions(selected));
+  const show = isFeedbackShown(q);
+  const locked = state.mode === "exam" && state.resultVisible;
+  $("questionNumber").textContent = String(q.id).padStart(2, "0");
+  $("questionTotal").textContent = "/ " + TOTAL;
+  $("questionCategory").textContent = q.cat + (q.type === "multi" ? " · 多选（可选多项）" : q.type === "judge" ? " · 判断" : "");
+  $("questionText").textContent = q.q;
+  $("markBtn").textContent = isMarked(q.id) ? "★ 已在错题本" : "☆ 加入错题本";
+  $("markBtn").setAttribute("aria-pressed", String(isMarked(q.id)));
+  $("markBtn").title = isMarked(q.id) ? "从错题本移出" : "手动标记这道题";
+
+  const options = $("options");
+  // Keep button nodes stable for keyboard focus when changing an exam answer.
+  if (options.children.length !== q.options.length) {
+    options.replaceChildren();
+    q.options.forEach((_, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "option";
+      button.setAttribute("aria-keyshortcuts", String(i + 1));
+      const key = document.createElement("span");
+      key.className = "letter";
+      key.textContent = letter(i);
+      const text = document.createElement("span");
+      text.className = "opt-text";
+      button.append(key, text);
+      button.addEventListener("click", () => selectAnswer(i));
+      options.append(button);
+    });
+  }
+  q.options.forEach((option, i) => {
+    const button = options.children[i];
+    button.lastElementChild.textContent = option;
+    const chosen = selectedSet.has(i);
+    const correctChoice = selectedOptions(q.answer).includes(i);
+    button.setAttribute("aria-pressed", String(chosen));
+    button.classList.toggle("selected", chosen);
+    button.classList.toggle("correct", show && correctChoice);
+    button.classList.toggle("wrong", show && chosen && !correctChoice);
+    button.disabled = show || locked;
+  });
+
+  const confirm = $("confirmAnswer");
+  confirm.hidden = q.type !== "multi" || state.mode !== "practice" || state.confirmed[state.current] || selectedSet.size === 0;
+  confirm.disabled = selectedSet.size === 0;
+  const feedback = renderFeedback(q, selected);
+  $("feedbackSlot").replaceChildren(...(feedback ? [feedback] : []));
+  const pos = ids.indexOf(state.current);
+  $("prevBtn").disabled = pos <= 0;
+  $("nextBtn").disabled = pos >= ids.length - 1;
+}
+
+function renderResult() {
+  $("resultPanel").hidden = !state.resultVisible;
+  if (!state.resultVisible) return;
+  const correct = correctCount();
+  const done = answeredCount();
+  $("scoreBig").innerHTML = `${correct} <small>分 / ${TOTAL}</small>`;
+  $("resultStats").innerHTML =
+    `<span>已答 <b>${done}</b> 题</span>` +
+    `<span>正确 <b class="right-count">${correct}</b> 题</span>` +
+    `<span>错误 <b class="wrong-count">${done - correct}</b> 题</span>` +
+    `<span>未答 <b>${TOTAL - done}</b> 题</span>` +
+    `<span>错题本 <b>${state.wrongBook.length}</b> 题</span>`;
+  const byCat = Object.create(null);
+  QUESTIONS.forEach(q => {
+    if (!byCat[q.cat]) byCat[q.cat] = {n: 0, ok: 0};
+    byCat[q.cat].n++;
+    if (answersMatch(q, state.answers[q.id - 1])) byCat[q.cat].ok++;
+  });
+  $("catBreakdown").replaceChildren();
+  for (const [cat, counts] of Object.entries(byCat)) {
+    const item = document.createElement("span");
+    const name = document.createElement("span");
+    const score = document.createElement("b");
+    name.textContent = cat;
+    score.textContent = `${counts.ok} / ${counts.n}`;
+    item.className = "cat-chip";
+    item.append(name, score);
+    $("catBreakdown").append(item);
+  }
+}
+
+function renderAll() {
+  ensureCurrentVisible();
+  buildFilters();
+  updateToolbar();
+  buildSheet();
+  renderQuestion();
+  renderResult();
+}
+
+function showResult() {
+  syncWrongBookFromAnswers();
+  state.resultVisible = true;
+  state.wrongBookOnly = false;
+  saveState();
+  renderAll();
+  $("resultPanel").scrollIntoView({block:"start"});
+}
+
+function resetQuiz() {
+  if (!confirm("确定清空所有作答记录和错题本并重新开始吗？")) return;
+  state.answers = Array(TOTAL).fill(null);
+  state.confirmed = Array(TOTAL).fill(false);
+  state.wrongBook = [];
+  state.current = 0;
+  state.filter = "全部";
+  state.wrongBookOnly = false;
+  state.resultVisible = false;
+  state.submitted = false;
+  // Imports share the storage entry. Only the dedicated import action should remove them.
+  if (TOTAL > BASE_COUNT) saveState();
+  else {
+    try { localStorage.removeItem(STORAGE_KEY); } catch { $("saveWarning").hidden = false; }
+  }
+  renderAll();
+}
+
+function retryWrongBook() {
+  if (state.wrongBook.length === 0) {
+    alert("错题本还是空的，先答错几道题或手动标记吧。");
+    return;
+  }
+  if (!confirm("把错题本里的题目重置为未作答，并只显示这些题开始重刷？")) return;
+  state.wrongBook.forEach(id => { state.answers[id - 1] = null; state.confirmed[id - 1] = false; });
+  state.resultVisible = false;
+  state.submitted = false;
+  state.wrongBookOnly = true;
+  state.filter = "全部";
+  state.current = state.wrongBook[0] - 1;
+  saveState();
+  renderAll();
+  window.scrollTo({top: 0});
+}
+
+$("modeSelect").addEventListener("change", (e) => {
+  state.mode = e.target.value;
+  state.resultVisible = false;
+  state.submitted = false;
+  state.wrongBookOnly = false;
+  saveState();
+  renderAll();
+});
+
+$("resultBtn").addEventListener("click", showResult);
+$("submitBtn").addEventListener("click", () => {
+  const done = answeredCount();
+  if (done < TOTAL) {
+    const ok = confirm(`还有 ${TOTAL - done} 题未答，确定提交并评分吗？`);
+    if (!ok) return;
+  }
+  state.submitted = true;
+  showResult();
+});
+
+$("resetBtn").addEventListener("click", resetQuiz);
+$("retryWrongBtn").addEventListener("click", retryWrongBook);
+$("wrongOnlyBtn").addEventListener("click", () => applyFilter("全部", true));
+$("hideResultBtn").addEventListener("click", () => {
+  state.resultVisible = false;
+  state.wrongBookOnly = false;
+  saveState();
+  renderAll();
+});
+$("wrongBookBtn").addEventListener("click", () => applyFilter("全部", !state.wrongBookOnly));
+$("returnAll").addEventListener("click", () => applyFilter("全部", false));
+$("markBtn").addEventListener("click", () => toggleWrongBook(QUESTIONS[state.current].id));
+$("prevBtn").addEventListener("click", () => moveQuestion(-1));
+$("nextBtn").addEventListener("click", () => moveQuestion(1));
+$("confirmAnswer").addEventListener("click", () => {
+  const q = QUESTIONS[state.current];
+  if (q.type !== "multi" || !selectedOptions(state.answers[state.current]).length) return;
+  state.confirmed[state.current] = true;
+  if (!answersMatch(q, state.answers[state.current])) addWrongBook(q.id);
+  saveState();
+  renderAll();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.isComposing ||
+      $("importModal").open || $("questionArea").hidden ||
+      e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    moveQuestion(e.key === "ArrowLeft" ? -1 : 1);
+  } else if (/^[1-8]$/.test(e.key) && Number(e.key) <= QUESTIONS[state.current]?.options.length) {
+    selectAnswer(Number(e.key) - 1);
+  }
+});
+
+function handleEntry() {
+  const entry = location.hash;
+  if (entry !== "#import" && entry !== "#wrong-book") return;
+  if (entry === "#wrong-book") {
+    if ($("importModal").open) $("importModal").close();
+    state.filter = "全部";
+    state.wrongBookOnly = true;
+    renderAll();
+    revealQuestion();
+  } else if (!$("importModal").open) {
+    openImportModal();
+  }
+  // Consume the action once, but leave normal anchors such as #answerSheet alone.
+  history.replaceState(null, "", location.href.split("#")[0]);
+}
+
+bindImport();
+loadState();
+renderAll();
+handleEntry();
+window.addEventListener("hashchange", handleEntry);

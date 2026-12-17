@@ -1,0 +1,191 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile, stat } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const file = name => join(root, name);
+const json = async name => JSON.parse(await readFile(file(name), "utf8"));
+
+test("original 100 questions and every answer stay unchanged", async () => {
+  const current = await readFile(file("blockchain/questions.js"), "utf8");
+  const result = current.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(result, "question array must remain present");
+  const questions = JSON.parse(result[1]);
+  assert.equal(questions.length, 100);
+  assert.equal(
+    createHash("sha256").update(JSON.stringify(questions)).digest("hex"),
+    "60bee1c87b4538b54d1c97f593a02848c849f02f23dc69bebd3ed58883d6e2f4"
+  );
+});
+
+test("the imported question-bank schema and original answer range remain valid", async () => {
+  const source = await readFile(file("blockchain/questions.js"), "utf8");
+  const match = source.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const questions = JSON.parse(match[1]);
+  const ids = new Set();
+  const categories = new Set();
+  for (const [index, q] of questions.entries()) {
+    assert.equal(q.id, index + 1);
+    assert.equal(ids.has(q.id), false);
+    ids.add(q.id);
+    assert.equal(typeof q.q, "string");
+    assert.ok(q.q.length > 0);
+    assert.equal(q.options.length, 4);
+    assert.ok(q.options.every(option => typeof option === "string" && option.length));
+    assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
+    assert.ok(q.cat && q.explain);
+    categories.add(q.cat);
+  }
+  assert.equal(categories.size, 7);
+});
+
+test("the existing multi-bank registry still resolves the original quiz route", async () => {
+  const banks = await json("banks.json");
+  assert.equal(banks.siteName, "刷题小站");
+  assert.deepEqual(
+    banks.banks.map(({ id, storageKey, url, status }) => ({ id, storageKey, url, status })),
+    [
+      { id: "blockchain", storageKey: "blockchain_mcq_100_v1", url: "./blockchain/", status: "active" },
+      { id: "xisi-thought", storageKey: "xisi_thought_346_v1", url: "./xisi/", status: "active" }
+    ]
+  );
+  const home = await readFile(file("assets/home.js"), "utf8");
+  const fallback = home.match(/const FALLBACK_BANKS = (\{[\s\S]*?\n\};)/)?.[1];
+  assert.ok(fallback);
+  const fallbackBanks = vm.runInNewContext(`(${fallback.slice(0, -1)})`);
+  assert.deepEqual(JSON.parse(JSON.stringify(fallbackBanks.banks.map(({ id, url }) => ({ id, url })))), [
+    { id: "blockchain", url: "./blockchain/" },
+    { id: "xisi-thought", url: "./xisi/" }
+  ]);
+});
+
+test("all app entries have valid installation manifests and PNG icons", async () => {
+  for (const [folder, manifestFile] of [["", "manifest.webmanifest"], ["blockchain/", "blockchain/manifest.webmanifest"], ["", "xisi/manifest.webmanifest"]]) {
+    const manifest = await json(manifestFile);
+    assert.equal(manifest.theme_color, "#F0EEE7");
+    assert.equal(manifest.start_url, "./");
+    assert.ok(manifest.name);
+    for (const size of [192, 512]) {
+      assert.ok(manifest.icons.some(icon => icon.sizes === size + "x" + size));
+      const signature = await readFile(file(folder + "icon-" + size + ".png"));
+      assert.deepEqual([...signature.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+    }
+  }
+});
+
+test("all UI assets and the local question templates are present", async () => {
+  const names = [
+    "assets/site.css", "assets/site.js", "assets/home.css", "assets/home.js",
+    "assets/mark.svg", "assets/ascent.webp", "assets/noto-display.woff2", "assets/noto-OFL.txt",
+    "blockchain/index.html", "blockchain/quiz.css", "blockchain/quiz.js",
+    "blockchain/questions.js", "blockchain/import.js",
+    "blockchain/vendor/mammoth.browser.min.js", "blockchain/vendor/xlsx.full.min.js",
+    "blockchain/templates/题目导入模板.docx", "blockchain/templates/题目导入模板.xlsx",
+    "xisi/index.html", "xisi/questions.js", "xisi/manifest.webmanifest", "xisi/sw.js"
+  ];
+  for (const name of names) assert.ok((await stat(file(name))).size > 0, name);
+  for (const ext of ["docx", "xlsx"]) {
+    const template = await readFile(file("blockchain/templates/题目导入模板." + ext));
+    assert.deepEqual([...template.subarray(0, 4)], [80, 75, 3, 4]);
+  }
+});
+
+test("offline updates only touch this site's caches, preserving unrelated apps", async () => {
+  const worker = await readFile(file("assets/offline.js"), "utf8");
+  assert.match(worker, /const prefix = "quiz-hub:" \+ root\.pathname \+ ":"/);
+  assert.match(worker, /key\.startsWith\(prefix\) && key !== version/);
+  assert.match(worker, /await cache\.addAll\(missing/);
+  assert.match(worker, /"xisi\/questions\.js"/);
+  assert.match(worker, /const version = prefix \+ "paper-4"/);
+  assert.doesNotMatch(worker, /caches\.keys\(\)\.then\(keys =>\s*Promise\.all\(keys\.map/);
+  const rootWorker = await readFile(file("sw.js"), "utf8");
+  const quizWorker = await readFile(file("blockchain/sw.js"), "utf8");
+  assert.match(rootWorker, /importScripts\("\.\/assets\/offline\.js"\)/);
+  assert.match(quizWorker, /importScripts\("\.\.\/assets\/offline\.js"\)/);
+});
+
+test("import/reset keep the original local-storage format and treat imported text as text", async () => {
+  const app = await readFile(file("blockchain/quiz.js"), "utf8");
+  const loader = await readFile(file("blockchain/import.js"), "utf8");
+  assert.match(app, /dataset\.storageKey \|\| "blockchain_mcq_100_v1"/);
+  assert.match(app, /importedQuestions: QUESTIONS\.slice\(BASE_COUNT\)/);
+  assert.match(app, /cat: q\.cat, type: q\.type/);
+  assert.match(app, /name\.textContent = cat/);
+  assert.match(loader, /答案|answer/);
+  assert.match(loader, /parseDocxFile/);
+  assert.match(loader, /parseExcelFile/);
+  assert.match(loader, /function bindImport/);
+  assert.match(app, /bindImport\(\)/);
+});
+
+test("DOCX/XLSX question import accepts single, multiple, judge, and up to eight options", async () => {
+  const source = await readFile(file("blockchain/import.js"), "utf8");
+  const api = vm.runInNewContext(`(() => { ${source}\nreturn {parseRows, parseDocxLines, normalizeQuestionData}; })()`);
+  const parsed = [], errors = [], seen = new Set();
+  api.parseRows([
+    ["题型", "题目", "A", "B", "C", "D", "E", "F", "G", "H", "答案"],
+    ["单选题", "单选题干", "甲", "乙", "", "", "", "", "", "", "B"],
+    ["多选题", "多选题干", "甲", "乙", "丙", "丁", "", "", "", "", "A、C"],
+    ["判断题", "判断题干", "", "", "", "", "", "", "", "", "对"],
+    ["单选题", "八选项题干", "甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "H"]
+  ], "test", parsed, errors, seen);
+  assert.deepEqual(errors, []);
+  const portable = JSON.parse(JSON.stringify(parsed));
+  assert.deepEqual(portable.map(q => q.type), ["single", "multi", "judge", "single"]);
+  assert.deepEqual(portable.map(q => q.answer), [1, [0, 2], 0, 7]);
+  assert.deepEqual(portable[2].options, ["对", "错"]);
+  assert.equal(portable[3].options.length, 8);
+
+  const wordQuestions = [], wordErrors = [];
+  api.parseDocxLines([
+    "1. Word 多选题干", "题型：多选题", "A. 选项甲", "B. 选项乙", "C. 选项丙", "答案：A、C",
+    "2. Word 判断题干", "题型：判断题", "答案：错"
+  ], wordQuestions, wordErrors, new Set());
+  assert.deepEqual(wordErrors, []);
+  const wordPortable = JSON.parse(JSON.stringify(wordQuestions));
+  assert.deepEqual(wordPortable.map(q => q.type), ["multi", "judge"]);
+  assert.deepEqual(wordPortable.map(q => q.answer), [[0, 2], 1]);
+  const restored = JSON.parse(JSON.stringify([
+    api.normalizeQuestionData({q: "已保存多选题", type: "multi", options: ["甲", "乙", "丙"], answer: [0, 2]}),
+    api.normalizeQuestionData({q: "已保存判断题", type: "judge", options: ["对", "错"], answer: 1})
+  ]));
+  assert.deepEqual(restored.map(q => q.type), ["multi", "judge"]);
+});
+
+test("the updated Xisi question bank imports all three question types with valid answers", async () => {
+  const source = await readFile(file("xisi/questions.js"), "utf8");
+  const match = source.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const questions = JSON.parse(match[1]);
+  assert.equal(questions.length, 346);
+  assert.deepEqual(
+    Object.fromEntries(["single", "multi", "judge"].map(type => [type, questions.filter(q => q.type === type).length])),
+    { single: 198, multi: 140, judge: 8 }
+  );
+  for (const [index, q] of questions.entries()) {
+    assert.equal(q.id, index + 1);
+    assert.ok(q.cat && q.q && q.source);
+    assert.ok(q.options.length >= 2 && q.options.every(Boolean));
+    const valid = Number.isInteger(q.answer)
+      ? q.answer >= 0 && q.answer < q.options.length
+      : Array.isArray(q.answer) && q.answer.length > 0 && q.answer.every(n => Number.isInteger(n) && n >= 0 && n < q.options.length);
+    assert.ok(valid, `invalid answer on question ${q.id}`);
+    if (q.type === "multi") assert.ok(Array.isArray(q.answer));
+    else assert.ok(Number.isInteger(q.answer));
+    if (q.type === "judge") assert.deepEqual(q.options, ["对", "错"]);
+  }
+
+  const quiz = await readFile(file("blockchain/quiz.js"), "utf8");
+  const fn = quiz.match(/function answersMatch\(q, selected\) \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(fn);
+  const answersMatch = vm.runInNewContext(`(${fn})`);
+  assert.equal(answersMatch({ type: "single", answer: 2 }, 2), true);
+  assert.equal(answersMatch({ type: "judge", answer: 0 }, 1), false);
+  assert.equal(answersMatch({ type: "multi", answer: [0, 2, 4] }, [4, 0, 2]), true);
+  assert.equal(answersMatch({ type: "multi", answer: [0, 2, 4] }, [0, 2]), false);
+});

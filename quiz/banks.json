@@ -1,0 +1,41 @@
+{
+  "siteName": "刷题小站",
+  "tagline": "选择题库，开始刷题",
+  "banks": [
+    {
+      "id": "blockchain",
+      "title": "区块链期末刷题",
+      "subtitle": "100 道选择题 · 错题本 · 可导入新题",
+      "description": "覆盖区块链概述、密码学、比特币、网络、共识、以太坊、应用七大模块，支持练习、考试、错题本和 DOCX/XLSX 导入。",
+      "url": "./blockchain/",
+      "badge": "100 题",
+      "tags": [
+        "选择题",
+        "错题本",
+        "PWA",
+        "DOCX/XLSX 导入"
+      ],
+      "storageKey": "blockchain_mcq_100_v1",
+      "status": "active"
+    },
+    {
+      "id": "xisi-thought",
+      "title": "习思想自测题库",
+      "subtitle": "346 道题 · 章节自测",
+      "description": "2026 版自测题库，覆盖导论与第一至第十七章，包含单选、多选和判断题。支持练习、考试、错题本和 DOCX/XLSX 导入。",
+      "url": "./xisi/",
+      "badge": "346 题",
+      "tags": [
+        "习思想",
+        "单选题",
+        "多选题",
+        "判断题",
+        "错题本",
+        "PWA",
+        "DOCX/XLSX 导入"
+      ],
+      "storageKey": "xisi_thought_346_v1",
+      "status": "active"
+    }
+  ]
+}

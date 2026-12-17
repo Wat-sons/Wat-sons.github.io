@@ -171,7 +171,7 @@ async function walk(dir) {
     }
   }
 }
-for (const d of ['src', 'tools']) await walk(d);
+for (const d of ['src', 'tools', 'quiz']) await walk(d);
 
 const softHits = [];
 const flag = (f, msg) => {
@@ -211,11 +211,20 @@ for (const f of pubFiles) {
     'assets/favicon/favicon-16.png',
     'assets/favicon/favicon-32.png',
     'assets/favicon/apple-touch-icon.png',
+    // 刷题小站部署在 /quiz/，只允许子站实际引用的本地图像。
+    'quiz/assets/ascent.webp',
+    'quiz/icon-192.png',
+    'quiz/icon-512.png',
+    'quiz/blockchain/icon-192.png',
+    'quiz/blockchain/icon-512.png',
   ]);
   const localImgs = [...stripped.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.(?:jpe?g|png|webp))["']/gi)]
     .map((m) => m[1])
     .filter((u) => !/^(?:https?:|data:|\/\/)/i.test(u))
-    .filter((u) => !IMG_ALLOW.has(u.replace(/^\.?\//, '')));
+    .map((u) => path.posix.normalize(path.posix.join(
+      f.startsWith('quiz/') ? path.posix.dirname(f) : '.', u.replace(/^\.\//, ''),
+    )))
+    .filter((u) => !IMG_ALLOW.has(u));
   if (localImgs.length) flag(f, `${f} 引用了未获准的本地位图（${localImgs.slice(0, 3).join(', ')}）—— 证书只能以文字名称出现`);
 }
 
@@ -286,6 +295,13 @@ const ALLOWED_BIN = [
   'assets/favicon/favicon-16.png',              // favicon 位图回退
   'assets/favicon/favicon-32.png',
   'assets/favicon/apple-touch-icon.png',
+  'quiz/assets/ascent.webp',
+  'quiz/icon-192.png',
+  'quiz/icon-512.png',
+  'quiz/blockchain/icon-192.png',
+  'quiz/blockchain/icon-512.png',
+  'quiz/blockchain/templates/题目导入模板.docx',
+  'quiz/blockchain/templates/题目导入模板.xlsx',
   // 注意：assets/avatar/avatar-square.webp 与 avatar-navbar@2x-60.webp 没在用，
   // 故意不列 —— 没被引用的资源不该进公开仓库。
 ];
