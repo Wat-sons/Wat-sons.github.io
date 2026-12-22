@@ -2,7 +2,7 @@
 function serveArchive(relativeRoot) {
   const root = new URL(relativeRoot, self.registration.scope);
   const prefix = "quiz-hub:" + root.pathname + ":";
-  const version = prefix + "paper-4";
+  const version = prefix + "paper-5";
   const assets = [
     "index.html", "banks.json", "manifest.webmanifest", "icon-192.png", "icon-512.png",
     "assets/site.css", "assets/site.js", "assets/home.css", "assets/home.js",
@@ -12,7 +12,8 @@ function serveArchive(relativeRoot) {
     "blockchain/quiz.css", "blockchain/quiz.js", "blockchain/import.js", "blockchain/questions.js",
     "blockchain/vendor/mammoth.browser.min.js", "blockchain/vendor/xlsx.full.min.js",
     "blockchain/templates/题目导入模板.xlsx", "blockchain/templates/题目导入模板.docx",
-    "xisi/index.html", "xisi/questions.js", "xisi/manifest.webmanifest", "xisi/sw.js"
+    "xisi/index.html", "xisi/questions.js", "xisi/manifest.webmanifest", "xisi/sw.js",
+    "network/index.html", "network/questions.js", "network/manifest.webmanifest", "network/sw.js"
   ].map(path => new URL(path, root).href);
 
   self.addEventListener("install", event => {

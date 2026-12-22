@@ -1,0 +1,27 @@
+{
+  "name": "计算机网络试卷 · 刷题小站",
+  "short_name": "计算机网络",
+  "description": "1581 道计算机网络单选、多选和判断题，覆盖 9 个章节，支持练习、考试及错题回顾。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F0EEE7",
+  "theme_color": "#F0EEE7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

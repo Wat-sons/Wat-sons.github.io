@@ -1,0 +1,139 @@
+{
+  "sourcePages": 992,
+  "sourcePapers": 83,
+  "rawObjectiveItems": 1922,
+  "rawTypeCounts": {
+    "single": 1491,
+    "multi": 35,
+    "judge": 396
+  },
+  "finalCount": 1581,
+  "finalTypeCounts": {
+    "judge": 342,
+    "single": 1205,
+    "multi": 34
+  },
+  "categoryCounts": {
+    "第1章 概述": 226,
+    "第2章 物理层": 143,
+    "第3章 数据链路层": 291,
+    "第4章 网络层": 464,
+    "第5章 运输层": 173,
+    "第6章 应用层": 181,
+    "第7章 网络安全": 65,
+    "第8章 互联网上的音频/视频服务": 3,
+    "第9章 无线网络和移动网络": 35
+  },
+  "conflictResolutions": [
+    {
+      "stem": "如果根据交换机的端口来划分VLAN，当接在端口的用户改变时，VLAN 必须重新配置。（）",
+      "correct": "对",
+      "variants": [
+        "对",
+        "错"
+      ],
+      "sources": [
+        78,
+        80
+      ]
+    },
+    {
+      "stem": "OSPF 协议是（）。",
+      "correct": "域内路由协议",
+      "variants": [
+        "域内路由协议",
+        "域间路由协议"
+      ],
+      "sources": [
+        52,
+        54
+      ]
+    },
+    {
+      "stem": "下列哪一个不是 RIP 协议的特点（）。",
+      "correct": "更新过程的收敛时间很短",
+      "variants": [
+        "交换的是自己的路由表",
+        "更新过程的收敛时间很短"
+      ],
+      "sources": [
+        70,
+        72
+      ]
+    },
+    {
+      "stem": "以下网络连接设备中，传输延迟最大的是（）。",
+      "correct": "路由器",
+      "variants": [
+        "路由器",
+        "集线器"
+      ],
+      "sources": [
+        77,
+        82
+      ]
+    },
+    {
+      "stem": "在 10BASE-T 采用的物理拓扑结构是（）结构。",
+      "correct": "星型",
+      "variants": [
+        "总线",
+        "星型"
+      ],
+      "sources": [
+        77,
+        82
+      ]
+    },
+    {
+      "stem": "在用路由器连接的 Ethernet 中，不同 Ethernet 上的主机之间通过（）进行通信。",
+      "correct": "IP 地址",
+      "variants": [
+        "IP 地址",
+        "端口地址"
+      ],
+      "sources": [
+        75,
+        81
+      ]
+    },
+    {
+      "stem": "为了在 Ethernet 中有效地检测冲突，可以减小电缆介质长度或（）。",
+      "correct": "增大最小帧长度",
+      "variants": [
+        "增大最大帧长度",
+        "增大最小帧长度"
+      ],
+      "sources": [
+        75,
+        81
+      ]
+    },
+    {
+      "stem": "TCP/IP 体系结构中的 TCP 和 IP 所提供的服务分别为( )。",
+      "correct": "运输层服务和网络层服务",
+      "variants": [
+        "运输层服务和网络层服务",
+        "链路层服务和网络层服务"
+      ],
+      "sources": [
+        57,
+        59
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "stem": "PPP 协议用在 SONET/SDH 链路时，采用零比特填充法透明传输比特串“01111111111001”，, 则比特填充后的输出为（）",
+      "set": 76,
+      "n": 45,
+      "reason": "source-duplicate-options"
+    },
+    {
+      "stem": "传输层的 UDP 协议提供的是（）。",
+      "set": 38,
+      "n": 6,
+      "reason": "source-duplicate-options"
+    }
+  ]
+}

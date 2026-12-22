@@ -23,6 +23,16 @@ const FALLBACK_BANKS = {
     tags: ["习思想", "单选题", "多选题", "判断题", "错题本", "PWA", "DOCX/XLSX 导入"],
     storageKey: "xisi_thought_346_v1",
     status: "active"
+  }, {
+    id: "network-exam",
+    title: "计算机网络试卷",
+    subtitle: "1581 道客观题 · 9 个章节",
+    description: "整理自《计算机网络》试卷 PDF：83 套试卷，1581 道不重复的单选题、多选题和判断题，覆盖 9 个章节，支持练习、考试和错题本。",
+    url: "./network/",
+    badge: "1581 题",
+    tags: ["计算机网络", "单选题", "多选题", "判断题", "错题本", "PWA"],
+    storageKey: "network_exam_sets_v1",
+    status: "active"
   }]
 };
 

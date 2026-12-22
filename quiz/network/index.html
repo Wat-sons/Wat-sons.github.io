@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F0EEE7">
+  <title>计算机网络试卷 · 刷题小站</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <link rel="preload" href="../assets/noto-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../blockchain/quiz.css">
+  <script defer src="../assets/site.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="../blockchain/import.js"></script>
+  <script defer src="../blockchain/quiz.js"></script>
+  <script defer src="../blockchain/vendor/mammoth.browser.min.js"></script>
+  <script defer src="../blockchain/vendor/xlsx.full.min.js"></script>
+</head>
+<body data-storage-key="network_exam_sets_v1" data-bank-label="1581 题 · 1205 单选 / 34 多选 / 342 判断">
+  <a class="skip-link" href="#questionCard">跳到当前题目</a>
+  <header class="site-header frame">
+    <a class="brand" href="../index.html">
+      <img src="../assets/mark.svg" alt="" width="33" height="34">
+      <span>刷题小站</span>
+      <span class="brand-note" lang="en">Study Archive</span>
+    </a>
+    <button id="menuToggle" type="button" aria-label="打开导航" aria-controls="navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="题库导航">
+      <a class="nav-link" href="../index.html#banks">返回题库</a>
+      <button class="nav-link" id="wrongBookBtn" type="button" aria-pressed="false">错题本 <span id="wrongBookCount">0</span></button>
+      <button class="nav-link" id="importBtn" type="button" aria-haspopup="dialog">导入题目</button>
+    </nav>
+  </header>
+
+  <main class="frame">
+    <div class="quiz-top">
+      <div class="bank-title">
+        <h1>计算机网络试卷</h1>
+        <div class="bank-meta">
+          <span id="bankPill">1581 道题</span>
+          <span id="moduleCount">9 个模块</span>
+          <span id="modeHint">作答后立即显示解析</span>
+        </div>
+      </div>
+      <div id="toolbar" class="toolbar">
+        <select id="modeSelect" aria-label="答题模式" aria-describedby="modeHint">
+          <option value="practice">练习模式</option>
+          <option value="exam">考试模式</option>
+        </select>
+        <button class="btn" id="resetBtn" type="button">重新开始</button>
+        <button class="action" id="resultBtn" type="button">查看成绩</button>
+        <button class="action" id="submitBtn" type="button" hidden>提交试卷</button>
+      </div>
+    </div>
+    <p class="storage-note" role="status" hidden id="saveWarning">浏览器暂时无法保存进度。当前页面仍可作答，离开后新记录可能丢失。</p>
+
+    <section class="result-panel" id="resultPanel" aria-label="成绩" tabindex="-1" hidden>
+      <div class="result-head">
+        <div class="score-big" id="scoreBig"></div>
+        <div class="result-stats" id="resultStats"></div>
+        <div class="result-actions">
+          <button class="text-link" id="wrongOnlyBtn" type="button">查看错题本</button>
+          <button class="text-link" id="hideResultBtn" type="button">隐藏成绩</button>
+        </div>
+      </div>
+      <div class="cat-breakdown" id="catBreakdown"></div>
+    </section>
+
+    <div class="quiz-layout">
+      <section id="questionCard" aria-label="当前题目" tabindex="-1">
+        <div class="mobile-progress">
+          <span id="mobileProgress"></span>
+          <a class="text-link" href="#answerSheet">答题卡 ↓</a>
+        </div>
+        <div id="emptyQuestions" hidden>
+          <h2 id="emptyTitle"></h2>
+          <p>答错的题会自动加入错题本，你也可以在题目右上角手动标记。</p>
+          <button class="action" id="returnAll" type="button">返回全部题目</button>
+        </div>
+        <div id="questionArea">
+          <div class="q-head">
+            <span class="q-num" id="questionNumber"></span>
+            <span class="q-total" id="questionTotal"></span>
+            <span class="badge" id="questionCategory"></span>
+            <button class="mark-btn" type="button" id="markBtn" aria-pressed="false"></button>
+          </div>
+          <h2 class="q-text" id="questionText" aria-live="polite"></h2>
+          <div class="options" id="options" role="group" aria-labelledby="questionText"></div>
+          <button id="confirmAnswer" class="action answer-confirm" type="button" hidden>确认答案</button>
+          <div id="feedbackSlot" role="status" aria-live="polite"></div>
+          <div class="q-nav">
+            <span class="keys"><kbd>←</kbd> <kbd>→</kbd> 切题 <kbd>1</kbd>–<kbd>8</kbd> 作答</span>
+            <button type="button" class="btn" id="prevBtn" aria-keyshortcuts="ArrowLeft">← 上一题</button>
+            <button type="button" class="action" id="nextBtn" aria-keyshortcuts="ArrowRight">下一题 →</button>
+          </div>
+        </div>
+        <noscript>请启用 JavaScript 以打开题库。</noscript>
+      </section>
+
+      <aside id="answerSheet" aria-labelledby="sheetTitle" tabindex="-1">
+        <div class="sheet-head">
+          <h2 id="sheetTitle">答题卡</h2>
+          <span id="progressText"></span>
+        </div>
+        <div class="track" aria-hidden="true"><i id="progressBar"></i></div>
+        <div class="filters" id="filters" role="group" aria-label="筛选题目"></div>
+        <div class="filter-summary">
+          <span id="sideProgress"></span>
+          <button id="retryWrongBtn" type="button">重做错题本 ↗</button>
+        </div>
+        <div class="sheet" id="sheet" role="group" aria-label="选择题号"></div>
+        <div class="legend">
+          <span><i></i>未答</span>
+          <span><i class="answered"></i>已答</span>
+          <span><i class="correct"></i>正确</span>
+          <span><i class="wrong"></i>错误</span>
+        </div>
+      </aside>
+    </div>
+    <details class="source-notes">
+      <summary>题目来源与说明</summary>
+      <p>题库整理自《计算机网络》试卷 PDF（83 套试卷、992 页），共 1581 道不重复的客观题，包含单选、多选和判断题，按 9 个章节分类。</p>
+      <p>填空、简答、计算和综合应用题不适合站内自动判分，未收录。重复题按题干与选项去重；答案冲突的 8 组重复题已按计算机网络原理校正；2 道选项重复的题已剔除。</p>
+      <p>题库内容随网站一同发布。作答进度、错题记录及浏览器内导入的补充题目只保存在当前设备。</p>
+    </details>
+  </main>
+
+  <dialog id="importModal" aria-labelledby="importTitle">
+    <div class="dialog-inner">
+      <div class="dialog-heading">
+        <h2 id="importTitle">导入新题目</h2>
+        <button class="close" id="importClose" type="button" aria-label="关闭" data-close>×</button>
+      </div>
+      <p>选择 Word 或 Excel 文件，预览后将单选、多选或判断题追加到当前题库。支持 2–8 个选项，文件只在浏览器中解析，重复题会自动跳过。</p>
+      <div class="import-templates">
+        <span>下载模板</span>
+        <a href="../blockchain/templates/题目导入模板.xlsx" download>Excel ↘</a>
+        <a href="../blockchain/templates/题目导入模板.docx" download>Word ↘</a>
+      </div>
+      <input type="file" id="importFile" aria-label="选择 DOCX、XLSX 或 XLS 文件" accept=".xlsx,.xls,.docx">
+      <div class="import-status" id="importStatus" role="status"></div>
+      <div id="importPreview"></div>
+      <div id="importSummary"></div>
+      <details class="import-help">
+        <summary>查看表格与段落格式</summary>
+        <p>Excel 或 Word 表格需包含题目、答案和选项。选项可按 A–H 分列，也可以在「选项」列逐行填写 A.、B. 等。可选题型、章节、解析、来源。单选答案填 A–H 或 1–8，多选填 AC、A,C 或 1,3，判断填对/错。</p>
+        <p>Word 也可以每行填写一道题，用竖线分隔题干、A、B、C、D、答案、解析、分类、来源。分段填写时参考以下格式。</p>
+        <pre>1. 题干
+题型：多选题
+A. 选项A
+B. 选项B
+C. 选项C
+D. 选项D
+答案：AC
+解析：...
+分类：比特币
+来源：...</pre>
+      </details>
+      <div class="import-actions">
+        <button type="button" class="text-link" id="importClear">清除追加题目</button>
+        <button type="button" class="action" id="importConfirm" disabled>确认导入</button>
+      </div>
+    </div>
+  </dialog>
+  <footer class="site-footer frame">
+    <div class="revision">刷题小站 <a href="https://github.com/Wat-sons/Wat-sons.github.io/tree/main/quiz" target="_blank" rel="noopener noreferrer" title="项目源码基线">REV. 924a3bc</a></div>
+    <span>学习数据仅保存在当前浏览器</span>
+    <span lang="en">© 2026 Study Archive</span>
+  </footer>
+</body>
+</html>
