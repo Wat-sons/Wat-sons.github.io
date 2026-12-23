@@ -2,11 +2,12 @@
 function serveArchive(relativeRoot) {
   const root = new URL(relativeRoot, self.registration.scope);
   const prefix = "quiz-hub:" + root.pathname + ":";
-  const version = prefix + "paper-5";
+  const version = prefix + "paper-6";
   const assets = [
     "index.html", "banks.json", "manifest.webmanifest", "icon-192.png", "icon-512.png",
     "assets/site.css", "assets/site.js", "assets/home.css", "assets/home.js",
     "assets/mark.svg", "assets/ascent.webp", "assets/noto-display.woff2",
+    "assets/cloud-core.js", "assets/cloud-api.js", "assets/cloud.js", "assets/cloud.css",
     "blockchain/index.html", "blockchain/manifest.webmanifest",
     "blockchain/icon-192.png", "blockchain/icon-512.png",
     "blockchain/quiz.css", "blockchain/quiz.js", "blockchain/import.js", "blockchain/questions.js",

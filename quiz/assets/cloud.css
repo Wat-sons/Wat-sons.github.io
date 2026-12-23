@@ -1,0 +1,99 @@
+/* Optional GitHub cloud sync entry points. Kept in a separate file so the
+   static quiz pages work without JavaScript and keep their original layout. */
+.cloud-nav {
+  white-space: nowrap;
+  gap: 8px !important;
+}
+.cloud-nav::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.cloud-nav[data-state="ok"]::after { background: var(--ok); }
+.cloud-nav[data-state="dirty"]::after,
+.cloud-nav[data-state="offline"]::after { background: var(--accent); }
+.cloud-nav[data-state="busy"]::after {
+  background: var(--accent);
+  animation: cloud-pulse 1s ease-in-out infinite alternate;
+}
+.cloud-nav[data-state="error"] { color: var(--accent-ink); }
+.cloud-nav[data-state="error"]::after { background: var(--accent-ink); }
+@keyframes cloud-pulse {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.cloud-dialog { display: grid; gap: 14px; }
+.cloud-body { display: grid; gap: 13px; }
+.cloud-dialog .cloud-lead {
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.75;
+}
+.cloud-dialog .cloud-account {
+  color: var(--ink);
+  font-weight: 750;
+  margin-top: 2px;
+}
+.cloud-dialog .cloud-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+.cloud-dialog .cloud-error,
+.cloud-dialog .cloud-message {
+  padding: 10px 13px;
+  border-left: 3px solid var(--accent);
+  background: var(--bad-bg);
+  color: #7e2e1d;
+  line-height: 1.7;
+}
+.cloud-dialog .cloud-message {
+  background: var(--surface);
+  color: var(--secondary);
+}
+.cloud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.cloud-dialog .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 550;
+}
+.cloud-dialog .btn:hover:not(:disabled) { border-color: var(--ink); }
+.cloud-dialog .btn:disabled { opacity: .42; }
+.cloud-body > .btn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 550;
+}
+.cloud-body > .btn:hover { border-color: var(--ink); }
+
+@media (hover: hover) {
+  .cloud-nav:hover { color: var(--accent-ink); }
+}
+@media (max-width: 640px) {
+  .cloud-actions { align-items: stretch; flex-direction: column; }
+  .cloud-actions .action,
+  .cloud-actions .btn,
+  .cloud-body > .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-nav[data-state="busy"]::after { animation: none; }
+}

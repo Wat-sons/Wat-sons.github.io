@@ -44,14 +44,15 @@ test("the imported question-bank schema and original answer range remain valid",
   assert.equal(categories.size, 7);
 });
 
-test("the existing multi-bank registry still resolves the original quiz route", async () => {
+test("the multi-bank registry resolves all built-in quiz routes", async () => {
   const banks = await json("banks.json");
   assert.equal(banks.siteName, "刷题小站");
   assert.deepEqual(
     banks.banks.map(({ id, storageKey, url, status }) => ({ id, storageKey, url, status })),
     [
       { id: "blockchain", storageKey: "blockchain_mcq_100_v1", url: "./blockchain/", status: "active" },
-      { id: "xisi-thought", storageKey: "xisi_thought_346_v1", url: "./xisi/", status: "active" }
+      { id: "xisi-thought", storageKey: "xisi_thought_346_v1", url: "./xisi/", status: "active" },
+      { id: "network-exam", storageKey: "network_exam_sets_v1", url: "./network/", status: "active" }
     ]
   );
   const home = await readFile(file("assets/home.js"), "utf8");
@@ -60,12 +61,13 @@ test("the existing multi-bank registry still resolves the original quiz route", 
   const fallbackBanks = vm.runInNewContext(`(${fallback.slice(0, -1)})`);
   assert.deepEqual(JSON.parse(JSON.stringify(fallbackBanks.banks.map(({ id, url }) => ({ id, url })))), [
     { id: "blockchain", url: "./blockchain/" },
-    { id: "xisi-thought", url: "./xisi/" }
+    { id: "xisi-thought", url: "./xisi/" },
+    { id: "network-exam", url: "./network/" }
   ]);
 });
 
 test("all app entries have valid installation manifests and PNG icons", async () => {
-  for (const [folder, manifestFile] of [["", "manifest.webmanifest"], ["blockchain/", "blockchain/manifest.webmanifest"], ["", "xisi/manifest.webmanifest"]]) {
+  for (const [folder, manifestFile] of [["", "manifest.webmanifest"], ["blockchain/", "blockchain/manifest.webmanifest"], ["", "xisi/manifest.webmanifest"], ["", "network/manifest.webmanifest"]]) {
     const manifest = await json(manifestFile);
     assert.equal(manifest.theme_color, "#F0EEE7");
     assert.equal(manifest.start_url, "./");
@@ -82,11 +84,14 @@ test("all UI assets and the local question templates are present", async () => {
   const names = [
     "assets/site.css", "assets/site.js", "assets/home.css", "assets/home.js",
     "assets/mark.svg", "assets/ascent.webp", "assets/noto-display.woff2", "assets/noto-OFL.txt",
+    "assets/cloud-core.js", "assets/cloud-api.js", "assets/cloud.js", "assets/cloud.css",
     "blockchain/index.html", "blockchain/quiz.css", "blockchain/quiz.js",
     "blockchain/questions.js", "blockchain/import.js",
     "blockchain/vendor/mammoth.browser.min.js", "blockchain/vendor/xlsx.full.min.js",
     "blockchain/templates/题目导入模板.docx", "blockchain/templates/题目导入模板.xlsx",
-    "xisi/index.html", "xisi/questions.js", "xisi/manifest.webmanifest", "xisi/sw.js"
+    "xisi/index.html", "xisi/questions.js", "xisi/manifest.webmanifest", "xisi/sw.js",
+    "network/index.html", "network/questions.js", "network/manifest.webmanifest", "network/sw.js",
+    "cloud/worker.mjs", "cloud/wrangler.toml", "cloud/pages/_worker.js"
   ];
   for (const name of names) assert.ok((await stat(file(name))).size > 0, name);
   for (const ext of ["docx", "xlsx"]) {
@@ -101,7 +106,9 @@ test("offline updates only touch this site's caches, preserving unrelated apps",
   assert.match(worker, /key\.startsWith\(prefix\) && key !== version/);
   assert.match(worker, /await cache\.addAll\(missing/);
   assert.match(worker, /"xisi\/questions\.js"/);
-  assert.match(worker, /const version = prefix \+ "paper-4"/);
+  assert.match(worker, /"network\/questions\.js"/);
+  assert.match(worker, /"assets\/cloud\.js"/);
+  assert.match(worker, /const version = prefix \+ "paper-6"/);
   assert.doesNotMatch(worker, /caches\.keys\(\)\.then\(keys =>\s*Promise\.all\(keys\.map/);
   const rootWorker = await readFile(file("sw.js"), "utf8");
   const quizWorker = await readFile(file("blockchain/sw.js"), "utf8");
@@ -188,4 +195,51 @@ test("the updated Xisi question bank imports all three question types with valid
   assert.equal(answersMatch({ type: "judge", answer: 0 }, 1), false);
   assert.equal(answersMatch({ type: "multi", answer: [0, 2, 4] }, [4, 0, 2]), true);
   assert.equal(answersMatch({ type: "multi", answer: [0, 2, 4] }, [0, 2]), false);
+});
+
+test("the network exam bank has the expected deduplicated question mix", async () => {
+  const source = await readFile(file("network/questions.js"), "utf8");
+  const match = source.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const questions = JSON.parse(match[1]);
+  assert.equal(questions.length, 1581);
+  assert.deepEqual(
+    Object.fromEntries(["single", "multi", "judge"].map(type => [type, questions.filter(q => q.type === type).length])),
+    { single: 1205, multi: 34, judge: 342 }
+  );
+  assert.equal(new Set(questions.map(q => q.cat)).size, 9);
+  const keys = new Set();
+  for (const [index, q] of questions.entries()) {
+    assert.equal(q.id, index + 1);
+    assert.ok(q.cat && q.q && q.explain && q.source);
+    assert.ok(q.options.length >= 2 && q.options.length <= 8 && q.options.every(Boolean));
+    const valid = Number.isInteger(q.answer)
+      ? q.answer >= 0 && q.answer < q.options.length
+      : Array.isArray(q.answer) && q.answer.length > 1 && q.answer.every(n => Number.isInteger(n) && n >= 0 && n < q.options.length);
+    assert.ok(valid, `invalid answer on question ${q.id}`);
+    if (q.type === "multi") assert.ok(Array.isArray(q.answer));
+    else assert.ok(Number.isInteger(q.answer));
+    if (q.type === "judge") assert.deepEqual(q.options, ["对", "错"]);
+    const key = q.q.replace(/\s+/g, "") + "\n" + [...q.options].map(o => o.replace(/\s+/g, "")).sort().join("\n");
+    assert.equal(keys.has(key), false, `duplicate question ${q.id}`);
+    keys.add(key);
+  }
+});
+
+test("every quiz page loads the cloud module and points at the reachable OAuth relay", async () => {
+  for (const [page, src] of [
+    ["index.html", "assets/cloud.js"],
+    ["blockchain/index.html", "../assets/cloud.js"],
+    ["xisi/index.html", "../assets/cloud.js"],
+    ["network/index.html", "../assets/cloud.js"]
+  ]) {
+    const html = await readFile(file(page), "utf8");
+    assert.ok(html.includes('type="module" src="' + src + '"'), page);
+  }
+  const cloud = await readFile(file("assets/cloud.js"), "utf8");
+  assert.match(cloud, /clientId: "Ov23lisPy2hxlOPtxjnZ"/);
+  assert.match(cloud, /workerUrl: "https:\/\/study-archive-auth-pages\.pages\.dev"/);
+  assert.doesNotMatch(cloud, /study-archive-auth\.2673052046\.workers\.dev/);
+  const worker = await readFile(file("cloud/worker.mjs"), "utf8");
+  assert.match(worker, /client_secret: env\.GITHUB_CLIENT_SECRET/);
 });

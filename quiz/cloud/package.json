@@ -1,0 +1,13 @@
+{
+  "name": "study-archive-oauth-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.mjs ../tests/cloud-core.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler pages deploy pages --project-name study-archive-auth-pages --branch main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

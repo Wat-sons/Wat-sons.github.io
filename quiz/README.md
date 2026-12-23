@@ -26,8 +26,9 @@ python -m http.server 8000
 - index.html 按 banks.json 中的注册信息动态读取题库、搜索标签和内容，并从 storageKey 显示浏览器进度。
 - blockchain/index.html 是区块链刷题页。内置 100 题完整保留，继续使用原有 blockchain_mcq_100_v1 存储键。
 - xisi/index.html 是习思想自测题库，共 346 题，分为 198 道单选、140 道多选和 8 道判断题，覆盖 18 个章节。支持练习、考试、错题本、DOCX/XLSX 导入和独立本地记录。
-- 两个题库共用答题页面逻辑与样式，题库数据和 localStorage 键彼此独立。
-- 首页和两个题库页各自提供 PWA manifest，Service Worker 按本站点作用域缓存整站静态资源。
+- network/index.html 是计算机网络试卷题库，共 1581 题（1205 单选、34 多选、342 判断），按 9 个章节分类。
+- 三个题库共用答题页面逻辑与样式，题库数据和 localStorage 键彼此独立。
+- 首页和三个题库页各自提供 PWA manifest，Service Worker 按本站点作用域缓存整站静态资源。
 
 ## 导入
 
@@ -35,6 +36,10 @@ Excel 与 Word 均支持「题目、A、B、答案」表头，可选「题型、
 
 区块链题库继续使用原有 `blockchain_mcq_100_v1` 数据键。习思想题库使用独立的 `xisi_thought_346_v1` 数据键。使用「重新开始」会清空作答和错题记录，但保留导入题目。「清除导入题目」则单独移除导入内容。
 
+## 云同步
+
+导航里的「云同步」提供可选的 GitHub 登录。用户用 GitHub 账号登录后，可把答题进度、错题本和导入题目同步到自己的 Secret Gist 或私有 GitHub 仓库；未登录仍只保存在当前浏览器。技术方案、OAuth 部署和冲突合并规则见 [docs/CLOUD-SYNC.md](docs/CLOUD-SYNC.md)。
+
 ## GitHub Pages
 
-本站与个人主页共用 GitHub Pages，刷题小站部署在 `/quiz/` 子路径。将更改推送到 `main` 分支后，GitHub Pages 会发布更新。题库内容包含在仓库中的 JavaScript 数据文件里，浏览器内的作答和导入记录保存在每位访客自己的设备上。
+本站与个人主页共用 GitHub Pages，刷题小站部署在 `/quiz/` 子路径。将更改推送到 `main` 分支后，GitHub Pages 会发布更新。题库内容包含在仓库中的 JavaScript 数据文件里；未登录时，浏览器内的作答和导入记录保存在访客自己的设备上。
