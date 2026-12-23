@@ -4251,7 +4251,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 2,
     "explain": "知识点：第2章 物理层——2.2 数据通信系统的模型——2.2.2 有关信道的几个基本概念；难度：中；类型：理解",
-    "source": "《计算机网络》试卷 31 · 单项选择题 第 4 题"
+    "source": "《计算机网络》试卷 31 · 单项选择题 第 4 题",
+    "images": [
+      "./network-images/q287.png"
+    ],
+    "imageAlt": "10Base-T 网卡接收到的信号波形"
   },
   {
     "id": 288,
@@ -7651,7 +7655,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 2,
     "explain": "知识点：第3章 数据链路层――3.3使用广播信道的数据链路层――3.3.3 使用集线器的戥拓扑。；难度：难；类型：知识运用",
-    "source": "《计算机网络》试卷 52 · 单项选择题 第 9 题"
+    "source": "《计算机网络》试卷 52 · 单项选择题 第 9 题",
+    "images": [
+      "./network-images/q518.png"
+    ],
+    "imageAlt": "网络配置图：2 个广播域，含多个网段与多个冲突域"
   },
   {
     "id": 519,
@@ -13814,7 +13822,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 3,
     "explain": "知识点：4.2.1 虚拟互连网络；难度：中；类型：理解",
-    "source": "《计算机网络》试卷 56 · 单项选择题 第 23 题"
+    "source": "《计算机网络》试卷 56 · 单项选择题 第 23 题",
+    "images": [
+      "./network-images/q938.png"
+    ],
+    "imageAlt": "Host A 向 Host B 发送数据时的网络拓扑与 IP、MAC 地址标注"
   },
   {
     "id": 939,
@@ -13904,7 +13916,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 3,
     "explain": "知识点：4.2.1 虚拟互连网络；难度：中；类型：知识运用",
-    "source": "《计算机网络》试卷 57 · 单项选择题 第 25 题"
+    "source": "《计算机网络》试卷 57 · 单项选择题 第 25 题",
+    "images": [
+      "./network-images/q938.png"
+    ],
+    "imageAlt": "Host A 向 Host B 发送数据时的网络拓扑与 IP、MAC 地址标注"
   },
   {
     "id": 945,
@@ -14016,7 +14032,11 @@ const BASE_QUESTIONS = [
       3
     ],
     "explain": "知识点：4.5.1 有关路由选择协议的几个基本概念补充；难度：中；类型：知识运用",
-    "source": "《计算机网络》试卷 58 · 多项选择题 第 23 题"
+    "source": "《计算机网络》试卷 58 · 多项选择题 第 23 题",
+    "images": [
+      "./network-images/q951.png"
+    ],
+    "imageAlt": "HostA 与 HostB 之间 ping 失败的网络拓扑和 Router1 路由表"
   },
   {
     "id": 952,
@@ -14136,7 +14156,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 1,
     "explain": "知识点：4.5.1 有关路由选择协议的几个基本概念；难度：中；类型：知识运用",
-    "source": "《计算机网络》试卷 60 · 单项选择题 第 13 题"
+    "source": "《计算机网络》试卷 60 · 单项选择题 第 13 题",
+    "images": [
+      "./network-images/q959.png"
+    ],
+    "imageAlt": "PC1、PC2 与 Router1、Router2 的网络拓扑图"
   },
   {
     "id": 960,
@@ -14256,7 +14280,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 3,
     "explain": "知识点：4.5.1 有关路由选择协议的几个基本概念；难度：中；类型：知识运用",
-    "source": "《计算机网络》试卷 61、62（同一题）"
+    "source": "《计算机网络》试卷 61、62（同一题）",
+    "images": [
+      "./network-images/q967.png"
+    ],
+    "imageAlt": "HostA 与 HostB 之间 ping 失败的网络拓扑图"
   },
   {
     "id": 968,
@@ -22933,7 +22961,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 1,
     "explain": "知识点：第9章 网络安全——9.1 无线局域网——9.1.3 802.11 局域网的 MAC 层协议；难度：中；类型：识记",
-    "source": "《计算机网络》试卷 72 · 判断题 第 23 题"
+    "source": "《计算机网络》试卷 72 · 判断题 第 23 题",
+    "images": [
+      "./network-images/q1562.png"
+    ],
+    "imageAlt": "802.11 协议的无线站点位置关系图（暴露站问题判断）"
   },
   {
     "id": 1563,
@@ -23108,7 +23140,11 @@ const BASE_QUESTIONS = [
     ],
     "answer": 1,
     "explain": "知识点：第9章 网络安全——9.1 无线局域网——9.1.3802.11 局域网的 MAC 层协议；难度：中；类型：识记",
-    "source": "《计算机网络》试卷 82 · 判断题 第 23 题"
+    "source": "《计算机网络》试卷 82 · 判断题 第 23 题",
+    "images": [
+      "./network-images/q1575.png"
+    ],
+    "imageAlt": "802.11 协议的无线站点位置关系图（隐蔽站问题判断）"
   },
   {
     "id": 1576,

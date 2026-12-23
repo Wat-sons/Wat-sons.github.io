@@ -108,7 +108,7 @@ test("offline updates only touch this site's caches, preserving unrelated apps",
   assert.match(worker, /"xisi\/questions\.js"/);
   assert.match(worker, /"network\/questions\.js"/);
   assert.match(worker, /"assets\/cloud\.js"/);
-  assert.match(worker, /const version = prefix \+ "paper-6"/);
+  assert.match(worker, /const version = prefix \+ "paper-7"/);
   assert.doesNotMatch(worker, /caches\.keys\(\)\.then\(keys =>\s*Promise\.all\(keys\.map/);
   const rootWorker = await readFile(file("sw.js"), "utf8");
   const quizWorker = await readFile(file("blockchain/sw.js"), "utf8");
@@ -242,4 +242,34 @@ test("every quiz page loads the cloud module and points at the reachable OAuth r
   assert.doesNotMatch(cloud, /study-archive-auth\.2673052046\.workers\.dev/);
   const worker = await readFile(file("cloud/worker.mjs"), "utf8");
   assert.match(worker, /client_secret: env\.GITHUB_CLIENT_SECRET/);
+});
+
+test("the network figure questions reference shipped, valid PNG images", async () => {
+  const source = await readFile(file("network/questions.js"), "utf8");
+  const match = source.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const questions = JSON.parse(match[1]);
+  const expected = new Map([
+    [287, "q287.png"], [518, "q518.png"], [938, "q938.png"], [944, "q938.png"],
+    [951, "q951.png"], [959, "q959.png"], [967, "q967.png"],
+    [1562, "q1562.png"], [1575, "q1575.png"]
+  ]);
+  const referenced = new Set();
+  for (const q of questions.filter(item => Array.isArray(item.images) && item.images.length)) {
+    assert.ok(expected.has(q.id), `unexpected figure question ${q.id}`);
+    assert.deepEqual(q.images, ["./network-images/" + expected.get(q.id)]);
+    assert.ok(q.imageAlt);
+    referenced.add(expected.get(q.id));
+  }
+  assert.equal(referenced.size, 8);
+  for (const name of referenced) {
+    const bytes = await readFile(file("network/network-images/" + name));
+    assert.ok(bytes.length > 1000, name);
+    assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  }
+  const app = await readFile(file("blockchain/quiz.js"), "utf8");
+  assert.match(app, /function renderQuestionFigures\(q\)/);
+  assert.match(app, /questionText"\)\.insertAdjacentElement\("afterend", host\)/);
+  const css = await readFile(file("blockchain/quiz.css"), "utf8");
+  assert.match(css, /\.q-figure img/);
 });

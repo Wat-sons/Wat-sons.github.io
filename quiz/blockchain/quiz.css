@@ -50,6 +50,39 @@
   letter-spacing: -.018em;
   white-space: pre-line;
 }
+.q-figures {
+  display: grid;
+  gap: 14px;
+  margin: 4px 0 24px;
+}
+.q-figure {
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.q-figure a {
+  display: block;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+.q-figure img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+}
+.q-figure figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
 .options { display: grid; gap: 10px; }
 .option {
   display: flex;

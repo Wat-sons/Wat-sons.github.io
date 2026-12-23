@@ -30,6 +30,45 @@ function answerLabel(q) {
   return selectedOptions(q.answer).map(letter).join("、");
 }
 
+function renderQuestionFigures(q) {
+  let host = document.getElementById("questionFigures");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "questionFigures";
+    host.className = "q-figures";
+    $("questionText").insertAdjacentElement("afterend", host);
+  }
+  host.replaceChildren();
+  const images = Array.isArray(q.images) ? q.images : [];
+  for (const entry of images) {
+    const data = typeof entry === "string"
+      ? {src: entry, alt: q.imageAlt || "题目配图"}
+      : {src: entry?.src, alt: entry?.alt || q.imageAlt || "题目配图"};
+    if (!data.src) continue;
+    const figure = document.createElement("figure");
+    figure.className = "q-figure";
+    const link = document.createElement("a");
+    link.href = data.src;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("aria-label", data.alt + "（在新标签页查看大图）");
+    const image = document.createElement("img");
+    image.src = data.src;
+    image.alt = data.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    const caption = document.createElement("figcaption");
+    caption.textContent = data.alt + "（点击查看大图）";
+    image.addEventListener("error", () => {
+      caption.textContent = "配图加载失败：" + data.src;
+    });
+    link.append(image);
+    figure.append(link, caption);
+    host.append(figure);
+  }
+  host.hidden = host.children.length === 0;
+}
+
 function refreshCats() {
   cats = ["全部", ...Array.from(new Set(QUESTIONS.map(q => q.cat)))];
   if (!cats.includes(state.filter)) state.filter = "全部";
@@ -296,6 +335,7 @@ function renderQuestion() {
     $("emptyTitle").textContent = state.wrongBookOnly ? "错题本还是空的" : "当前分类没有题目";
     $("options").replaceChildren();
     $("feedbackSlot").replaceChildren();
+    document.getElementById("questionFigures")?.replaceChildren();
     return;
   }
 
@@ -308,6 +348,7 @@ function renderQuestion() {
   $("questionTotal").textContent = "/ " + TOTAL;
   $("questionCategory").textContent = q.cat + (q.type === "multi" ? " · 多选（可选多项）" : q.type === "judge" ? " · 判断" : "");
   $("questionText").textContent = q.q;
+  renderQuestionFigures(q);
   $("markBtn").textContent = isMarked(q.id) ? "★ 已在错题本" : "☆ 加入错题本";
   $("markBtn").setAttribute("aria-pressed", String(isMarked(q.id)));
   $("markBtn").title = isMarked(q.id) ? "从错题本移出" : "手动标记这道题";
