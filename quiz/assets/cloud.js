@@ -343,7 +343,13 @@ async function consumeAuthFragment() {
 function githubErrorMessage(error, fallback) {
   if (error instanceof GitHubError) {
     if (error.status === 401) return "GitHub 登录已失效，请重新登录。";
-    if (error.status === 403) return "GitHub 拒绝访问：可能是权限不足或 API 频率限制。";
+    if (error.status === 403) {
+      const detail = String(error.message || "").replace(/\s+/g, " ").trim();
+      if (/rate limit|secondary/i.test(detail)) {
+        return "GitHub 触发了频率限制（403），请等几分钟后再点「立即同步」。本机进度不受影响。";
+      }
+      return "GitHub 拒绝访问（403）" + (detail ? "：" + detail.slice(0, 180) : "：可能是权限不足。");
+    }
     if (error.status === 404) return "GitHub 上找不到对应的云存档，或当前登录没有 repo 权限。";
     if (error.status === 409) return "云端存档刚被其他设备更新，请再点一次「立即同步」。";
   }
@@ -552,10 +558,35 @@ function bindLifecycle() {
     syncNow();
   });
   window.addEventListener("storage", event => {
-    if (event.key === CONFIG.authKey) {
-      // Another tab signed in/out. Reloading keeps a single clear account state.
-      location.reload();
+    if (event.key !== CONFIG.authKey) return;
+    let next = null;
+    if (event.newValue) {
+      try { next = JSON.parse(event.newValue); } catch { return; }
     }
+    if (!next) {
+      auth = null;
+      base = null;
+      dirty = false;
+      lastError = "";
+      setButtonLabel();
+      refreshDialog();
+      return;
+    }
+    if (!auth || next.login !== auth.login || next.token !== auth.token || next.mode !== auth.mode) {
+      auth = next;
+      base = readBase();
+      dirty = false;
+      lastError = "";
+    } else {
+      // lastSyncAt changes on every successful sync. Updating it in memory avoids
+      // the old reload-on-auth-change loop when two quiz tabs are open.
+      auth.lastSyncAt = next.lastSyncAt;
+      auth.gistId = next.gistId || auth.gistId;
+      auth.repoName = next.repoName || auth.repoName;
+      auth.scope = next.scope || auth.scope;
+    }
+    setButtonLabel();
+    refreshDialog();
   });
 }
 
