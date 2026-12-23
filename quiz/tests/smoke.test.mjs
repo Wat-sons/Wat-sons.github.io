@@ -108,7 +108,7 @@ test("offline updates only touch this site's caches, preserving unrelated apps",
   assert.match(worker, /"xisi\/questions\.js"/);
   assert.match(worker, /"network\/questions\.js"/);
   assert.match(worker, /"assets\/cloud\.js"/);
-  assert.match(worker, /const version = prefix \+ "paper-7"/);
+  assert.match(worker, /const version = prefix \+ "paper-8"/);
   assert.doesNotMatch(worker, /caches\.keys\(\)\.then\(keys =>\s*Promise\.all\(keys\.map/);
   const rootWorker = await readFile(file("sw.js"), "utf8");
   const quizWorker = await readFile(file("blockchain/sw.js"), "utf8");
@@ -272,4 +272,21 @@ test("the network figure questions reference shipped, valid PNG images", async (
   assert.match(app, /questionText"\)\.insertAdjacentElement\("afterend", host\)/);
   const css = await readFile(file("blockchain/quiz.css"), "utf8");
   assert.match(css, /\.q-figure img/);
+});
+
+test("the audited network answer corrections are applied", async () => {
+  const source = await readFile(file("network/questions.js"), "utf8");
+  const match = source.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const questions = JSON.parse(match[1]);
+  const expected = {
+    64: 1, 298: 0, 418: 0, 438: 1, 491: 2, 492: 1, 536: 3, 537: 1,
+    557: 0, 628: 3, 700: [0, 1, 3], 755: 0, 1268: 3, 1290: 0, 1359: 0,
+    1003: 1, 1032: 2, 1045: 0, 1047: 1, 1049: 1, 1050: 3, 1096: 1,
+    1101: 1, 1104: 0, 1112: 3, 1119: 3, 1124: 0, 1367: 0, 1461: 1, 384: 2
+  };
+  for (const [id, answer] of Object.entries(expected)) {
+    assert.deepEqual(questions[Number(id) - 1].answer, answer, `answer for #${id}`);
+    assert.match(questions[Number(id) - 1].explain, /答案订正：/, `note for #${id}`);
+  }
 });

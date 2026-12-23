@@ -162,6 +162,26 @@ function syncWrongBookFromAnswers() {
   });
 }
 
+// When a published answer key is corrected, questions that were only marked wrong
+// because of that key should leave the wrong book once. The marker prevents us
+// from deleting a later manual re-add of the same question.
+function pruneCorrectedWrongBook() {
+  const marker = STORAGE_KEY + "_answer_corrections_pruned_v1";
+  try {
+    if (localStorage.getItem(marker)) return;
+    let removed = false;
+    for (const q of QUESTIONS) {
+      if (!q.answerCorrected || !state.wrongBook.includes(q.id)) continue;
+      if (answersMatch(q, state.answers[q.id - 1])) {
+        removeWrongBook(q.id);
+        removed = true;
+      }
+    }
+    localStorage.setItem(marker, "1");
+    if (removed) saveState();
+  } catch { /* storage unavailable: keep the wrong book untouched */ }
+}
+
 function answered(q, answer) {
   if (answer === null || answer === undefined) return false;
   if (q.type !== "multi") return true;
@@ -551,6 +571,7 @@ function handleEntry() {
 
 bindImport();
 loadState();
+pruneCorrectedWrongBook();
 renderAll();
 handleEntry();
 window.addEventListener("hashchange", handleEntry);
