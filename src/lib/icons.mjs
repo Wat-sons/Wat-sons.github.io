@@ -48,6 +48,11 @@ const GLYPHS = {
   code: svg(
     `<path d="M8.5 7 3.8 12l4.7 5M15.5 7l4.7 5-4.7 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
   ),
+  // 文档（项目案卷）
+  doc: svg(
+    `<path d="M6.5 3h7.2L18.5 7.8V21h-12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>` +
+      `<path d="M13.5 3v5h5M9 12.5h6M9 16.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+  ),
 };
 
 /** 按名字取图标 HTML。未知名字返回空串 —— 调用方不用判空。 */

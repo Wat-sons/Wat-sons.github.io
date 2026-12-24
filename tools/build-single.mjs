@@ -92,6 +92,20 @@ html = html.replace(
     `src="${dataUri(av, 'image/webp')}"`);
 }
 
+// 3b) 项目区真实截图封面 → data URI（离线单文件也要看得到真实页面）
+{
+  const projects = JSON.parse(read('src/data/projects.json'));
+  for (const project of projects.items) {
+    if (project.visual !== 'cover' || !project.cover?.src) continue;
+    const rel = project.cover.src;
+    const abs = join(ROOT, rel);
+    if (!existsSync(abs)) throw new Error(`缺项目封面 ${rel}`);
+    const needle = `src="${rel}"`;
+    if (!html.includes(needle)) throw new Error(`index.html 里找不到项目封面引用 ${rel}`);
+    html = html.replaceAll(needle, `src="${dataUri(readFileSync(abs), 'image/webp')}"`);
+  }
+}
+
 // 4) 外链脚本 → 内联
 if (!html.includes('<script src="assets/app.js"></script>')) {
   throw new Error('index.html 里找不到 assets/app.js 的引用，脚本需要同步更新');

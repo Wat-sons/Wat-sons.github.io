@@ -54,20 +54,21 @@ Minimal / Editorial 风格的 AI & Algorithms 个人作品集。
 │   ├── style.css            ← 由 src/styles/*.css 拼接而成
 │   ├── app.js               ← 由 src/scripts/main.js 拷贝而来
 │   ├── favicon.svg
-│   └── fonts/space-grotesk-latin-var.woff2
+│   ├── fonts/space-grotesk-latin-var.woff2
+│   └── projects/            ← 项目区真实截图封面（webp，白名单）
 ├── src/
 │   ├── build.mjs            构建入口：数据 → HTML，拼 CSS，拷 JS
 │   ├── lib/
 │   │   ├── html.mjs         转义 / 拼接工具
 │   │   └── visuals.mjs      构建期 SVG：Codeforces 历史评分图
-│   ├── components/          ghost-title · section-head · project-card
+│   ├── components/          ghost-title · section-head · project-card · project-cover
 │   │                        stat-block · award-row · rail · pill
 │   ├── sections/            topbar · hero · work · competition
 │   │                        timeline · about · contact · footer
 │   ├── data/                ★ 内容唯一事实来源（改内容只动这里）
 │   │   ├── profile.json     身份、导航、Hero 文案、自述、技能、教育、校园
 │   │   ├── metrics.json     首屏数据 / 时间线
-│   │   ├── projects.json    项目（visual：rating / none，无图自动退成通栏文字）
+│   │   ├── projects.json    项目（visual：cover / rating / none，无图自动退成通栏文字）
 │   │   ├── research.json    ⚠️ 当前不参与渲染（科研方向区块已下线，数据保留待恢复）
 │   │   ├── competitions.json 奖项 + 证书名称（默认按 date 升序，可切换最新优先）
 │   │   ├── contests.json    CF handles 与更新日志
@@ -121,10 +122,18 @@ Token 在 <https://github.com/settings/tokens/new?scopes=repo,workflow&descripti
 
 - 首屏保留 quchen 头像、轨道插画和主色，提供项目和竞赛的直达入口。四个成绩数字直接显示最终值。
 - 奖项默认从早到晚排列，可以切换最新优先。年份和关键词可以一起使用。无 JavaScript 时保留完整清单。
+- 项目区 7 张卡：`WAT—SONS / LAB`、Flightly、Study Archive、Deal Radar、Lab Experiments、Competitive Programming、Data-Driven Homepage。正式项目封面是 2026-12-20 从线上页面真实截取的 5 张 WebP（`assets/projects/`），不重画界面；封面点击直达真实页面，文字区另给真实入口、源码与案卷链接。
 - 项目区的 Codeforces 图由公开评分历史生成，两个账号以实线和虚线区分。可以突出其中一条曲线，峰值始终显示。
 - 时间线在宽屏上横向排列，在窄屏上改为纵向。正文在构建期生成，浏览器按节点位置绘制连线。
 - 移动菜单支持 Tab、Escape 和焦点返回。关闭 JavaScript 时，移动导航也能直接使用普通锚点。
 - 桌面开场动画在每个标签页首次访问时播放，可用键盘或点击跳过。移动端、减少动效、慢加载和直接访问区块时会直接呈现正文。
+
+## 项目区更新（2026-12）
+
+- `projects.json` 的 `visual` 现有三种：`cover`（真实截图封面）、`rating`（Codeforces 曲线）与 `none`（通栏文字）。`cover` 需提供 `src / alt / altEn / href`，`check.mjs` 会校验截图文件存在且位于白名单。
+- 5 张封面来自主站 2026-12-20 的真实采集：`wat-sons-lab.webp`、`flighty.webp`、`study-archive.webp`、`deal-radar.webp`、`lab-bench.webp`；`wat-sons-lab.webp` 只截取 Selected Works 的首屏范围，不含未列入本页的项目。
+- `verify.mjs` 校验 5 张封面加载、无空图位、无未获准本地位图；`tools/build-single.mjs` 会把封面内联成 data URI，离线单文件仍然完整。
+- 沿用原有隐私闸门：已要求下线的项目、训练量统计与相关链接仍不进入个人主页；原有 `GONE` / `OFFLINE` 校验不变。
 
 ## QUCHEN 标识系统
 

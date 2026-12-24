@@ -240,7 +240,11 @@ let r = JSON.parse(await evalJs(`JSON.stringify({
     return el ? getComputedStyle(el).backgroundImage.slice(0, 200) : ''; })(),
   brandImgs: document.querySelectorAll('.brand-avatar').length,
   // data: URI 是内联的，不构成外部资源请求，也不算"公开仓库里的位图"
-  abroadImgs: Array.prototype.filter.call(document.querySelectorAll('img'), function (i) { return !i.classList.contains('brand-avatar') && !/^data:/.test(i.getAttribute('src') || ''); }).length,
+  abroadImgs: Array.prototype.filter.call(document.querySelectorAll('img'), function (i) {
+    // 项目区封面是本地真实截图（assets/projects/*.webp），不是外部位图；
+    // 它由后面的 coverLoaded 断言单独校验。
+    return !i.classList.contains('brand-avatar') && !i.closest('.work-cover') && !/^data:/.test(i.getAttribute('src') || '');
+  }).length,
   inlineIcons: document.querySelectorAll('img[src^="data:image/png"]').length,
   themeBtn: document.querySelectorAll('[data-theme-toggle]').length,
 themeAttr: document.documentElement.getAttribute('data-theme'),
@@ -276,6 +280,8 @@ themeAttr: document.documentElement.getAttribute('data-theme'),
   hasPipeline: /BUILD PIPELINE/.test(document.body.innerHTML),
   textOnlyItems: document.querySelectorAll('.work-item.is-textonly').length,
   emptyMediaBoxes: [...document.querySelectorAll('.work-media')].filter(v => !v.firstElementChild).length,
+  coverFigures: document.querySelectorAll('.work-cover').length,
+  coverLoaded: [...document.querySelectorAll('.work-cover img')].filter(i => i.complete && i.naturalWidth > 0).length,
   hasResearch: /科研方向|WHAT I'M EXPLORING/.test(document.body.innerHTML),
   tlHead: /PATH SO FAR/.test(document.body.innerHTML),
   tlStops: document.querySelectorAll('[data-tl-stop]').length,
@@ -312,7 +318,7 @@ themeAttr: document.documentElement.getAttribute('data-theme'),
   heroVisible: getComputedStyle(document.querySelector('.hero')).visibility === 'visible',
   markOn: getComputedStyle(document.querySelector('.display .reveal-line:last-child .mark'), '::after').transform
 })`));
-check('无外部位图（插画走 CSS 背景，图标是内联 data URI）',
+check('无外部位图（插画走 CSS 背景，图标是内联 data URI，项目封面是本地真实截图）',
   r.brandImgs === 1 && r.abroadImgs === 0 && r.inlineIcons === 2 && /scenery\/orbit/.test(r.sceneBg),
   `头像 ${r.brandImgs} · 内联图标 ${r.inlineIcons} · 外部位图 ${r.abroadImgs} · 插画背景=${/scenery/.test(r.sceneBg) ? 'ok' : r.sceneBg}`);
 check('主题切换按钮存在且有初始主题', r.themeBtn === 1 && (r.themeAttr === 'dark' || r.themeAttr === 'light'),
@@ -392,6 +398,8 @@ check('已移除参与记录点阵', r.hasDotMatrix === false);
 check('已移除构建流水线图', r.hasPipeline === false);
 check('无视觉素材的项目退成通栏文字', r.textOnlyItems === 1, `${r.textOnlyItems} 个`);
 check('没有空图位', r.emptyMediaBoxes === 0, `${r.emptyMediaBoxes} 个空框`);
+check('真实项目截图封面全部加载', r.coverFigures === 5 && r.coverLoaded === 5,
+  `封面 ${r.coverFigures} 张 · 已加载 ${r.coverLoaded} 张`);
 check('已下线科研方向区块', r.hasResearch === false);
 
 /* ---------- Timeline — PATH SO FAR ---------- */
@@ -529,8 +537,8 @@ for (const [needle, label] of OFFLINE) {
   check(`页面不含 ${label}`, !bodyText.includes(needle));
 }
 check('页面无未获准的本地位图引用',
-  !/src="(?![^"]*assets\/(?:scenery\/orbit|avatar\/avatar-navbar)\.webp)[^"]*\.(png|jpe?g|webp)"/i.test(bodyText),
-  '只允许 scenery/orbit.webp 与 avatar/avatar-navbar.webp');
+  !/src="(?![^"]*assets\/(?:scenery\/orbit|avatar\/avatar-navbar|projects\/[a-z0-9-]+)\.webp)[^"]*\.(png|jpe?g|webp)"/i.test(bodyText),
+  '只允许 scenery/orbit.webp、avatar/avatar-navbar.webp 与 assets/projects/*.webp');
 
 const DATA_FILES = ['src/data/profile.json', 'src/data/metrics.json', 'src/data/projects.json',
                     'src/data/research.json', 'src/data/competitions.json',
@@ -612,6 +620,8 @@ if (existsSync(SINGLE)) {
     })(),
     awards: document.querySelectorAll('.award-row').length,
     chart: document.querySelectorAll('.work-media path.series').length,
+    covers: document.querySelectorAll('.work-cover img').length,
+    coversLoaded: [...document.querySelectorAll('.work-cover img')].filter(i => i.complete && i.naturalWidth > 0).length,
     notIn: document.querySelectorAll('.reveal:not(.is-in)').length
   })`));
   check('单文件版可离线打开', /quchen/.test(r.title), r.title);
@@ -622,6 +632,8 @@ if (existsSync(SINGLE)) {
   check('单文件版样式与插画已内联', /216,\s*255,\s*74/.test(r.styled) && r.scenery, r.styled);
   check('单文件版首屏插画无边框并保留柔边', r.frameless);
   check('单文件版内容完整', r.awards >= 20 && r.chart === 2, `${r.awards} 行 / ${r.chart} 序列`);
+  check('单文件版内联了真实项目截图封面', r.covers === 5 && r.coversLoaded === 5,
+    `封面 ${r.covers} 张 · 已加载 ${r.coversLoaded} 张`);
   check('单文件版动画正常', r.notIn === 0, `未进场 ${r.notIn}`);
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   const localFind = JSON.parse(await evalJs(`(async () => {

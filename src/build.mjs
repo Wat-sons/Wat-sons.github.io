@@ -99,8 +99,8 @@ if (profile.about?.currently) {
 const ctx = (num, note, noteEn) => ({ num, note, noteEn });
 
 const sections = [
-  work({ projects, cf, ctx: ctx("/01", "个人项目与算法竞赛训练。",
-      "Personal projects and competitive programming.") }),
+  work({ projects, cf, ctx: ctx("/01", "上线作品、实验与算法竞赛训练。",
+      "Shipped work, experiments, and competitive programming.") }),
   competition({
     competitions,
     ctx: ctx("/02", `${competitions.awards.length} 条公开记录，可按年份或赛事检索。`,

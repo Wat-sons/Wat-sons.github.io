@@ -59,10 +59,17 @@ for (const a of competitions.awards) {
 }
 
 // 项目 visual 必须是已知的生成器
-const KNOWN_VISUALS = ['rating', 'none'];
+const KNOWN_VISUALS = ['cover', 'rating', 'none'];
 for (const p of projects.items) {
   if (p.visual && !KNOWN_VISUALS.includes(p.visual)) {
     problems.push(`项目 ${p.id} 的 visual「${p.visual}」没有对应生成器（可用：${KNOWN_VISUALS.join(' / ')}）`);
+  }
+  if (p.visual === 'cover') {
+    if (!p.cover?.src || !p.cover?.href || !p.cover?.alt) {
+      problems.push(`项目 ${p.id} 使用 cover 但缺 cover.src / cover.href / cover.alt`);
+    } else if (!(await exists(p.cover.src))) {
+      problems.push(`项目 ${p.id} 的封面文件不存在：${p.cover.src}`);
+    }
   }
 }
 
@@ -217,6 +224,21 @@ for (const f of pubFiles) {
     'quiz/icon-512.png',
     'quiz/blockchain/icon-192.png',
     'quiz/blockchain/icon-512.png',
+    // 计算机网络题库的题图（公开题库内容，仅在 quiz/network/ 内使用）。
+    'quiz/network/network-images/q1562.png',
+    'quiz/network/network-images/q1575.png',
+    'quiz/network/network-images/q287.png',
+    'quiz/network/network-images/q518.png',
+    'quiz/network/network-images/q938.png',
+    'quiz/network/network-images/q951.png',
+    'quiz/network/network-images/q959.png',
+    'quiz/network/network-images/q967.png',
+    // 个人主页项目区的真实截图（主站 2026.12.20 线上页面实拍）。
+    'assets/projects/wat-sons-lab.webp',
+    'assets/projects/flighty.webp',
+    'assets/projects/study-archive.webp',
+    'assets/projects/deal-radar.webp',
+    'assets/projects/lab-bench.webp',
   ]);
   const localImgs = [...stripped.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.(?:jpe?g|png|webp))["']/gi)]
     .map((m) => m[1])
@@ -300,6 +322,19 @@ const ALLOWED_BIN = [
   'quiz/icon-512.png',
   'quiz/blockchain/icon-192.png',
   'quiz/blockchain/icon-512.png',
+  'quiz/network/network-images/q1562.png',
+  'quiz/network/network-images/q1575.png',
+  'quiz/network/network-images/q287.png',
+  'quiz/network/network-images/q518.png',
+  'quiz/network/network-images/q938.png',
+  'quiz/network/network-images/q951.png',
+  'quiz/network/network-images/q959.png',
+  'quiz/network/network-images/q967.png',
+  'assets/projects/wat-sons-lab.webp',   // Selected Works 真实页面截图
+  'assets/projects/flighty.webp',
+  'assets/projects/study-archive.webp',
+  'assets/projects/deal-radar.webp',
+  'assets/projects/lab-bench.webp',
   'quiz/blockchain/templates/题目导入模板.docx',
   'quiz/blockchain/templates/题目导入模板.xlsx',
   // 注意：assets/avatar/avatar-square.webp 与 avatar-navbar@2x-60.webp 没在用，

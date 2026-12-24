@@ -931,7 +931,7 @@
     var root = document.documentElement;
     var btns = document.querySelectorAll("[data-lang-btn]");
     var nodes = document.querySelectorAll("[data-en]");
-    var attrs = ["title", "label", "placeholder"].map(function (key) {
+    var attrs = ["title", "label", "placeholder", "alt"].map(function (key) {
       return [key, document.querySelectorAll("[data-en-" + key + "]")];
     });
     var htmls = document.querySelectorAll("[data-en-html]");
