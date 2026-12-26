@@ -1,6 +1,6 @@
 {
-  "_comment": "Selected Work。加项目时往 items 加一条。visual 支持 cover（真实页面截图，cover.src 指向 assets/projects/ 下的白名单位图）、rating 和 none（无图自动退成通栏文字）。个人主页沿用隐私闸门：不列出已要求下线的项目与训练量。",
-  "updatedAt": "2026-12-24",
+  "_comment": "Selected Work。加项目时往 items 加一条。visual 支持 cover（真实页面截图，cover.src 指向 assets/projects/ 下的白名单位图）、rating 和 none（无图自动退成通栏文字）。个人主页沿用隐私闸门：不列出已要求下线的项目与训练量。Data-Driven Homepage 是这座主页本身，不再作为项目卡。",
+  "updatedAt": "2026-12-26",
   "items": [
     {
       "id": "wat-sons-lab",
@@ -260,35 +260,6 @@
         }
       ],
       "visual": "rating"
-    },
-    {
-      "id": "homepage",
-      "index": "07",
-      "year": "2026",
-      "title": "Data-Driven Homepage",
-      "titleCn": "数据驱动个人主页",
-      "desc": "这座个人站本身：项目、奖项、评分与站内导览都由结构化数据生成静态页面；支持导出为单个 HTML 文件离线阅读，发布前自动检查隐私内容。",
-      "descEn": "This portfolio itself: projects, awards, ratings and site navigation are generated from structured data into static pages. It can be exported as a single HTML file for offline reading, with a privacy check before publication.",
-      "tags": [
-        "Static Site",
-        "Zero Dependency",
-        "GitHub Pages"
-      ],
-      "links": [
-        {
-          "label": "访问",
-          "url": "https://wat-sons.github.io/",
-          "ico": "site",
-          "labelEn": "Live site"
-        },
-        {
-          "label": "源码",
-          "url": "https://github.com/Wat-sons/Wat-sons.github.io",
-          "ico": "code",
-          "labelEn": "Source code"
-        }
-      ],
-      "visual": "none"
     }
   ]
 }

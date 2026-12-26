@@ -214,14 +214,14 @@ for (const vp of VIEWPORTS) {
         await new Promise(r => setTimeout(r, 230));
         const box = dialog.getBoundingClientRect();
         const fits = dialog.open && box.left >= 0 && box.right <= innerWidth && document.activeElement === input;
-        input.value = '数据驱动个人主页';
+        input.value = 'Flightly';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         dialog.querySelector('[role=option]:not([hidden])').click();
         await new Promise(r => setTimeout(r, 100));
-        const project = document.getElementById('project-homepage');
+        const project = document.getElementById('project-flighty');
         const top = project.getBoundingClientRect().top;
         const bar = document.querySelector('.topbar').getBoundingClientRect().bottom;
-        const navigated = !dialog.open && location.hash === '#project-homepage' && document.activeElement === project
+        const navigated = !dialog.open && location.hash === '#project-flighty' && document.activeElement === project
           && top >= bar - 2 && top < bar + 40;
         return JSON.stringify({fits, navigated});
       })()`));
@@ -396,7 +396,7 @@ check('rating 曲线挂在项目卡内、含两条真实序列', r.chartSvg === 
   `svg=${r.chartSvg} series=${r.chartPaths}`);
 check('已移除参与记录点阵', r.hasDotMatrix === false);
 check('已移除构建流水线图', r.hasPipeline === false);
-check('无视觉素材的项目退成通栏文字', r.textOnlyItems === 1, `${r.textOnlyItems} 个`);
+check('六张项目卡都有视觉（没有空的文字占位卡）', r.textOnlyItems === 0, `${r.textOnlyItems} 个文字-only 卡`);
 check('没有空图位', r.emptyMediaBoxes === 0, `${r.emptyMediaBoxes} 个空框`);
 check('真实项目截图封面全部加载', r.coverFigures === 5 && r.coverLoaded === 5,
   `封面 ${r.coverFigures} 张 · 已加载 ${r.coverLoaded} 张`);
