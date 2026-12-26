@@ -131,7 +131,7 @@ Token 在 <https://github.com/settings/tokens/new?scopes=repo,workflow&descripti
 ## 项目区更新（2026-12）
 
 - `projects.json` 的 `visual` 现有三种：`cover`（真实截图封面）、`rating`（Codeforces 曲线）与 `none`（通栏文字）。`cover` 需提供 `src / alt / altEn / href`，`check.mjs` 会校验截图文件存在且位于白名单。
-- 5 张封面来自主站 2026-12-20 的真实采集：`wat-sons-lab.webp`、`flighty.webp`、`study-archive.webp`、`deal-radar.webp`、`lab-bench.webp`；`wat-sons-lab.webp` 只截取 Selected Works 的首屏范围，不含未列入本页的项目。
+- 5 张封面来自主站真实采集：`flighty.webp` 为 2026-12-24 的 **AERIAL JOURNAL / AERO Vol. 02.1** 新版，`wat-sons-lab.webp` 于 2026-12-26 重截（同步最新 Flightly 封面）；`study-archive.webp`、`deal-radar.webp`、`lab-bench.webp` 为 2026-12-20 采集。`wat-sons-lab.webp` 只截取 Selected Works 的首屏范围，不含未列入本页的项目。
 - `verify.mjs` 校验 5 张封面加载、无空图位、无未获准本地位图；`tools/build-single.mjs` 会把封面内联成 data URI，离线单文件仍然完整。
 - 沿用原有隐私闸门：已要求下线的项目、训练量统计与相关链接仍不进入个人主页；原有 `GONE` / `OFFLINE` 校验不变。
 
