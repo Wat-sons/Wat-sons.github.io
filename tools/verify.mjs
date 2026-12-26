@@ -270,8 +270,8 @@ themeAttr: document.documentElement.getAttribute('data-theme'),
   heroActions: [...document.querySelectorAll('.hero-actions a')].map(a=>a.hash).join(' '),
   sections: document.querySelectorAll('main section').length,
   ghosts: document.querySelectorAll('.section-ghost .ghost').length,
-  chartSvg: document.querySelectorAll('.work-media svg.chart').length,
-  chartPaths: document.querySelectorAll('.work-media path.series').length,
+  chartSvg: document.querySelectorAll('svg.chart').length,
+  chartPaths: document.querySelectorAll('svg.chart path.series').length,
   awards: document.querySelectorAll('.award-row').length,
   navLinks: document.querySelectorAll('.nav a').length,
   anchorsOk: [...document.querySelectorAll('.nav a')]
@@ -392,11 +392,11 @@ check('6 个 section（含 Hero）+ 5 条导航且锚点齐全',
   r.sections === 6 && r.navLinks === 5 && r.anchorsOk,
   `sections=${r.sections} nav=${r.navLinks} anchors=${r.anchorsOk}`);
 check('幽灵区块标题已渲染', r.ghosts === 5, `${r.ghosts} 个`);
-check('rating 曲线挂在项目卡内、含两条真实序列', r.chartSvg === 1 && r.chartPaths === 2,
+check('rating 曲线挂在竞赛区训练记录内、含两条真实序列', r.chartSvg === 1 && r.chartPaths === 2,
   `svg=${r.chartSvg} series=${r.chartPaths}`);
 check('已移除参与记录点阵', r.hasDotMatrix === false);
 check('已移除构建流水线图', r.hasPipeline === false);
-check('六张项目卡都有视觉（没有空的文字占位卡）', r.textOnlyItems === 0, `${r.textOnlyItems} 个文字-only 卡`);
+check('无视觉素材的项目退成通栏文字', r.textOnlyItems === 1, `${r.textOnlyItems} 个`);
 check('没有空图位', r.emptyMediaBoxes === 0, `${r.emptyMediaBoxes} 个空框`);
 check('真实项目截图封面全部加载', r.coverFigures === 5 && r.coverLoaded === 5,
   `封面 ${r.coverFigures} 张 · 已加载 ${r.coverLoaded} 张`);
@@ -619,7 +619,7 @@ if (existsSync(SINGLE)) {
       return style.borderTopWidth === '0px' && style.maskImage !== 'none' && !!art.getBoundingClientRect().height;
     })(),
     awards: document.querySelectorAll('.award-row').length,
-    chart: document.querySelectorAll('.work-media path.series').length,
+    chart: document.querySelectorAll('svg.chart path.series').length,
     covers: document.querySelectorAll('.work-cover img').length,
     coversLoaded: [...document.querySelectorAll('.work-cover img')].filter(i => i.complete && i.naturalWidth > 0).length,
     notIn: document.querySelectorAll('.reveal:not(.is-in)').length

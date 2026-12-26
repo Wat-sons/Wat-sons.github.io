@@ -1,5 +1,5 @@
 {
-  "_comment": "Selected Work。加项目时往 items 加一条。visual 支持 cover（真实页面截图，cover.src 指向 assets/projects/ 下的白名单位图）、rating 和 none（无图自动退成通栏文字）。个人主页沿用隐私闸门：不列出已要求下线的项目与训练量。Data-Driven Homepage 是这座主页本身，不再作为项目卡。",
+  "_comment": "Selected Work（项目区）。Competitive Programming 不是项目，已移到 02 竞赛区的训练记录与评分图；Data-Driven Homepage 是这座主页本身，作为第 06 张自述卡保留。visual 支持 cover（真实页面截图，cover.src 指向 assets/projects/ 下的白名单位图）、rating 和 none。个人主页沿用隐私闸门：不列出已要求下线的项目与训练量。",
   "updatedAt": "2026-12-26",
   "items": [
     {
@@ -234,32 +234,33 @@
       }
     },
     {
-      "id": "competitive-programming",
+      "id": "homepage",
       "index": "06",
-      "year": "2024 —",
-      "title": "Competitive Programming",
-      "titleCn": "算法竞赛训练体系",
-      "desc": "以 C++ 参加线上算法赛和线下邀请赛，重点训练图论、动态规划与数据结构。图表记录了两个 Codeforces 账号的公开评分变化。",
-      "descEn": "I compete in online rounds and on-site invitationals using C++, with a focus on graph theory, dynamic programming, and data structures. The chart shows the public rating history of both Codeforces accounts.",
+      "year": "2026",
+      "title": "Data-Driven Homepage",
+      "titleCn": "数据驱动个人主页",
+      "desc": "这座个人站本身：项目、奖项、评分与站内导览都由结构化数据生成静态页面；支持导出为单个 HTML 文件离线阅读，发布前自动检查隐私内容。",
+      "descEn": "This portfolio itself: projects, awards, ratings and site navigation are generated from structured data into static pages. It can be exported as a single HTML file for offline reading, with a privacy check before publication.",
       "tags": [
-        "C++",
-        "Algorithms",
-        "Codeforces",
-        "CCPC"
+        "Static Site",
+        "Zero Dependency",
+        "GitHub Pages"
       ],
       "links": [
         {
-          "label": "Codeforces @quchen666",
-          "url": "https://codeforces.com/profile/quchen666",
-          "ico": "codeforces"
+          "label": "访问",
+          "url": "https://wat-sons.github.io/",
+          "ico": "site",
+          "labelEn": "Live site"
         },
         {
-          "label": "Codeforces @quchen",
-          "url": "https://codeforces.com/profile/quchen",
-          "ico": "codeforces"
+          "label": "源码",
+          "url": "https://github.com/Wat-sons/Wat-sons.github.io",
+          "ico": "code",
+          "labelEn": "Source code"
         }
       ],
-      "visual": "rating"
+      "visual": "none"
     }
   ]
 }

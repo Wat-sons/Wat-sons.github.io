@@ -368,6 +368,33 @@ html.js.is-booting .hero { visibility: hidden; }
 }
 .rating-choice:hover, .rating-choice[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 
+/* 02 Competition — the training record (Competitive Programming) lives here,
+   not in Selected Work. The right column is the real Codeforces rating chart. */
+.cp-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  margin-bottom: clamp(1rem, 2.35vw, 1.8rem);
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raise);
+}
+.cp-copy { min-width: 0; }
+.cp-kicker {
+  margin-bottom: .85rem;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .12em;
+}
+.cp-chart { min-width: 0; }
+.cp-chart .rating-figure { margin: 0; }
+
+@media (max-width: 860px) {
+  .cp-panel { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+
 /* ═══════════════ COMPETITIONS ═══════════════ */
 .award-panel {
   border: 1px solid var(--line);

@@ -7,8 +7,10 @@ import { bi } from "../lib/i18n.mjs";
 import { sectionHead } from "../components/section-head.mjs";
 import { awardRow } from "../components/award-row.mjs";
 import { esc } from "../lib/html.mjs";
+import { VISUALS } from "../lib/visuals.mjs";
+import { tag, textLink } from "../components/pill.mjs";
 
-export const competition = ({ competitions, ctx }) => {
+export const competition = ({ competitions, contests, cf, ctx }) => {
   const levels = competitions.levels ?? {};
 
   // 保留已约定的获奖顺序，浏览时可以切换为最新优先。
@@ -36,6 +38,27 @@ export const competition = ({ competitions, ctx }) => {
         `<li><span class="award-name">${esc(n)}</span><span class="award-meta">${esc(a.title)}</span></li>`).join("")}</ul>
     </details>` : "";
 
+  // The training record lives here, not in Selected Work: it is a competition
+  // practice profile with its real Codeforces rating chart, not a project.
+  const training = contests?.training;
+  const trainingBlock = training ? `
+    <div class="cp-panel reveal" data-training-log>
+      <div class="cp-copy">
+        <p class="meta accent cp-kicker">${esc(training.kicker ?? "TRAINING LOG")}</p>
+        <h3 class="work-title cp-title">${esc(training.title)}</h3>
+        <p class="work-title-cn cn">${esc(training.titleCn)}</p>
+        <p class="work-desc"${bi(training.desc, training.descEn)}>${esc(training.desc)}</p>
+        <div class="work-tags">${(training.tags ?? []).map((t) => tag(t)).join("")}</div>
+        <div class="work-links">${(training.links ?? []).map((l) => textLink({
+          href: l.url,
+          label: l.label,
+          labelEn: l.labelEn,
+          ico: l.ico ?? "",
+        })).join("")}</div>
+      </div>
+      <div class="cp-chart" aria-label="Codeforces 公开评分历史" data-zh-label="Codeforces 公开评分历史" data-en-label="Public Codeforces rating history">${VISUALS.rating(cf)}</div>
+    </div>` : "";
+
   return `
 <section id="competition" class="section has-ghost">
   ${ghostTitle("COMPETITION")}
@@ -46,6 +69,7 @@ export const competition = ({ competitions, ctx }) => {
       titleEn: "Competition Record",
       note: ctx.note, noteEn: ctx.noteEn,
     })}
+    ${trainingBlock}
 
     <div class="award-panel" data-award-panel>
       <div class="award-toolbar" data-award-controls hidden>

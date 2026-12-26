@@ -103,6 +103,8 @@ const sections = [
       "Shipped work, experiments, and competitive programming.") }),
   competition({
     competitions,
+    contests,
+    cf,
     ctx: ctx("/02", `${competitions.awards.length} 条公开记录，可按年份或赛事检索。`,
       `${competitions.awards.length} public records, searchable by year or contest.`),
   }),

@@ -44,6 +44,31 @@
   "notes": [
     "训练主场是 Codeforces，两个号 quchen（主）+ quchen666。"
   ],
+  "training": {
+    "kicker": "TRAINING LOG / 2024 —",
+    "title": "Competitive Programming",
+    "titleCn": "算法竞赛训练体系",
+    "desc": "以 C++ 参加线上算法赛和线下邀请赛，重点训练图论、动态规划与数据结构。下方图表记录了两个 Codeforces 账号的公开评分变化。",
+    "descEn": "I compete in online rounds and on-site invitationals using C++, with a focus on graph theory, dynamic programming, and data structures. The chart below shows the public rating history of both Codeforces accounts.",
+    "tags": [
+      "C++",
+      "Algorithms",
+      "Codeforces",
+      "CCPC"
+    ],
+    "links": [
+      {
+        "label": "Codeforces @quchen666",
+        "url": "https://codeforces.com/profile/quchen666",
+        "ico": "codeforces"
+      },
+      {
+        "label": "Codeforces @quchen",
+        "url": "https://codeforces.com/profile/quchen",
+        "ico": "codeforces"
+      }
+    ]
+  },
   "log": [
     {
       "date": "2026-10-01",
@@ -56,6 +81,10 @@
     {
       "date": "2026-12-26",
       "text": "主页内容刷新：Hero / About / Timeline 补入独立项目与当前技术栈；未新增未经核实的比赛或 rating 数据。"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "项目区与竞赛区分工：Competitive Programming 从项目卡移到 02 竞赛区的训练记录，评分图一并移至竞赛区；项目区保留 6 张卡。"
     }
   ],
   "todo": [

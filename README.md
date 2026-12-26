@@ -122,15 +122,15 @@ Token 在 <https://github.com/settings/tokens/new?scopes=repo,workflow&descripti
 
 - 首屏保留 quchen 头像、轨道插画和主色，提供项目和竞赛的直达入口。四个成绩数字直接显示最终值。
 - 奖项默认从早到晚排列，可以切换最新优先。年份和关键词可以一起使用。无 JavaScript 时保留完整清单。
-- 项目区 6 张卡：`WAT—SONS / LAB`、Flightly、Study Archive、Deal Radar、Lab Experiments、Competitive Programming。正式项目封面是从线上页面真实截取的 5 张 WebP（`assets/projects/`），不重画界面；封面点击直达真实页面，文字区另给真实入口、源码与案卷链接。**Data-Driven Homepage 是这座主页本身，不再作为项目卡放进项目区**（信息保留在页脚/关于与主站档案中）。
-- 项目区的 Codeforces 图由公开评分历史生成，两个账号以实线和虚线区分。可以突出其中一条曲线，峰值始终显示。
+- 项目区 6 张卡：`WAT—SONS / LAB`、Flightly、Study Archive、Deal Radar、Lab Experiments、Data-Driven Homepage（这座主页本身作为第 06 张自述卡保留）。正式项目封面是从线上页面真实截取的 5 张 WebP（`assets/projects/`），不重画界面；封面点击直达真实页面，文字区另给真实入口、源码与案卷链接。
+- **Competitive Programming 已从项目区移到 02 竞赛区**，作为训练记录 `training` 展示；Codeforces 评分图也一起移到竞赛区。两个账号以实线和虚线区分，可以突出其中一条曲线，峰值始终显示。
 - 时间线在宽屏上横向排列，在窄屏上改为纵向。正文在构建期生成，浏览器按节点位置绘制连线。
 - 移动菜单支持 Tab、Escape 和焦点返回。关闭 JavaScript 时，移动导航也能直接使用普通锚点。
 - 桌面开场动画在每个标签页首次访问时播放，可用键盘或点击跳过。移动端、减少动效、慢加载和直接访问区块时会直接呈现正文。
 
 ## 项目区更新（2026-12）
 
-- `projects.json` 的 `visual` 现有三种：`cover`（真实截图封面）、`rating`（Codeforces 曲线）与 `none`（通栏文字）。`cover` 需提供 `src / alt / altEn / href`，`check.mjs` 会校验截图文件存在且位于白名单。
+- `projects.json` 的 `visual` 支持 `cover`（真实截图封面）、`rating`（Codeforces 曲线）与 `none`（通栏文字）；当前项目卡只使用 `cover` 与 `none`——rating 图由 02 竞赛区的 `contests.json → training` 直接渲染。`cover` 需提供 `src / alt / altEn / href`，`check.mjs` 会校验截图文件存在且位于白名单。
 - 5 张封面来自主站真实采集：`flighty.webp` 为 2026-12-24 的 **AERIAL JOURNAL / AERO Vol. 02.1** 新版，`wat-sons-lab.webp` 于 2026-12-26 重截（同步最新 Flightly 封面）；`study-archive.webp`、`deal-radar.webp`、`lab-bench.webp` 为 2026-12-20 采集。`wat-sons-lab.webp` 只截取 Selected Works 的首屏范围，不含未列入本页的项目。
 - `verify.mjs` 校验 5 张封面加载、无空图位、无未获准本地位图；`tools/build-single.mjs` 会把封面内联成 data URI，离线单文件仍然完整。
 - 沿用原有隐私闸门：已要求下线的项目、训练量统计与相关链接仍不进入个人主页；原有 `GONE` / `OFFLINE` 校验不变。
