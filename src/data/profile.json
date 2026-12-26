@@ -1,6 +1,6 @@
 {
   "_comment": "身份与各区块文案。本文件在公开仓库里 —— 不要写真名 / 学号 / 电话 / 成绩 / 排名 / 课程。",
-  "updatedAt": "2026-10-01",
+  "updatedAt": "2026-12-26",
   "handle": "quchen",
   "github": "Wat-sons",
   "email": "2673052046@qq.com",
@@ -31,22 +31,23 @@
     }
   ],
   "hero": {
-    "eyebrow": "Artificial Intelligence · Competitive Programming",
+    "eyebrow": "Artificial Intelligence · Competitive Programming · Independent Systems",
     "headline": [
       "I BUILD",
       "THINGS WITH",
       "AI & ALGORITHMS."
     ],
     "markLine": 2,
-    "lead": "我在太原理工大学学习人工智能，参加算法竞赛，也把训练中遇到的问题做成实用的小工具。",
-    "leadEn": "I study artificial intelligence at Taiyuan University of Technology, compete in programming contests, and build tools from what I learn."
+    "lead": "我在太原理工大学学习人工智能，参加算法竞赛，也把训练和日常里遇到的问题做成能上线、能被点开、能被检验的项目与工具。",
+    "leadEn": "I study artificial intelligence at Taiyuan University of Technology, compete in programming contests, and turn problems from training and daily life into projects and tools that ship, open and can be checked."
   },
   "about": {
     "secNote": "关于我在做什么，而不是一串履历字段。",
     "lead": "比起把知识停在笔记里，我更喜欢把它推到一个|会被评测机打分|的地方。这大概就是我一直打竞赛的原因。",
     "paragraphs": [
       "算法对我更像一种思考方式：把模糊的问题拆成能验证的小步骤，再一步步压榨到更优。竞赛把这件事逼到极限——限时、有对手、结果只有对和错。",
-      "除了比赛，我也愿意把训练过程做成工具：数据驱动的站点、自动同步的战绩面板、能复用的模板。做出来、跑起来、有人用，比写完就归档更让我有动力。"
+      "除了比赛，我也愿意把训练过程做成工具：数据驱动的站点、自动同步的战绩面板、能复用的模板。做出来、跑起来、有人用，比写完就归档更让我有动力。",
+      "2026 年我开始把「做完」往前再推一步：不只让功能跑通，还把真实页面、来源与边界整理成案卷。代码、截图与说明放在一起，项目才更像一件可以交出去的作品。"
     ],
     "currently": [
       {
@@ -66,15 +67,16 @@
       },
       {
         "marker": "Building",
-        "text": "数据驱动、零依赖的静态站点与自用工具",
-        "textEn": "Data-driven, dependency-free static sites and tools for my own use"
+        "text": "把训练与日常里的问题做成真实可访问的项目：WAT—SONS / LAB、Flightly、Study Archive、Deal Radar 与实验台",
+        "textEn": "Turning problems from training and daily life into live projects: WAT—SONS / LAB, Flightly, Study Archive, Deal Radar and the lab bench"
       }
     ],
     "secNoteEn": "About what I'm actually doing, not a list of résumé fields.",
     "leadEn": "Rather than leave what I learn sitting in a notebook, I'd rather push it somewhere it gets |graded by a judge|. That's probably why I keep competing.",
     "paragraphsEn": [
       "To me, algorithms are more a way of thinking: break a vague problem into small checkable steps, then squeeze it toward something better, one step at a time. Competition pushes that to the limit — a clock, opponents, and a result that's either right or wrong.",
-      "Beyond contests, I like turning the training process itself into tools: data-driven sites, self-updating stat panels, templates I can reuse. Shipping something that runs and that someone uses motivates me far more than filing it away once it's done."
+      "Beyond contests, I like turning the training process itself into tools: data-driven sites, self-updating stat panels, templates I can reuse. Shipping something that runs and that someone uses motivates me far more than filing it away once it's done.",
+      "In 2026 I started pushing \"finished\" further: real pages, sources and limits gathered into case files. Code, screenshots and notes together make a project something I can actually hand over."
     ]
   },
   "skills": [
@@ -83,14 +85,16 @@
       "items": [
         "C++（主力）",
         "Python",
+        "TypeScript",
         "JavaScript",
         "Shell"
       ],
       "itemsEn": [
         "C++ (primary)",
-        "",
-        "",
-        ""
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Shell"
       ]
     },
     {
@@ -120,10 +124,10 @@
         "CNN / RNN 基础"
       ],
       "itemsEn": [
-        "",
-        "",
-        "",
-        "",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "PyTorch",
         "CNN / RNN fundamentals"
       ]
     },
@@ -132,14 +136,20 @@
       "items": [
         "Git",
         "Linux",
+        "React / Vite",
+        "GitHub Actions",
+        "SQLite",
         "FastAPI / MySQL 基础",
         "Codeforces / QOJ"
       ],
       "itemsEn": [
-        "",
-        "",
+        "Git",
+        "Linux",
+        "React / Vite",
+        "GitHub Actions",
+        "SQLite",
         "FastAPI / MySQL basics",
-        ""
+        "Codeforces / QOJ"
       ]
     }
   ],

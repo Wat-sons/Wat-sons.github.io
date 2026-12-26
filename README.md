@@ -135,6 +135,13 @@ Token 在 <https://github.com/settings/tokens/new?scopes=repo,workflow&descripti
 - `verify.mjs` 校验 5 张封面加载、无空图位、无未获准本地位图；`tools/build-single.mjs` 会把封面内联成 data URI，离线单文件仍然完整。
 - 沿用原有隐私闸门：已要求下线的项目、训练量统计与相关链接仍不进入个人主页；原有 `GONE` / `OFFLINE` 校验不变。
 
+### 其它区块刷新（2026-12-26）
+
+- **Hero**：eyebrow 补入 `Independent Systems`；lead 改为「能上线、能被点开、能被检验的项目与工具」。
+- **About**：新增第三段，讲 2026 年如何把真实页面、来源与边界整理成案卷；Currently 的 `Building` 改为列出 `WAT—SONS / LAB`、Flightly、Study Archive、Deal Radar 与实验台；技能补入 TypeScript、React / Vite、GitHub Actions、SQLite，并补齐英文标签。
+- **Timeline 2026 · BUILD**：由「把评分和竞赛记录整理进站点」更新为今年的项目与队长经历；三个 milestone 改为 `LAB / Flightly / Deal Radar`。
+- 数据 `updatedAt` 更新为 `2026-12-26`；**没有新增未经核实的奖项或 rating 数据**：奖项仍为 23 条（竞赛 20 + 认证 3），Codeforces 峰值 2089、牛客 2225、CCF-CSP 355 保持不变。
+
 ## QUCHEN 标识系统
 
 三层身份，**刻意不共用同一张图** —— 换了竞赛头像也不会动摇网站品牌：

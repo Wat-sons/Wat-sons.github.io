@@ -1,6 +1,6 @@
 {
   "_comment": "比赛记忆：CF handles 与更新日志。tools/sync.mjs 读这里取 handle。本文件公开可下载，别写训练量统计。",
-  "updatedAt": "2026-10-01",
+  "updatedAt": "2026-12-26",
   "handles": {
     "codeforces": [
       "quchen",
@@ -52,6 +52,10 @@
     {
       "date": "2026-10-01",
       "text": "按本人要求下线训练量统计与相关链接，公开页不再展示。"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "主页内容刷新：Hero / About / Timeline 补入独立项目与当前技术栈；未新增未经核实的比赛或 rating 数据。"
     }
   ],
   "todo": [

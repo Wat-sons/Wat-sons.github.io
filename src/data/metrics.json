@@ -1,6 +1,6 @@
 {
   "_comment": "首屏与区块用到的关键数字。全部来自真实数据源。带 from 字段的会在构建期从 src/data/competitions.json 自动算出来 —— 别手写奖项数量，手写的 summary 一定会跟列表跑偏。note 里可以用 {total} {national} {provincial} {cert} 占位。",
-  "updatedAt": "2026-10-01",
+  "updatedAt": "2026-12-26",
   "hero": [
     {
       "value": 355,
@@ -118,21 +118,21 @@
         "year": "2026",
         "tag": "BUILD",
         "side": "left",
-        "log": "我把公开评分和竞赛记录整理进这个站点。项目页的曲线可以逐场查看评分变化。",
-        "logEn": "I brought public ratings and contest records into this site. The projects section lets you explore the ratings round by round.",
+        "log": "今年把训练里的问题做成了能访问的作品：机票图集、刷题小站、团购雷达和项目登记表，也接过 ACM 校队队长。",
+        "logEn": "This year I turned problems from training into things people can open: a fare atlas, a quiz archive, a deal radar and a project register — while also stepping up as ACM team captain.",
         "jump": "work",
         "lines": [
-          "竞赛不再只是竞赛。",
-          "开始把训练、数据和算法做成能用的工具。"
+          "从做题走向做完整的产品。",
+          "上线项目登记表、Flightly、Study Archive 与 Deal Radar。"
         ],
         "miles": [
-          "CSP 355",
-          "CF 2089",
-          "Website"
+          "LAB",
+          "Flightly",
+          "Deal Radar"
         ],
         "linesEn": [
-          "Competition stopped being just competition.",
-          "Started turning training, data and algorithms into tools I could actually use."
+          "From solving problems to shipping complete products.",
+          "Launched the project register, Flightly, Study Archive and Deal Radar."
         ]
       }
     ],
