@@ -52,7 +52,8 @@ test("the multi-bank registry resolves all built-in quiz routes", async () => {
     [
       { id: "blockchain", storageKey: "blockchain_mcq_100_v1", url: "./blockchain/", status: "active" },
       { id: "xisi-thought", storageKey: "xisi_thought_346_v1", url: "./xisi/", status: "active" },
-      { id: "network-exam", storageKey: "network_exam_sets_v1", url: "./network/", status: "active" }
+      { id: "network-exam", storageKey: "network_exam_sets_v1", url: "./network/", status: "active" },
+      { id: "javaweb-stage", storageKey: "javaweb_stage_exercises_v1", url: "./javaweb/", status: "active" }
     ]
   );
   const home = await readFile(file("assets/home.js"), "utf8");
@@ -62,12 +63,13 @@ test("the multi-bank registry resolves all built-in quiz routes", async () => {
   assert.deepEqual(JSON.parse(JSON.stringify(fallbackBanks.banks.map(({ id, url }) => ({ id, url })))), [
     { id: "blockchain", url: "./blockchain/" },
     { id: "xisi-thought", url: "./xisi/" },
-    { id: "network-exam", url: "./network/" }
+    { id: "network-exam", url: "./network/" },
+    { id: "javaweb-stage", url: "./javaweb/" }
   ]);
 });
 
 test("all app entries have valid installation manifests and PNG icons", async () => {
-  for (const [folder, manifestFile] of [["", "manifest.webmanifest"], ["blockchain/", "blockchain/manifest.webmanifest"], ["", "xisi/manifest.webmanifest"], ["", "network/manifest.webmanifest"]]) {
+  for (const [folder, manifestFile] of [["", "manifest.webmanifest"], ["blockchain/", "blockchain/manifest.webmanifest"], ["", "xisi/manifest.webmanifest"], ["", "network/manifest.webmanifest"], ["", "javaweb/manifest.webmanifest"]]) {
     const manifest = await json(manifestFile);
     assert.equal(manifest.theme_color, "#F0EEE7");
     assert.equal(manifest.start_url, "./");
@@ -91,6 +93,8 @@ test("all UI assets and the local question templates are present", async () => {
     "blockchain/templates/题目导入模板.docx", "blockchain/templates/题目导入模板.xlsx",
     "xisi/index.html", "xisi/questions.js", "xisi/manifest.webmanifest", "xisi/sw.js",
     "network/index.html", "network/questions.js", "network/manifest.webmanifest", "network/sw.js",
+    "javaweb/index.html", "javaweb/questions.js", "javaweb/manifest.webmanifest", "javaweb/sw.js",
+    "javaweb/import-report.json", "exports/Web系统与技术-题库导入.json",
     "cloud/worker.mjs", "cloud/wrangler.toml", "cloud/pages/_worker.js"
   ];
   for (const name of names) assert.ok((await stat(file(name))).size > 0, name);
@@ -107,8 +111,9 @@ test("offline updates only touch this site's caches, preserving unrelated apps",
   assert.match(worker, /await cache\.addAll\(missing/);
   assert.match(worker, /"xisi\/questions\.js"/);
   assert.match(worker, /"network\/questions\.js"/);
+  assert.match(worker, /"javaweb\/questions\.js"/);
   assert.match(worker, /"assets\/cloud\.js"/);
-  assert.match(worker, /const version = prefix \+ "paper-8"/);
+  assert.match(worker, /const version = prefix \+ "paper-9"/);
   assert.doesNotMatch(worker, /caches\.keys\(\)\.then\(keys =>\s*Promise\.all\(keys\.map/);
   const rootWorker = await readFile(file("sw.js"), "utf8");
   const quizWorker = await readFile(file("blockchain/sw.js"), "utf8");
@@ -231,7 +236,8 @@ test("every quiz page loads the cloud module and points at the reachable OAuth r
     ["index.html", "assets/cloud.js"],
     ["blockchain/index.html", "../assets/cloud.js"],
     ["xisi/index.html", "../assets/cloud.js"],
-    ["network/index.html", "../assets/cloud.js"]
+    ["network/index.html", "../assets/cloud.js"],
+    ["javaweb/index.html", "../assets/cloud.js"]
   ]) {
     const html = await readFile(file(page), "utf8");
     assert.ok(html.includes('type="module" src="' + src + '"'), page);
@@ -239,6 +245,7 @@ test("every quiz page loads the cloud module and points at the reachable OAuth r
   const cloud = await readFile(file("assets/cloud.js"), "utf8");
   assert.match(cloud, /clientId: "Ov23lisPy2hxlOPtxjnZ"/);
   assert.match(cloud, /workerUrl: "https:\/\/study-archive-auth-pages\.pages\.dev"/);
+  assert.match(cloud, /"javaweb_stage_exercises_v1"/);
   assert.doesNotMatch(cloud, /study-archive-auth\.2673052046\.workers\.dev/);
   const worker = await readFile(file("cloud/worker.mjs"), "utf8");
   assert.match(worker, /client_secret: env\.GITHUB_CLIENT_SECRET/);
@@ -289,4 +296,80 @@ test("the audited network answer corrections are applied", async () => {
     assert.deepEqual(questions[Number(id) - 1].answer, answer, `answer for #${id}`);
     assert.match(questions[Number(id) - 1].explain, /答案订正：/, `note for #${id}`);
   }
+});
+
+test("the JavaWeb bank contains six modules and all six question types", async () => {
+  const source = await readFile(file("javaweb/questions.js"), "utf8");
+  const match = source.match(/const BASE_QUESTIONS = (\[[\s\S]*?\]);/);
+  assert.ok(match);
+  const questions = JSON.parse(match[1]);
+  assert.equal(questions.length, 187);
+  assert.deepEqual(
+    Object.fromEntries(["single", "multi", "judge", "fill", "short", "code"].map(type => [type, questions.filter(q => q.type === type).length])),
+    { single: 53, multi: 4, judge: 45, fill: 56, short: 16, code: 13 }
+  );
+  assert.deepEqual(
+    Object.fromEntries([...new Set(questions.map(q => q.cat))].map(cat => [cat, questions.filter(q => q.cat === cat).length])),
+    {
+      "第1章 网页开发基础": 29,
+      "第2章 Web应用构建与部署基础": 45,
+      "第3章 Servlet": 33,
+      "第4章 会话及会话技术": 24,
+      "第5章 JSP": 33,
+      "第9章 数据库编程": 23,
+    }
+  );
+  const keys = new Set();
+  for (const [index, q] of questions.entries()) {
+    assert.equal(q.id, index + 1);
+    assert.ok(q.cat && q.q && q.source);
+    assert.equal(typeof q.explain, "string");
+    const key = q.type + "\n" + q.q.replace(/\s+/g, "");
+    assert.equal(keys.has(key), false, `duplicate question ${q.id}`);
+    keys.add(key);
+    if (["single", "multi", "judge"].includes(q.type)) {
+      assert.ok(q.options.length >= 2 && q.options.every(Boolean));
+      if (q.type === "multi") {
+        assert.ok(Array.isArray(q.answer) && q.answer.length > 1);
+        assert.ok(q.answer.every(i => Number.isInteger(i) && i >= 0 && i < q.options.length));
+      } else {
+        assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
+      }
+      if (q.type === "judge") assert.deepEqual(q.options, ["对", "错"]);
+    } else if (q.type === "fill") {
+      assert.ok(q.q.includes("____"));
+      assert.ok(typeof q.answer === "string" && q.answer.length > 0);
+      if (q.accept) assert.ok(Array.isArray(q.accept) && q.accept.every(Boolean));
+    } else {
+      assert.equal(q.options, undefined);
+      assert.ok(typeof q.answer === "string" && q.answer.length > 20);
+    }
+  }
+
+  const corrected = questions.find(q => q.source.includes("第6章选择第3题"));
+  assert.equal(corrected.cat, "第5章 JSP");
+  assert.equal(corrected.options[corrected.answer], "java.lang.Throwable");
+  const code = questions.find(q => q.type === "code" && q.source.includes("第28题"));
+  assert.match(code.q, /var arr = \["cv", "nlp", "asr"\];/);
+  assert.match(code.answer, /ReferenceError/);
+
+  const report = await json("javaweb/import-report.json");
+  assert.equal(report.finalCount, 187);
+  assert.equal(report.duplicatesRemoved, 9);
+  const backup = await json("exports/Web系统与技术-题库导入.json");
+  assert.equal(backup.title, "Web系统与技术 · 阶段题库");
+  assert.equal(backup.questions.length, 187);
+});
+
+test("fill answers ignore punctuation/case and written questions use self-grading", async () => {
+  const quiz = await readFile(file("blockchain/quiz.js"), "utf8");
+  const fn = quiz.match(/function answersMatch\(q, selected\) \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(fn);
+  const answersMatch = vm.runInNewContext(`(${fn})`);
+  assert.equal(answersMatch({ type: "fill", answer: "<jsp:useBean>" }, "jsp:usebean"), true);
+  assert.equal(answersMatch({ type: "fill", answer: "响应体", accept: ["响应正文"] }, "响应正文"), true);
+  assert.equal(answersMatch({ type: "fill", answer: "src" }, "SRC属性"), false);
+  assert.equal(answersMatch({ type: "short", answer: "参考答案" }, { verdict: "correct", text: "我的答案" }), true);
+  assert.equal(answersMatch({ type: "code", answer: "参考答案" }, { verdict: "wrong", text: "我的代码" }), false);
+  assert.equal(answersMatch({ type: "short", answer: "参考答案" }, null), false);
 });

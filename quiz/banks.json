@@ -54,6 +54,28 @@
       ],
       "storageKey": "network_exam_sets_v1",
       "status": "active"
+    },
+    {
+      "id": "javaweb-stage",
+      "title": "Web系统与技术",
+      "subtitle": "187 道题 · 6 个知识模块",
+      "description": "Web 系统与技术阶段题库：53 单选、4 多选、45 判断、56 填空、16 简答、13 代码/综合，覆盖网页开发基础、Web 应用构建与部署、Servlet、会话、JSP 与数据库编程。",
+      "url": "./javaweb/",
+      "badge": "187 题",
+      "tags": [
+        "Web系统与技术",
+        "JavaWeb",
+        "单选",
+        "多选",
+        "判断",
+        "填空",
+        "简答",
+        "编程",
+        "错题本",
+        "PWA"
+      ],
+      "storageKey": "javaweb_stage_exercises_v1",
+      "status": "active"
     }
   ]
 }

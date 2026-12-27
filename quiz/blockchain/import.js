@@ -9,9 +9,12 @@ function parseAnswer(raw, options, type = "single") {
   if (!s) return -1;
   s = s.replace(/[Ａ-Ｈａ-ｈ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).toUpperCase();
   s = s.replace(/^(?:答案|正确答案)\s*[:：]?\s*/, "").trim();
-  if (type === "judge" || /^(对|错|正确|错误|是|否|√|×|TRUE|FALSE|T|F)$/i.test(s)) {
-    if (/^(对|正确|是|√|TRUE|T)$/i.test(s)) return 0;
-    if (/^(错|错误|否|×|FALSE|F)$/i.test(s)) return 1;
+  s = s.replace(/^([A-H]+)\s*[（(]第[一二三四五六七八\d]+空[）)]$/, "$1");
+  if (type === "judge" || (options.length === 2 && !/^[A-H]$/.test(s))) {
+    const yes = /^(对|正确|是|√|✓|TRUE|T)$/i;
+    const no = /^(错|错误|否|×|✗|FALSE|F)$/i;
+    if (yes.test(s)) return yes.test(options[1]) ? 1 : 0;
+    if (no.test(s)) return no.test(options[0]) ? 0 : 1;
   }
   const letterTokens = s.match(/[A-H]/g);
   if (letterTokens && letterTokens.join("") === s.replace(/[\s,，、及和与&+;；/|]/g, "")) {
@@ -31,33 +34,59 @@ function normalizeQuestionData(item) {
   if (!item || typeof item !== "object") return null;
   const q = normalizeText(item.q ?? item.question ?? item["题目"]);
   const rawType = normalizeText(item.type ?? item["题型"] ?? item["类型"]);
-  const type = /多选|multi/i.test(rawType) ? "multi" : /判断|judge/i.test(rawType) ? "judge" : "single";
+  const type = /多选|multi/i.test(rawType) ? "multi"
+    : /判断|judge/i.test(rawType) ? "judge"
+      : /填空|fill/i.test(rawType) ? "fill"
+        : /简答|问答|short|essay/i.test(rawType) ? "short"
+          : /代码|编程|综合|code/i.test(rawType) ? "code" : "single";
+  const normalizedMeta = {
+    cat: normalizeText(item.cat ?? item["分类"] ?? item["模块"] ?? item["章节"]) || "导入",
+    explain: normalizeText(item.explain ?? item["解析"] ?? item["说明"]),
+    source: normalizeText(item.source ?? item["来源"] ?? item["出处"]) || "导入"
+  };
+  let rawAnswer = item.answer ?? item["答案"];
+  if (type === "fill") {
+    const answer = Array.isArray(rawAnswer) ? normalizeText(rawAnswer[0]) : normalizeText(rawAnswer);
+    if (!q || !answer) return null;
+    const accepts = Array.isArray(item.accept) ? item.accept.map(normalizeText) : [];
+    if (Array.isArray(rawAnswer)) accepts.push(...rawAnswer.slice(1).map(normalizeText));
+    const result = {...normalizedMeta, type, q, answer};
+    const filtered = [...new Set(accepts.filter(Boolean))];
+    if (filtered.length) result.accept = filtered;
+    return result;
+  }
+  if (type === "short" || type === "code") {
+    const answer = normalizeText(rawAnswer);
+    if (!q || !answer) return null;
+    return {...normalizedMeta, type, q, answer};
+  }
   let opts = item.options || Array.from({length: 8}, (_, i) => item[String.fromCharCode(65 + i)] ?? item[`选项${String.fromCharCode(65 + i)}`]);
   if (!Array.isArray(opts)) return null;
   opts = opts.map(o => normalizeText(o));
   while (opts.length && !opts.at(-1)) opts.pop();
-  let ans = item.answer;
+  let ans = rawAnswer;
   if (type === "judge" && !opts.length) opts = ["对", "错"];
   if (!q || opts.length < 2 || opts.length > 8 || opts.some(o => !o)) return null;
   if (typeof ans === "string") ans = parseAnswer(ans, opts, type);
   const validAnswer = Array.isArray(ans)
     ? ans.length > 0 && ans.every(i => Number.isInteger(i) && i >= 0 && i < opts.length)
     : Number.isInteger(ans) && ans >= 0 && ans < opts.length;
-  if (!validAnswer) return null;
+  if (!validAnswer || (type === "judge" && (opts.length !== 2 || Array.isArray(ans)))) return null;
+  if (type === "multi" && !Array.isArray(ans)) ans = [ans];
+  if (Array.isArray(ans)) ans = [...new Set(ans)];
   const resolvedType = type === "judge" ? "judge" : type === "multi" || Array.isArray(ans) ? "multi" : "single";
   return {
-    cat: normalizeText(item.cat ?? item["分类"] ?? item["模块"]) || "导入",
+    ...normalizedMeta,
     type: resolvedType,
     q,
     options: opts,
     answer: ans,
-    explain: normalizeText(item.explain ?? item["解析"] ?? item["说明"]),
-    source: normalizeText(item.source ?? item["来源"] ?? item["出处"]) || "导入"
   };
 }
 
 function questionKey(q) {
-  return q.q.trim() + "\n" + q.options.map(o => o.trim()).join("\n");
+  const options = Array.isArray(q.options) ? q.options.map(o => o.trim()).join("\n") : "";
+  return q.q.trim() + "\n" + options;
 }
 
 function appendImportedQuestions(list, persist = true) {
@@ -72,6 +101,7 @@ function appendImportedQuestions(list, persist = true) {
   if (!added) return 0;
   TOTAL = QUESTIONS.length;
   while (state.answers.length < TOTAL) state.answers.push(null);
+  while (state.confirmed.length < TOTAL) state.confirmed.push(false);
   if (state.answers.length > TOTAL) state.answers.length = TOTAL;
   refreshCats();
   if (persist) saveState();
@@ -88,17 +118,9 @@ function buildQuestionFromRaw(raw, label) {
   if (options.length < 2 || options.length > 8 || options.some(o => !o)) {
     return {error: `${label}：请填写 2–8 个连续且完整的选项`};
   }
-  const ans = parseAnswer(raw.answer, options, type);
-  if (ans < 0 || Array.isArray(ans) && (!ans.length || ans.some(i => i < 0 || i >= options.length))) return {error: `${label}：答案无法识别（单选填 A–H 或 1–8，多选填多个选项，判断填 对/错）`};
-  return {question: {
-    cat: normalizeText(raw.cat) || "导入",
-    type: type === "judge" ? "judge" : type === "multi" || Array.isArray(ans) ? "multi" : "single",
-    q,
-    options,
-    answer: ans,
-    explain: normalizeText(raw.explain),
-    source: normalizeText(raw.source) || "导入"
-  }};
+  const question = normalizeQuestionData({...raw, q, type, options});
+  if (!question) return {error: label + "：答案无法识别（单选填 A–H 或 1–8，多选填多个选项，判断填 对/错）"};
+  return {question};
 }
 
 function pushParsedQuestion(raw, label, parsed, errors, seen) {
@@ -114,6 +136,23 @@ function headerNorm(v) {
   return normalizeText(v).toLowerCase().replace(/\s+/g, "").replace(/[：:（）()]/g, "");
 }
 
+// Self-test workbooks store every option in a single multiline cell.
+function splitOptions(text) {
+  const result = [];
+  for (const line of text.split(/\r?\n|\s+(?=[A-H][.、．)）:：]\s*)/i)) {
+    if (!line.trim()) continue;
+    const match = line.trim().match(/^([A-H])[.、．)）:：]\s*(.+)$/i);
+    if (!match || match[1].toUpperCase().charCodeAt(0) !== 65 + result.length) return null;
+    result.push(match[2].trim());
+  }
+  return result;
+}
+
+function cleanExamText(text) {
+  return text.replace(/\s*[（(]\s*(?:\d+\.\d+|\d+\s*分)\s*[）)]\s*$/, "")
+    .replace(/\s+/g, " ").replace(/([\u3400-\u9fff]) (?=[\u3400-\u9fff])/g, "$1").trim();
+}
+
 function parseRows(rows, label, parsed, errors, seen) {
   if (!Array.isArray(rows) || !rows.length) return;
   let headerIndex = -1;
@@ -124,13 +163,15 @@ function parseRows(rows, label, parsed, errors, seen) {
     if (hasQ && hasAns) { headerIndex = i; break; }
   }
   if (headerIndex < 0) {
-    errors.push(`${label}：未找到表头（至少需要 题目、A、B、C、D、答案）`);
+    errors.push(label + "：未找到包含「题目」和「答案」的表头");
     return;
   }
   const hdr = (rows[headerIndex] || []).map(headerNorm);
   const findCol = (pred) => hdr.findIndex(pred);
   const qCol = findCol(h => /题目|题干|问题|question/.test(h));
   const typeCol = findCol(h => /题型|类型|type/.test(h));
+  const optionsCol = findCol(h => /^(?:选项|全部选项|选项内容|options)$/.test(h));
+  const examCol = findCol(h => h === "考试");
   const optCols = Array.from({length: 8}, (_, i) => {
     const ch = String.fromCharCode(97 + i);
     return findCol(h => h === ch || h === `选项${ch}` || h === `${ch}选项` || h === `选项${i + 1}`);
@@ -139,23 +180,32 @@ function parseRows(rows, label, parsed, errors, seen) {
   const expCol = findCol(h => /解析|说明|解释|explanation/.test(h));
   const catCol = findCol(h => /分类|模块|类别|章节|category/.test(h));
   const srcCol = findCol(h => /来源|出处|source/.test(h));
-  if (qCol < 0 || ansCol < 0 || optCols.slice(0, 2).some(c => c < 0)) {
-    errors.push(`${label}：缺少必要列（题目、至少 A/B、答案）`);
-    return;
-  }
   const cell = (row, c) => c >= 0 ? normalizeText(row && row[c]) : "";
   for (let i = headerIndex + 1; i < rows.length; i++) {
     const row = rows[i] || [];
     if (!row.some(v => normalizeText(v))) continue;
+    const kind = cell(row, typeCol);
+    const type = /多选|multi/i.test(kind) ? "multi" : /判断|judge/i.test(kind) ? "judge" : "single";
+    const combined = cell(row, optionsCol);
+    const options = combined ? splitOptions(combined) : optCols.map(c => cell(row, c));
+    if (!options) {
+      errors.push(label + " 第" + (i + 1) + "行：请将选项从 A. 开始依次分行填写");
+      continue;
+    }
+    const chapter = cell(row, examCol).replace(/^[^|｜]*[|｜]/, "").trim();
     const raw = {
       q: cell(row, qCol),
-      options: optCols.map(c => cell(row, c)),
-      type: /多选/.test(cell(row, typeCol)) ? "multi" : /判断/.test(cell(row, typeCol)) ? "judge" : "single",
+      options, type,
       answer: cell(row, ansCol),
       explain: cell(row, expCol),
-      cat: cell(row, catCol) || "导入",
+      cat: cell(row, catCol) || chapter || "导入",
       source: cell(row, srcCol) || `${label} 第${i + 1}行`
     };
+    if (examCol >= 0 && optionsCol >= 0) {
+      raw.q = cleanExamText(raw.q);
+      raw.options = options.map(option => cleanExamText(option.replace(/\s+习近平新时代中国特色社会主义思想概论\s*\/.*$/, "")));
+      raw.explain = cleanExamText(raw.explain);
+    }
     pushParsedQuestion(raw, `${label} 第${i + 1}行`, parsed, errors, seen);
   }
 }
@@ -180,7 +230,7 @@ function parseDocxLines(lines, parsed, errors, seen) {
         finalize();
         pushParsedQuestion({
           q: parts[0],
-          options: parts.slice(1, 9),
+          options: parts.slice(1, 5),
           answer: parts[5],
           explain: parts[6] || "",
           cat: parts[7] || "导入",
@@ -223,6 +273,7 @@ async function parseExcelFile(file) {
   const wb = XLSX.read(buf, {type: "array"});
   const parsed = [], errors = [], seen = new Set();
   for (const name of wb.SheetNames) {
+    if (name === "场次汇总" && wb.SheetNames.includes("全部题目")) continue;
     const ws = wb.Sheets[name];
     const rows = XLSX.utils.sheet_to_json(ws, {header: 1, defval: "", raw: false});
     parseRows(rows, `工作表「${name}」`, parsed, errors, seen);
@@ -252,6 +303,37 @@ async function parseDocxFile(file) {
   return {parsed, errors};
 }
 
+// Old single-page quizzes contain a JSON array. Never run their scripts or
+// insert the document into the page, even when the file came from this site.
+async function readQuestionFile(file) {
+  const ext = file.name.split(".").pop().toLowerCase();
+  if (ext === "docx") return parseDocxFile(file);
+  if (ext === "xlsx" || ext === "xls") return parseExcelFile(file);
+  if (!["json", "html", "htm"].includes(ext)) {
+    throw new Error("请选择 Excel、Word、JSON 或旧版 HTML 题库。");
+  }
+  const text = (await file.text()).trim();
+  const data = ext === "json" ? text : text.match(/\b(?:const|let|var)\s+BASE_QUESTIONS\s*=\s*(\[[\s\S]*?\])\s*;/)?.[1];
+  if (!data) throw new Error("未找到 BASE_QUESTIONS 数组。仅支持含内嵌题目数据的旧版刷题页。");
+  let bank;
+  try { bank = JSON.parse(data); }
+  catch { throw new Error("题库数据不是有效的 JSON，请检查文件内容。"); }
+  const rows = Array.isArray(bank) ? bank : bank?.questions;
+  if (!Array.isArray(rows)) throw new Error("需要题目数组或包含 questions 数组的题库文件。");
+  const parsed = [], errors = [], seen = new Set();
+  rows.forEach((item, index) => {
+    const question = normalizeQuestionData(item);
+    const label = "第 " + (index + 1) + " 题";
+    if (!question) errors.push(label + "：题干、选项或答案无效");
+    else {
+      const key = questionKey(question);
+      if (seen.has(key)) errors.push(`${label}：文件内重复题目，已跳过`);
+      else { seen.add(key); parsed.push(question); }
+    }
+  });
+  return {parsed, errors, title: typeof bank.title === "string" ? bank.title : ""};
+}
+
 function setImportStatus(kind, text) {
   const el = $("importStatus");
   el.className = "import-status" + (kind ? " " + kind : "");
@@ -275,8 +357,12 @@ function renderImportPreview(list) {
     qline.textContent = `${i + 1}. ${q.q}`;
     const meta = document.createElement("div");
     meta.className = "preview-meta";
-      const answer = Array.isArray(q.answer) ? q.answer.map(i => String.fromCharCode(65 + i)).join("、") : q.type === "judge" ? q.options[q.answer] : String.fromCharCode(65 + q.answer);
-      meta.textContent = `${q.type === "multi" ? "多选" : q.type === "judge" ? "判断" : "单选"} · 答案：${answer} · 分类：${q.cat}`;
+    const answer = q.type === "fill" ? q.answer
+      : q.type === "short" || q.type === "code" ? "见参考答案"
+        : Array.isArray(q.answer) ? q.answer.map(i => String.fromCharCode(65 + i)).join("、")
+          : q.type === "judge" ? q.options[q.answer] : String.fromCharCode(65 + q.answer);
+    const typeLabel = {multi: "多选", judge: "判断", fill: "填空", short: "简答", code: "代码/综合", single: "单选"}[q.type] || q.type;
+    meta.textContent = `${typeLabel} · 答案：${answer} · 分类：${q.cat}`;
     item.appendChild(qline); item.appendChild(meta);
     box.appendChild(item);
   });
@@ -287,15 +373,15 @@ async function handleImportFile(file) {
   $("importConfirm").disabled = true;
   $("importPreview").innerHTML = "";
   $("importSummary").textContent = "";
-  if (!file) { setImportStatus("", "请选择 .xlsx / .xls / .docx 文件。"); return; }
+  if (!file) { setImportStatus("", "请选择 .xlsx / .xls / .docx / .json 文件。"); return; }
   const ext = (file.name.split(".").pop() || "").toLowerCase();
-  if (!["xlsx", "xls", "docx"].includes(ext)) {
-    setImportStatus("bad", "不支持的文件类型，请选择 .xlsx、.xls 或 .docx。");
+  if (!["xlsx", "xls", "docx", "json"].includes(ext)) {
+    setImportStatus("bad", "不支持的文件类型，请选择 .xlsx、.xls、.docx 或 .json。");
     return;
   }
   setImportStatus("", "正在解析文件，请稍候……");
   try {
-    const res = ext === "docx" ? await parseDocxFile(file) : await parseExcelFile(file);
+    const res = await readQuestionFile(file);
     if ($("importFile").files[0] !== file || !$("importModal").open) return;
     const existing = new Set(QUESTIONS.map(questionKey));
     const unique = [];
@@ -332,7 +418,7 @@ function openImportModal() {
   $("importConfirm").disabled = true;
   $("importPreview").innerHTML = "";
   $("importSummary").textContent = "";
-  setImportStatus("", "支持 .docx / .xlsx / .xls 文件");
+  setImportStatus("", "支持 .docx / .xlsx / .xls / .json 文件");
   $("importModal").showModal();
   $("importModal").scrollTop = 0;
 }
@@ -359,19 +445,20 @@ function confirmImport() {
   $("importConfirm").disabled = true;
   $("importFile").value = "";
   $("importPreview").innerHTML = "";
-  $("importSummary").textContent = `内置 ${BASE_COUNT} 题 + 导入 ${TOTAL - BASE_COUNT} 题 = ${TOTAL} 题`;
+  $("importSummary").textContent = `原题 ${BASE_COUNT} 题 + 追加 ${TOTAL - BASE_COUNT} 题 = ${TOTAL} 题`;
   renderAll();
 }
 
 function clearImportedQuestions() {
   if (QUESTIONS.length <= BASE_COUNT) {
-    setImportStatus("", "当前没有导入题目。");
+    setImportStatus("", "当前没有追加的题目。");
     return;
   }
-  if (!confirm("确定清除所有导入题目吗？内置 100 题会保留；导入题目的作答记录和错题本记录也会一起删除。")) return;
+  if (!confirm(`确定清除追加的 ${TOTAL - BASE_COUNT} 道题及其作答和错题记录吗？原题库的 ${BASE_COUNT} 道题会保留。`)) return;
   QUESTIONS = QUESTIONS.slice(0, BASE_COUNT);
   TOTAL = QUESTIONS.length;
   state.answers = state.answers.slice(0, TOTAL);
+  state.confirmed = state.confirmed.slice(0, TOTAL);
   while (state.answers.length < TOTAL) state.answers.push(null);
   state.wrongBook = state.wrongBook.filter(id => id <= TOTAL);
   if (state.current >= TOTAL) state.current = 0;

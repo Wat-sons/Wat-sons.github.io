@@ -1,0 +1,27 @@
+{
+  "name": "Web系统与技术 · 刷题小站",
+  "short_name": "Web系统与技术",
+  "description": "187 道 Web 系统与技术题：单选、多选、判断、填空、简答与代码/综合题，覆盖 6 个知识模块。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F0EEE7",
+  "theme_color": "#F0EEE7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

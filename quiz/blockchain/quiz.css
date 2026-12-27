@@ -269,3 +269,58 @@ summary { width: fit-content; font-weight: 550; }
 }
 
 .answer-confirm { margin-top: 16px; min-height: 46px; padding-inline: 22px; }
+
+/* Fill-in-the-blank and self-graded written questions */
+.q-text.code-question {
+  white-space: pre-wrap;
+  overflow-x: auto;
+  font: 500 clamp(15px, 1.15vw, 19px)/1.65 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  letter-spacing: 0;
+}
+.text-answer, .text-answer-area {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 14px 16px;
+  font: 500 18px/1.65 var(--sans);
+}
+.text-answer { min-height: 58px; }
+.text-answer-area {
+  min-height: 180px;
+  resize: vertical;
+  white-space: pre-wrap;
+  font: 500 15px/1.7 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+.text-answer:focus, .text-answer-area:focus { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.text-answer:disabled, .text-answer-area:disabled { opacity: .82; -webkit-text-fill-color: currentColor; }
+.feedback.neutral { color: var(--secondary); }
+.reference-label { margin-top: 14px; color: var(--secondary); font-size: 13px; font-weight: 650; }
+.reference-answer {
+  margin-top: 6px;
+  padding: 14px 16px;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.reference-answer.code-answer {
+  font: 500 13px/1.65 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+.self-grade { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.grade-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 14px;
+}
+.grade-btn:hover { border-color: var(--ink); }
+.grade-btn.correct-grade[aria-pressed="true"] { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
+.grade-btn.wrong-grade[aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent); background: var(--bad-bg); }

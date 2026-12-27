@@ -1,0 +1,125 @@
+{
+  "title": "Web系统与技术阶段题库",
+  "generatedAt": "2026-12-27",
+  "sourceFiles": [
+    "JavaWeb_章节习题（附末页参考答案）.pdf",
+    "JavaWeb_完整答案汇编.pdf",
+    "Web系统和技术-作业1与答案.pdf",
+    "Java Web第1-5章、第9章阶段综合练习(1).docx",
+    "课程图谱(1).emmx"
+  ],
+  "knowledgeGraph": "按课程图谱的 6 个主分支分类：网页开发基础、Web应用构建和部署基础、Servlet、会话及会话技术、JSP、数据库编程。",
+  "sourceCounts": {
+    "chapterExercises": 128,
+    "assignment1": 24,
+    "stagePractice": 44
+  },
+  "totalBeforeDedup": 196,
+  "duplicatesRemoved": 9,
+  "finalCount": 187,
+  "typeLabels": {
+    "single": "单选",
+    "multi": "多选",
+    "judge": "判断",
+    "fill": "填空",
+    "short": "简答",
+    "code": "代码 / 综合"
+  },
+  "typeCounts": {
+    "single": 53,
+    "judge": 45,
+    "fill": 56,
+    "short": 16,
+    "code": 13,
+    "multi": 4
+  },
+  "categoryCounts": {
+    "第1章 网页开发基础": 29,
+    "第2章 Web应用构建与部署基础": 45,
+    "第3章 Servlet": 33,
+    "第4章 会话及会话技术": 24,
+    "第5章 JSP": 33,
+    "第9章 数据库编程": 23
+  },
+  "duplicatePolicy": "仅合并同题型、规范化题干相同的题目。共 9 道：8 道单选、1 道填空；保留章节习题版本并在来源中标注同题所在。跨题型或仅知识点相近的题不合并。",
+  "duplicateMerges": [
+    {
+      "kept": "《JavaWeb_章节习题》第4章选择第2题",
+      "removed": "《Web系统和技术-作业1与答案》第01题",
+      "type": "single",
+      "q": "LoginServlet 是一个 Servlet 类，代码如下\npublic class LoginServlet\nextends ___________ {\npublic void doGet(\nHttpServletRequest re"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第4章选择第3题",
+      "removed": "《Web系统和技术-作业1与答案》第02题",
+      "type": "single",
+      "q": "给定 Servlet 程序的代码如下所示：\nPublic class Servlet1\nextends HttpServlet{\nPublic void doGet(\nHttpServletRequest request,\nHttpServ"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第2章选择第1题",
+      "removed": "《Web系统和技术-作业1与答案》第03题",
+      "type": "single",
+      "q": "安装 tomcat 成功后，要修改 tomcat 端口，要修改的文件是（）"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第2章选择第2题",
+      "removed": "《Web系统和技术-作业1与答案》第04题",
+      "type": "single",
+      "q": "下列选项中，启动 Tomcat 的命令 startup.bat，放在哪个目录中（）"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第2章选择第4题",
+      "removed": "《Web系统和技术-作业1与答案》第05题",
+      "type": "single",
+      "q": "下面 XML 文档声明的格式中，正确的是（）"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第3章选择第2题",
+      "removed": "《Web系统和技术-作业1与答案》第06题",
+      "type": "single",
+      "q": "Refresh 能够使客户端不断刷新，其刷新的时间单位是（）"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第3章选择第4题",
+      "removed": "《Web系统和技术-作业1与答案》第07题",
+      "type": "single",
+      "q": "下面选项中，表示服务器错误的状态码是（）"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第1章选择第3题",
+      "removed": "《Web系统和技术-作业1与答案》第08题",
+      "type": "single",
+      "q": "下列选项中，不属于表单标记 <form> 常用属性的是（）"
+    },
+    {
+      "kept": "《JavaWeb_章节习题》第1章填空第5题",
+      "removed": "《Web系统和技术-作业1与答案》第11题",
+      "type": "fill",
+      "q": "<img /> 标签表示一个图像信息，它有一个必须要指定的____属性，用来指定图片路径。"
+    }
+  ],
+  "corrections": [
+    {
+      "source": "《JavaWeb_章节习题》第6章选择第3题",
+      "change": "参考答案 A → B",
+      "reason": "JSP 的 exception 隐式对象对应 java.lang.Throwable，原答案汇编误作 java.lang.Exception。"
+    },
+    {
+      "source": "《JavaWeb_章节习题》第6章选择第2题",
+      "change": "题干“动态包含的语法格式”改为“JSP 转发动作的语法格式”",
+      "reason": "原题干的“动态包含”和四个选项不一致，选项 C 的 <jsp:forward page=\"...\"> 是转发动作语法。已在解析中注明。"
+    },
+    {
+      "source": "《JavaWeb_章节习题》第4章填空第4题",
+      "change": "答案 GenericSerlvet → GenericServlet",
+      "reason": "原答案汇编拼写笔误。"
+    },
+    {
+      "source": "《JavaWeb_章节习题》第6章填空第5题",
+      "change": "答案去掉误挂的“6. 外链式”",
+      "reason": "答案汇编多出一项无对应题干的答案，按题干只保留 .class。"
+    }
+  ],
+  "answerNotes": "章节习题与作业1使用题目所附参考答案；综合练习原稿未附答案，其 44 道题（拆分后）的参考答案以及 9 道简答/代码题的评分要点依据课程图谱与教材知识整理，并非原稿附带答案。填空、简答、代码/综合题在站内可作答，其中简答和代码/综合题为自评。",
+  "dedupeOrNormalization": "题干仅清理 PDF 换行和排版空格；保留原题措辞。综合练习的 7 道多空填空题按空拆为 10 道填空，10 个判断小项拆为 10 道判断题；简答/代码题按原题号保留为一个自评题。"
+}

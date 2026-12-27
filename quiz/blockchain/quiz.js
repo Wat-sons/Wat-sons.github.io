@@ -19,13 +19,32 @@ const $ = (id) => document.getElementById(id);
 const letter = (i) => String.fromCharCode(65 + i);
 let cats = [];
 const selectedOptions = value => Array.isArray(value) ? value : value === null || value === undefined ? [] : [value];
+const objectiveTypes = new Set(["single", "multi", "judge"]);
+const openTypes = new Set(["short", "code"]);
+const isOpenQuestion = q => openTypes.has(q.type);
+const needsTextInput = q => q.type === "fill" || isOpenQuestion(q);
+const typeHint = q => q.type === "multi" ? "多选（可选多项）"
+  : q.type === "judge" ? "判断"
+    : q.type === "fill" ? "填空"
+      : q.type === "short" ? "简答（自评）"
+        : q.type === "code" ? "代码 / 综合（自评）" : "";
 function answersMatch(q, selected) {
+  if (q.type === "fill") {
+    const normalizeFillAnswer = value => String(value ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    const given = normalizeFillAnswer(selected);
+    if (!given) return false;
+    const accepted = Array.isArray(q.accept) ? q.accept : [];
+    return [q.answer, ...accepted].some(value => normalizeFillAnswer(value) === given);
+  }
+  if (q.type === "short" || q.type === "code") return !!(selected && selected.verdict === "correct");
   if (q.type !== "multi") return selected === q.answer;
   if (!Array.isArray(selected) || selected.length !== q.answer.length) return false;
   const a = [...selected].sort((x,y) => x-y), b = [...q.answer].sort((x,y) => x-y);
   return a.every((n,i) => n === b[i]);
 }
 function answerLabel(q) {
+  if (q.type === "fill") return String(q.answer);
+  if (isOpenQuestion(q)) return "见参考答案";
   if (q.type === "judge") return selectedOptions(q.answer).map(i => q.options[i]).join("、");
   return selectedOptions(q.answer).map(letter).join("、");
 }
@@ -84,7 +103,7 @@ function saveState() {
       wrongBook: state.wrongBook,
       importedQuestions: QUESTIONS.slice(BASE_COUNT).map(q => ({
         cat: q.cat, type: q.type, q: q.q, options: q.options, answer: q.answer,
-        explain: q.explain, source: q.source
+        accept: q.accept, explain: q.explain, source: q.source
       })),
       current: state.current,
       mode: state.mode,
@@ -184,6 +203,11 @@ function pruneCorrectedWrongBook() {
 
 function answered(q, answer) {
   if (answer === null || answer === undefined) return false;
+  if (q.type === "fill") {
+    if (typeof answer !== "string" || !answer.trim()) return false;
+    return state.mode === "exam" || !!state.confirmed[q.id - 1];
+  }
+  if (isOpenQuestion(q)) return !!(answer && (answer.verdict === "correct" || answer.verdict === "wrong"));
   if (q.type !== "multi") return true;
   return selectedOptions(answer).length > 0 && (state.mode === "exam" || state.confirmed[q.id - 1]);
 }
@@ -199,10 +223,18 @@ function answeredCount() {
 }
 
 function correctCount() {
-  return QUESTIONS.reduce((n, q) => n + (answersMatch(q, state.answers[q.id - 1]) ? 1 : 0), 0);
+  return QUESTIONS.reduce((n, q) => {
+    const answer = state.answers[q.id - 1];
+    return n + (answered(q, answer) && answersMatch(q, answer) ? 1 : 0);
+  }, 0);
 }
 
 function isFeedbackShown(q) {
+  if (isOpenQuestion(q)) {
+    if (state.mode === "exam") return state.resultVisible;
+    const answer = state.answers[q.id - 1];
+    return !!(answer && answer.revealed);
+  }
   if (!answered(q, state.answers[q.id - 1])) return false;
   if (state.mode === "practice") return true;
   return state.resultVisible;
@@ -220,7 +252,10 @@ function updateToolbar() {
     : `${TOTAL} 道题`;
   $("bankPill").textContent = document.body.dataset.bankLabel || $("bankPill").textContent;
   $("moduleCount").textContent = `${cats.length - 1} 个模块`;
-  $("modeHint").textContent = state.mode === "exam" ? "提交后统一评分" : "单选/判断即时解析，多选确认后解析";
+  const hasSelfGraded = QUESTIONS.some(isOpenQuestion);
+  $("modeHint").textContent = state.mode === "exam"
+    ? (hasSelfGraded ? "提交后核对答案，主观题自评" : "提交后统一评分")
+    : (hasSelfGraded ? "客观题即时判分，主观题查看参考答案后自评" : "单选/判断即时解析，多选确认后解析");
   $("modeSelect").value = state.mode;
   $("wrongBookCount").textContent = state.wrongBook.length;
   $("wrongBookBtn").setAttribute("aria-pressed", String(state.wrongBookOnly));
@@ -265,35 +300,91 @@ function buildSheet() {
     b.dataset.idx = idx;
     b.className = "";
     if (answered(q, ans)) b.classList.add("answered");
-    if (isFeedbackShown(q)) {
+    if (answered(q, ans) && isFeedbackShown(q)) {
       b.classList.add(answersMatch(q, ans) ? "correct" : "wrong");
     }
     if (idx === state.current) {
       b.classList.add("current");
       b.setAttribute("aria-current", "step");
     }
-    const status = isFeedbackShown(q) ? (answersMatch(q, ans) ? "正确" : "错误") : (answered(q, ans) ? "已答" : "未答");
+    const status = answered(q, ans) && isFeedbackShown(q)
+      ? (answersMatch(q, ans) ? "正确" : "错误") : (answered(q, ans) ? "已答" : "未答");
     b.setAttribute("aria-label", `第 ${q.id} 题，${status}`);
     b.addEventListener("click", () => goToQuestion(idx));
     sheet.appendChild(b);
   });
 }
 
+function gradeOpenQuestion(q, verdict) {
+  const index = q.id - 1;
+  const previous = state.answers[index];
+  const text = previous && typeof previous === "object" && typeof previous.text === "string" ? previous.text : "";
+  state.answers[index] = {text, revealed: true, verdict};
+  state.confirmed[index] = true;
+  if (verdict === "wrong") addWrongBook(q.id);
+  else removeWrongBook(q.id);
+  saveState();
+  renderAll();
+}
+
 function renderFeedback(q, selected) {
-  const fb = document.createElement("div");
-  const correct = answersMatch(q, selected);
   if (!isFeedbackShown(q)) return null;
-  fb.className = "feedback " + (correct ? "ok" : "bad");
+  const fb = document.createElement("div");
   const title = document.createElement("div");
   title.className = "title";
-  title.textContent = (correct ? "回答正确" : "回答错误") + " · 正确答案 " + answerLabel(q);
-  const ex = document.createElement("div");
-  ex.className = "explain";
-  ex.textContent = q.explain;
+
+  if (isOpenQuestion(q)) {
+    const verdict = selected && selected.verdict;
+    fb.className = "feedback " + (verdict === "correct" ? "ok" : verdict === "wrong" ? "bad" : "neutral");
+    title.textContent = verdict === "correct" ? "自评：答对了"
+      : verdict === "wrong" ? "自评：没答对，已收入错题本" : "参考答案";
+    fb.appendChild(title);
+    const label = document.createElement("div");
+    label.className = "reference-label";
+    label.textContent = "参考答案";
+    const reference = document.createElement("div");
+    reference.className = "reference-answer";
+    if (q.type === "code") reference.classList.add("code-answer");
+    reference.textContent = q.answer;
+    fb.append(label, reference);
+    if (q.explain) {
+      const rubric = document.createElement("div");
+      rubric.className = "explain";
+      rubric.textContent = q.explain;
+      fb.appendChild(rubric);
+    }
+    const grades = document.createElement("div");
+    grades.className = "self-grade";
+    const yes = document.createElement("button");
+    yes.type = "button";
+    yes.className = "grade-btn correct-grade";
+    yes.textContent = verdict === "correct" ? "✓ 已自评答对" : "我答对了";
+    yes.setAttribute("aria-pressed", String(verdict === "correct"));
+    yes.addEventListener("click", () => gradeOpenQuestion(q, "correct"));
+    const no = document.createElement("button");
+    no.type = "button";
+    no.className = "grade-btn wrong-grade";
+    no.textContent = verdict === "wrong" ? "已加入错题本" : "没答对，加入错题本";
+    no.setAttribute("aria-pressed", String(verdict === "wrong"));
+    no.addEventListener("click", () => gradeOpenQuestion(q, "wrong"));
+    grades.append(yes, no);
+    fb.appendChild(grades);
+  } else {
+    const correct = answersMatch(q, selected);
+    fb.className = "feedback " + (correct ? "ok" : "bad");
+    title.textContent = (correct ? "回答正确" : "回答错误") + " · 正确答案 " + answerLabel(q);
+    fb.appendChild(title);
+    if (q.explain) {
+      const ex = document.createElement("div");
+      ex.className = "explain";
+      ex.textContent = q.explain;
+      fb.appendChild(ex);
+    }
+  }
   const src = document.createElement("div");
   src.className = "source";
   src.textContent = q.source ? "来源 · " + q.source : "";
-  fb.appendChild(title); fb.appendChild(ex); fb.appendChild(src);
+  fb.appendChild(src);
   return fb;
 }
 
@@ -331,6 +422,7 @@ function moveQuestion(step) {
 function selectAnswer(choice) {
   const q = QUESTIONS[state.current];
   if ($("questionArea").hidden || isFeedbackShown(q) || (state.mode === "exam" && state.resultVisible)) return;
+  if (!objectiveTypes.has(q.type)) return;
   if (q.type === "multi") {
     const selected = selectedOptions(state.answers[state.current]);
     state.answers[state.current] = (selected.includes(choice) ? selected.filter(n => n !== choice) : [...selected, choice]).sort((a,b) => a-b);
@@ -344,6 +436,40 @@ function selectAnswer(choice) {
   if (state.mode === "practice" && !answersMatch(q, choice)) addWrongBook(q.id);
   saveState();
   renderAll();
+}
+
+function updateConfirmButton(q) {
+  const confirm = $("confirmAnswer");
+  if (q.type === "multi") {
+    const count = selectedOptions(state.answers[state.current]).length;
+    confirm.hidden = state.mode !== "practice" || state.confirmed[state.current] || count === 0;
+    confirm.disabled = count === 0;
+    confirm.textContent = "确认答案";
+  } else if (q.type === "fill") {
+    const value = state.answers[state.current];
+    confirm.hidden = state.mode !== "practice" || isFeedbackShown(q);
+    confirm.disabled = typeof value !== "string" || !value.trim();
+    confirm.textContent = "提交答案";
+  } else if (isOpenQuestion(q)) {
+    confirm.hidden = state.mode !== "practice" || isFeedbackShown(q);
+    confirm.disabled = false;
+    confirm.textContent = "查看参考答案";
+  } else {
+    confirm.hidden = true;
+    confirm.disabled = false;
+  }
+}
+
+function handleTextInput(value) {
+  const index = state.current;
+  const q = QUESTIONS[index];
+  if (q.type === "fill") {
+    state.answers[index] = value;
+  } else if (isOpenQuestion(q)) {
+    state.answers[index] = {text: value, revealed: false, verdict: null};
+  }
+  saveState();
+  updateConfirmButton(q);
 }
 
 function renderQuestion() {
@@ -361,52 +487,86 @@ function renderQuestion() {
 
   const q = QUESTIONS[state.current];
   const selected = state.answers[state.current];
-  const selectedSet = new Set(selectedOptions(selected));
+  const selectedSet = objectiveTypes.has(q.type) ? new Set(selectedOptions(selected)) : new Set();
   const show = isFeedbackShown(q);
   const locked = state.mode === "exam" && state.resultVisible;
   $("questionNumber").textContent = String(q.id).padStart(2, "0");
   $("questionTotal").textContent = "/ " + TOTAL;
-  $("questionCategory").textContent = q.cat + (q.type === "multi" ? " · 多选（可选多项）" : q.type === "judge" ? " · 判断" : "");
+  $("questionCategory").textContent = q.cat + (typeHint(q) ? " · " + typeHint(q) : "");
   $("questionText").textContent = q.q;
+  $("questionText").classList.toggle("code-question", q.type === "code");
   renderQuestionFigures(q);
   $("markBtn").textContent = isMarked(q.id) ? "★ 已在错题本" : "☆ 加入错题本";
   $("markBtn").setAttribute("aria-pressed", String(isMarked(q.id)));
   $("markBtn").title = isMarked(q.id) ? "从错题本移出" : "手动标记这道题";
 
   const options = $("options");
-  // Keep button nodes stable for keyboard focus when changing an exam answer.
-  if (options.children.length !== q.options.length) {
+  if (needsTextInput(q)) {
     options.replaceChildren();
-    q.options.forEach((_, i) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "option";
-      button.setAttribute("aria-keyshortcuts", String(i + 1));
-      const key = document.createElement("span");
-      key.className = "letter";
-      key.textContent = letter(i);
-      const text = document.createElement("span");
-      text.className = "opt-text";
-      button.append(key, text);
-      button.addEventListener("click", () => selectAnswer(i));
-      options.append(button);
+    options.dataset.kind = "text";
+    const input = document.createElement(q.type === "fill" ? "input" : "textarea");
+    input.id = "textAnswer";
+    input.value = typeof selected === "string" ? selected
+      : selected && typeof selected === "object" && typeof selected.text === "string" ? selected.text : "";
+    input.disabled = show || locked;
+    input.autocomplete = "off";
+    input.spellcheck = q.type !== "code";
+    input.setAttribute("aria-label", q.type === "fill" ? "填空题答案" : "主观题作答区");
+    if (q.type === "fill") {
+      input.type = "text";
+      input.className = "text-answer";
+      input.placeholder = "输入答案，按 Enter 或点击“提交答案”";
+    } else {
+      input.className = "text-answer-area";
+      input.rows = q.type === "code" ? 12 : 7;
+      input.placeholder = q.type === "code" ? "可在此写下代码或分析过程，再查看参考答案自评…" : "先写下你的答案，再查看参考答案自评…";
+    }
+    input.addEventListener("input", event => handleTextInput(event.target.value));
+    input.addEventListener("keydown", event => {
+      if (event.isComposing) return;
+      if (q.type === "fill" && event.key === "Enter") {
+        event.preventDefault();
+        if (!$("confirmAnswer").hidden && !$("confirmAnswer").disabled) $("confirmAnswer").click();
+      } else if (isOpenQuestion(q) && event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        if (!$("confirmAnswer").hidden) $("confirmAnswer").click();
+      }
+    });
+    options.appendChild(input);
+  } else {
+    // Keep choice buttons stable for keyboard focus when changing an exam answer.
+    if (options.dataset.kind !== "choice" || options.children.length !== q.options.length) {
+      options.replaceChildren();
+      q.options.forEach((_, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.setAttribute("aria-keyshortcuts", String(i + 1));
+        const key = document.createElement("span");
+        key.className = "letter";
+        key.textContent = letter(i);
+        const text = document.createElement("span");
+        text.className = "opt-text";
+        button.append(key, text);
+        button.addEventListener("click", () => selectAnswer(i));
+        options.append(button);
+      });
+      options.dataset.kind = "choice";
+    }
+    q.options.forEach((option, i) => {
+      const button = options.children[i];
+      button.lastElementChild.textContent = option;
+      const chosen = selectedSet.has(i);
+      const correctChoice = selectedOptions(q.answer).includes(i);
+      button.setAttribute("aria-pressed", String(chosen));
+      button.classList.toggle("selected", chosen);
+      button.classList.toggle("correct", show && correctChoice);
+      button.classList.toggle("wrong", show && chosen && !correctChoice);
+      button.disabled = show || locked;
     });
   }
-  q.options.forEach((option, i) => {
-    const button = options.children[i];
-    button.lastElementChild.textContent = option;
-    const chosen = selectedSet.has(i);
-    const correctChoice = selectedOptions(q.answer).includes(i);
-    button.setAttribute("aria-pressed", String(chosen));
-    button.classList.toggle("selected", chosen);
-    button.classList.toggle("correct", show && correctChoice);
-    button.classList.toggle("wrong", show && chosen && !correctChoice);
-    button.disabled = show || locked;
-  });
 
-  const confirm = $("confirmAnswer");
-  confirm.hidden = q.type !== "multi" || state.mode !== "practice" || state.confirmed[state.current] || selectedSet.size === 0;
-  confirm.disabled = selectedSet.size === 0;
+  updateConfirmButton(q);
   const feedback = renderFeedback(q, selected);
   $("feedbackSlot").replaceChildren(...(feedback ? [feedback] : []));
   const pos = ids.indexOf(state.current);
@@ -430,7 +590,8 @@ function renderResult() {
   QUESTIONS.forEach(q => {
     if (!byCat[q.cat]) byCat[q.cat] = {n: 0, ok: 0};
     byCat[q.cat].n++;
-    if (answersMatch(q, state.answers[q.id - 1])) byCat[q.cat].ok++;
+    const answer = state.answers[q.id - 1];
+    if (answered(q, answer) && answersMatch(q, answer)) byCat[q.cat].ok++;
   });
   $("catBreakdown").replaceChildren();
   for (const [cat, counts] of Object.entries(byCat)) {
@@ -534,9 +695,23 @@ $("prevBtn").addEventListener("click", () => moveQuestion(-1));
 $("nextBtn").addEventListener("click", () => moveQuestion(1));
 $("confirmAnswer").addEventListener("click", () => {
   const q = QUESTIONS[state.current];
-  if (q.type !== "multi" || !selectedOptions(state.answers[state.current]).length) return;
-  state.confirmed[state.current] = true;
-  if (!answersMatch(q, state.answers[state.current])) addWrongBook(q.id);
+  const index = state.current;
+  if (q.type === "multi") {
+    if (!selectedOptions(state.answers[index]).length) return;
+    state.confirmed[index] = true;
+    if (!answersMatch(q, state.answers[index])) addWrongBook(q.id);
+  } else if (q.type === "fill") {
+    if (typeof state.answers[index] !== "string" || !state.answers[index].trim()) return;
+    state.confirmed[index] = true;
+    if (!answersMatch(q, state.answers[index])) addWrongBook(q.id);
+  } else if (isOpenQuestion(q)) {
+    const previous = state.answers[index];
+    const text = previous && typeof previous === "object" && typeof previous.text === "string" ? previous.text : "";
+    state.answers[index] = {text, revealed: true, verdict: null};
+    state.confirmed[index] = true;
+  } else {
+    return;
+  }
   saveState();
   renderAll();
 });
@@ -548,7 +723,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     e.preventDefault();
     moveQuestion(e.key === "ArrowLeft" ? -1 : 1);
-  } else if (/^[1-8]$/.test(e.key) && Number(e.key) <= QUESTIONS[state.current]?.options.length) {
+  } else if (/^[1-8]$/.test(e.key) && Number(e.key) <= (QUESTIONS[state.current]?.options?.length || 0)) {
     selectAnswer(Number(e.key) - 1);
   }
 });

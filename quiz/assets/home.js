@@ -2,38 +2,85 @@ const $ = id => document.getElementById(id);
 
 // The same fallback as the original site also works when opened via file://.
 const FALLBACK_BANKS = {
-  siteName: "刷题小站",
-  banks: [{
-    id: "blockchain",
-    title: "区块链期末刷题",
-    subtitle: "100 道选择题 · 错题本 · 可导入新题",
-    description: "覆盖区块链概述、密码学、比特币、网络、共识、以太坊、应用七大模块，支持练习、考试、错题本和 DOCX/XLSX 导入。",
-    url: "./blockchain/",
-    badge: "100 题",
-    tags: ["选择题", "错题本", "PWA", "DOCX/XLSX 导入"],
-    storageKey: "blockchain_mcq_100_v1",
-    status: "active"
-  }, {
-    id: "xisi-thought",
-    title: "习思想自测题库",
-    subtitle: "346 道题 · 章节自测",
-    description: "2026 版自测题库，覆盖导论与第一至第十七章，包含单选、多选和判断题。支持练习、考试、错题本和 DOCX/XLSX 导入。",
-    url: "./xisi/",
-    badge: "346 题",
-    tags: ["习思想", "单选题", "多选题", "判断题", "错题本", "PWA", "DOCX/XLSX 导入"],
-    storageKey: "xisi_thought_346_v1",
-    status: "active"
-  }, {
-    id: "network-exam",
-    title: "计算机网络试卷",
-    subtitle: "1581 道客观题 · 9 个章节",
-    description: "整理自《计算机网络》试卷 PDF：83 套试卷，1581 道不重复的单选题、多选题和判断题，覆盖 9 个章节，支持练习、考试和错题本。",
-    url: "./network/",
-    badge: "1581 题",
-    tags: ["计算机网络", "单选题", "多选题", "判断题", "错题本", "PWA"],
-    storageKey: "network_exam_sets_v1",
-    status: "active"
-  }]
+  "siteName": "刷题小站",
+  "tagline": "选择题库，开始刷题",
+  "banks": [
+    {
+      "id": "blockchain",
+      "title": "区块链期末刷题",
+      "subtitle": "100 道选择题 · 错题本 · 可导入新题",
+      "description": "覆盖区块链概述、密码学、比特币、网络、共识、以太坊、应用七大模块，支持练习、考试、错题本和 DOCX/XLSX 导入。",
+      "url": "./blockchain/",
+      "badge": "100 题",
+      "tags": [
+        "选择题",
+        "错题本",
+        "PWA",
+        "DOCX/XLSX 导入"
+      ],
+      "storageKey": "blockchain_mcq_100_v1",
+      "status": "active"
+    },
+    {
+      "id": "xisi-thought",
+      "title": "习思想自测题库",
+      "subtitle": "346 道题 · 章节自测",
+      "description": "2026 版自测题库，覆盖导论与第一至第十七章，包含单选、多选和判断题。支持练习、考试、错题本和 DOCX/XLSX 导入。",
+      "url": "./xisi/",
+      "badge": "346 题",
+      "tags": [
+        "习思想",
+        "单选题",
+        "多选题",
+        "判断题",
+        "错题本",
+        "PWA",
+        "DOCX/XLSX 导入"
+      ],
+      "storageKey": "xisi_thought_346_v1",
+      "status": "active"
+    },
+    {
+      "id": "network-exam",
+      "title": "计算机网络试卷",
+      "subtitle": "1581 道客观题 · 9 个章节",
+      "description": "整理自《计算机网络》试卷 PDF：83 套试卷，1581 道不重复的单选题、多选题和判断题，覆盖 9 个章节，支持练习、考试和错题本。",
+      "url": "./network/",
+      "badge": "1581 题",
+      "tags": [
+        "计算机网络",
+        "单选题",
+        "多选题",
+        "判断题",
+        "错题本",
+        "PWA"
+      ],
+      "storageKey": "network_exam_sets_v1",
+      "status": "active"
+    },
+    {
+      "id": "javaweb-stage",
+      "title": "Web系统与技术",
+      "subtitle": "187 道题 · 6 个知识模块",
+      "description": "Web 系统与技术阶段题库：53 单选、4 多选、45 判断、56 填空、16 简答、13 代码/综合，覆盖网页开发基础、Web 应用构建与部署、Servlet、会话、JSP 与数据库编程。",
+      "url": "./javaweb/",
+      "badge": "187 题",
+      "tags": [
+        "Web系统与技术",
+        "JavaWeb",
+        "单选",
+        "多选",
+        "判断",
+        "填空",
+        "简答",
+        "编程",
+        "错题本",
+        "PWA"
+      ],
+      "storageKey": "javaweb_stage_exercises_v1",
+      "status": "active"
+    }
+  ]
 };
 
 let banksData = FALLBACK_BANKS;
@@ -50,7 +97,11 @@ function readProgress(bank) {
   }
   const answers = Array.isArray(saved.answers) ? saved.answers : [];
   const imported = Array.isArray(saved.importedQuestions) ? saved.importedQuestions.length : 0;
-  const done = answers.filter(a => a !== null && a !== undefined).length;
+  const done = answers.filter((answer, i) => {
+    if (Array.isArray(answer)) return answer.length && (saved.mode === "exam" || saved.confirmed?.[i]);
+    if (answer && typeof answer === "object") return answer.verdict === "correct" || answer.verdict === "wrong";
+    return answer !== null && answer !== undefined;
+  }).length;
   const wrong = Array.isArray(saved.wrongBook) ? saved.wrongBook.length : 0;
   const count = Number(String(bank.badge || "").match(/\d+/)?.[0]);
   const total = count ? count + imported : answers.length;
