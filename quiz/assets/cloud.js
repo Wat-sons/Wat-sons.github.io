@@ -20,7 +20,7 @@ const CONFIG = Object.assign({
 }, globalThis.QUIZ_CLOUD_CONFIG || {});
 
 const ROOT = new URL("../", import.meta.url);
-const DEFAULT_BUILTIN_KEYS = ["blockchain_mcq_100_v1", "xisi_thought_346_v1", "network_exam_sets_v1", "javaweb_stage_exercises_v1"];
+const DEFAULT_BUILTIN_KEYS = ["blockchain_mcq_100_v1", "xisi_thought_346_v1", "network_exam_sets_v1", "javaweb_stage_exercises_v1", "javaweb_homework_61_v1"];
 const builtinKeys = new Set(DEFAULT_BUILTIN_KEYS);
 const nativeSetItem = Storage.prototype.setItem;
 const nativeRemoveItem = Storage.prototype.removeItem;

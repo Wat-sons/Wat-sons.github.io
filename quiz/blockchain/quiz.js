@@ -36,6 +36,21 @@ const typeNames = {
 function answersMatch(q, selected) {
   if (q.type === "fill") {
     const normalizeFillAnswer = value => String(value ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    if (Array.isArray(q.blanks)) {
+      const parts = String(selected ?? "").split(/[；;，,\n]+/).map(value => value.trim());
+      if (parts.length !== q.blanks.length || parts.some(value => !value)) return false;
+      return q.blanks.every((accepted, index) => {
+        const given = parts[index];
+        const givenNorm = normalizeFillAnswer(given);
+        return accepted.some(value => {
+          const targetNorm = normalizeFillAnswer(value);
+          if (targetNorm) return targetNorm === givenNorm;
+          // Punctuation-only answers (for example "?") disappear after
+          // normalisation, so compare those literally.
+          return String(value).normalize("NFKC").trim().toLowerCase() === given.normalize("NFKC").toLowerCase();
+        });
+      });
+    }
     const given = normalizeFillAnswer(selected);
     if (!given) return false;
     const accepted = Array.isArray(q.accept) ? q.accept : [];
@@ -49,7 +64,7 @@ function answersMatch(q, selected) {
 }
 function answerLabel(q) {
   if (q.type === "fill") return String(q.answer);
-  if (isOpenQuestion(q)) return "见参考答案";
+  if (isOpenQuestion(q)) return q.referenceUnavailable ? "见参考说明" : "见参考答案";
   if (q.type === "judge") return selectedOptions(q.answer).map(i => q.options[i]).join("、");
   return selectedOptions(q.answer).map(letter).join("、");
 }
@@ -370,11 +385,11 @@ function renderFeedback(q, selected) {
     const verdict = selected && selected.verdict;
     fb.className = "feedback " + (verdict === "correct" ? "ok" : verdict === "wrong" ? "bad" : "neutral");
     title.textContent = verdict === "correct" ? "自评：答对了"
-      : verdict === "wrong" ? "自评：没答对，已收入错题本" : "参考答案";
+      : verdict === "wrong" ? "自评：没答对，已收入错题本" : (q.referenceUnavailable ? "暂无官方参考答案" : "参考答案");
     fb.appendChild(title);
     const label = document.createElement("div");
     label.className = "reference-label";
-    label.textContent = "参考答案";
+    label.textContent = q.referenceUnavailable ? "说明" : "参考答案";
     const reference = document.createElement("div");
     reference.className = "reference-answer";
     if (q.type === "code") reference.classList.add("code-answer");
@@ -486,7 +501,7 @@ function updateConfirmButton(q) {
   } else if (isOpenQuestion(q)) {
     confirm.hidden = state.mode !== "practice" || isFeedbackShown(q);
     confirm.disabled = false;
-    confirm.textContent = "查看参考答案";
+    confirm.textContent = q.referenceUnavailable ? "查看说明" : "查看参考答案";
   } else {
     confirm.hidden = true;
     confirm.disabled = false;
@@ -527,11 +542,17 @@ function renderAnswerGuide(q) {
   }
   let text = "";
   if (q.type === "fill") {
-    text = "填空题：在下方输入答案，再点「提交答案」，系统会自动判分。";
+    text = Array.isArray(q.blanks) && q.blanks.length > 1
+      ? `填空题（${q.blanks.length} 空）：请按空号顺序填写，用分号「；」隔开，再点「提交答案」，系统会自动判分。`
+      : "填空题：在下方输入答案，再点「提交答案」，系统会自动判分。";
   } else if (q.type === "short") {
-    text = "简答题：先在下方文本框写下你的答案，再点「查看参考答案」；对照后点「我答对了」或「没答对，加入错题本」完成自评。";
+    text = q.referenceUnavailable
+      ? "简答题：平台没有发布本题参考答案。请先独立作答，再点「查看说明」，按自己的完成情况自评。"
+      : "简答题：先在下方文本框写下你的答案，再点「查看参考答案」；对照后点「我答对了」或「没答对，加入错题本」完成自评。";
   } else if (q.type === "code") {
-    text = "代码 / 综合题：可在下方写代码或分析过程，按 Ctrl+Enter 查看参考答案，再自评。";
+    text = q.referenceUnavailable
+      ? "代码 / 综合题：平台没有发布本题参考答案。请先独立完成，再点「查看说明」，按自己的完成情况自评。"
+      : "代码 / 综合题：可在下方写代码或分析过程，按 Ctrl+Enter 查看参考答案，再自评。";
   }
   host.textContent = text;
   host.hidden = !text;
@@ -582,7 +603,9 @@ function renderQuestion() {
     if (q.type === "fill") {
       input.type = "text";
       input.className = "text-answer";
-      input.placeholder = "输入答案，按 Enter 或点击“提交答案”";
+      input.placeholder = Array.isArray(q.blanks) && q.blanks.length > 1
+        ? `按空号顺序填写，用“；”隔开（共 ${q.blanks.length} 空）`
+        : "输入答案，按 Enter 或点击“提交答案”";
     } else {
       input.className = "text-answer-area";
       input.rows = q.type === "code" ? 12 : 7;

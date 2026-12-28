@@ -1,0 +1,27 @@
+{
+  "name": "Web系统与技术 · 雨课堂作业 · 刷题小站",
+  "short_name": "Web雨课堂作业",
+  "description": "雨课堂 6 份作业共 61 题：20 单选、5 多选、11 判断、10 填空、3 简答、12 代码/综合。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F0EEE7",
+  "theme_color": "#F0EEE7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Web系统与技术 · 雨课堂作业",
+  "classroomName": "26-27秋智能24",
+  "classroomId": 33138642,
+  "capturedAt": "2026-12-28 18:34:52 +0800",
+  "source": "雨课堂学生端作业接口；按每份作业对应的平台加密字体还原原文字",
+  "sources": [
+    "网页开发基础知识点1-6练习",
+    "CSS练习",
+    "第三章 servlet知识点练习",
+    "第4章 会话及会话技术 测试题",
+    "数据库编程",
+    "综合练习"
+  ],
+  "questionCount": 61,
+  "typeCounts": {
+    "code": 12,
+    "single": 20,
+    "multi": 5,
+    "judge": 11,
+    "fill": 10,
+    "short": 3
+  },
+  "objectiveWithPlatformAnswer": 46,
+  "subjectiveSelfGraded": 15,
+  "subjectiveWithPlatformReference": 9,
+  "subjectiveWithoutPlatformReference": 6,
+  "fillMultiBlank": 6,
+  "notes": [
+    "按课程学习顺序排列：网页开发基础 → CSS → Servlet → 会话 → 数据库编程 → 综合练习。",
+    "单选、多选、判断、填空的答案与解析来自雨课堂在学生提交后返回的 answer / explain 字段；全部客观题均已核对为平台判定正确的答案。",
+    "15道主观题均为自评题；其中9道平台返回了参考答案/评分要点，另6道平台未提供参考，使用「参考说明 + 自己作答自评」；未编造答案。",
+    "多空填空题需按空号顺序填写，用分号隔开；程序会逐空校验。",
+    "《综合练习》是图片题，配图在 images/comprehensive-practice.jpg；二维码链接为 https://ewm.proedu.com.cn/previewPdf/1892095155691094018。",
+    "数据库编程第25题在平台原始题干末尾“List”处截断，已照录并在题目中标注；网页开发基础第2题原有一个 src 为空的图片占位符。"
+  ]
+}

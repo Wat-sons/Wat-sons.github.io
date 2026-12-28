@@ -79,6 +79,29 @@ const FALLBACK_BANKS = {
       ],
       "storageKey": "javaweb_stage_exercises_v1",
       "status": "active"
+    },
+    {
+      "id": "javaweb-homework",
+      "title": "Web系统与技术 · 雨课堂作业",
+      "subtitle": "61 道作业原题 · 6 份作业",
+      "description": "雨课堂 6 份作业共 61 题：46 道客观题带平台答案与解析，15 道主观题自评。覆盖网页开发基础、CSS、Servlet、会话、数据库编程和综合练习。",
+      "url": "./javaweb-homework/",
+      "badge": "61 题",
+      "tags": [
+        "Web系统与技术",
+        "雨课堂",
+        "作业题",
+        "单选",
+        "多选",
+        "判断",
+        "填空",
+        "简答",
+        "代码 / 综合",
+        "错题本",
+        "PWA"
+      ],
+      "storageKey": "javaweb_homework_61_v1",
+      "status": "active"
     }
   ]
 };

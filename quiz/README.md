@@ -28,14 +28,15 @@ python -m http.server 8000
 - xisi/index.html 是习思想自测题库，共 346 题，分为 198 道单选、140 道多选和 8 道判断题，覆盖 18 个章节。支持练习、考试、错题本、DOCX/XLSX 导入和独立本地记录。
 - network/index.html 是计算机网络试卷题库，共 1581 题（1205 单选、34 多选、342 判断），按 9 个章节分类。
 - javaweb/index.html 是 Web 系统与技术阶段题库，共 187 题（53 单选、4 多选、45 判断、56 填空、16 简答、13 代码/综合），按课程图谱的 6 个知识模块分类；简答与代码/综合题可在页面作答，对照参考答案自评。
-- 四个题库共用答题页面逻辑与样式，题库数据和 localStorage 键彼此独立。
-- 首页和四个题库页各自提供 PWA manifest，Service Worker 按本站点作用域缓存整站静态资源。
+- javaweb-homework/index.html 是 Web 系统与技术的雨课堂作业题库，共 61 题（20 单选、5 多选、11 判断、10 填空、3 简答、12 代码/综合），按 6 份作业分类。46 道客观题带平台答案与解析；15 道主观题自评，其中 9 道有平台参考要点、6 道没有官方参考答案。填空题按空号顺序用分号分隔作答。
+- 五个题库共用答题页面逻辑与样式，题库数据和 localStorage 键彼此独立。
+- 首页和五个题库页各自提供 PWA manifest，Service Worker 按本站点作用域缓存整站静态资源。
 
 ## 导入
 
 Excel 与 Word 均支持「题目、A、B、答案」表头，可选「题型、C–H、分类、解析、来源」，可导入单选、多选、判断题以及 2–8 个选项。JSON 题库备份还可保留填空、简答和代码/综合题。页面内置解析库，导入文件仅在本地解析，先预览再写入浏览器 localStorage。习思想题库随网站发布的 346 道题存放在 xisi/questions.js，源 Excel 无需上传，更新题库时可使用 scripts/convert-question-bank.py 重新生成。Web 系统与技术题库的 187 道题存放在 javaweb/questions.js；完整的单文件 JSON 导入版位于 `exports/Web系统与技术-题库导入.json`。
 
-区块链题库继续使用原有 `blockchain_mcq_100_v1` 数据键。习思想题库使用独立的 `xisi_thought_346_v1` 数据键，计算机网络题库使用 `network_exam_sets_v1`，Web 系统与技术题库使用 `javaweb_stage_exercises_v1`。使用「重新开始」会清空作答和错题记录，但保留导入题目。「清除导入题目」则单独移除导入内容。
+区块链题库继续使用原有 `blockchain_mcq_100_v1` 数据键。习思想题库使用独立的 `xisi_thought_346_v1` 数据键，计算机网络题库使用 `network_exam_sets_v1`，Web 系统与技术题库使用 `javaweb_stage_exercises_v1`，雨课堂作业题库使用 `javaweb_homework_61_v1`。使用「重新开始」会清空作答和错题记录，但保留导入题目。「清除导入题目」则单独移除导入内容。
 
 ## 云同步
 
