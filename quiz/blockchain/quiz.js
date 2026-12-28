@@ -10,6 +10,7 @@ const state = {
   current: 0,
   mode: "practice",
   filter: "全部",
+  typeFilter: "all",
   wrongBookOnly: false,
   resultVisible: false,
   submitted: false
@@ -28,6 +29,10 @@ const typeHint = q => q.type === "multi" ? "多选（可选多项）"
     : q.type === "fill" ? "填空"
       : q.type === "short" ? "简答（自评）"
         : q.type === "code" ? "代码 / 综合（自评）" : "";
+const typeNames = {
+  all: "全部题型", single: "单选", multi: "多选", judge: "判断",
+  fill: "填空", short: "简答", code: "代码 / 综合"
+};
 function answersMatch(q, selected) {
   if (q.type === "fill") {
     const normalizeFillAnswer = value => String(value ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -108,6 +113,7 @@ function saveState() {
       current: state.current,
       mode: state.mode,
       filter: state.filter,
+      typeFilter: state.typeFilter,
       wrongBookOnly: state.wrongBookOnly,
       resultVisible: state.resultVisible,
       submitted: state.submitted
@@ -138,6 +144,7 @@ function loadState() {
     if (Number.isInteger(s.current) && s.current >= 0 && s.current < TOTAL) state.current = s.current;
     if (s.mode === "practice" || s.mode === "exam") state.mode = s.mode;
     if (typeof s.filter === "string" && cats.includes(s.filter)) state.filter = s.filter;
+    if (typeof s.typeFilter === "string" && Object.hasOwn(typeNames, s.typeFilter)) state.typeFilter = s.typeFilter;
     state.wrongBookOnly = !!s.wrongBookOnly;
     state.resultVisible = !!s.resultVisible;
     state.submitted = !!s.submitted;
@@ -150,6 +157,7 @@ function loadState() {
 function visibleIds() {
   return QUESTIONS.filter(q => {
     if (state.filter !== "全部" && q.cat !== state.filter) return false;
+    if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
     if (state.wrongBookOnly && !state.wrongBook.includes(q.id)) return false;
     return true;
   }).map(q => q.id - 1);
@@ -245,7 +253,8 @@ function updateToolbar() {
   $("progressBar").style.width = (done / TOTAL * 100) + "%";
   $("progressText").textContent = `已答 ${done} / ${TOTAL}`;
   $("mobileProgress").textContent = $("progressText").textContent;
-  $("sideProgress").textContent = `${state.wrongBookOnly ? "错题本" : state.filter} · ${visibleIds().length} 题`;
+  const typePart = state.typeFilter === "all" ? "" : " · " + typeNames[state.typeFilter];
+  $("sideProgress").textContent = `${state.wrongBookOnly ? "错题本" : state.filter}${typePart} · ${visibleIds().length} 题`;
   const importedCount = TOTAL - BASE_COUNT;
   $("bankPill").textContent = importedCount > 0
     ? `题库 ${TOTAL} 题（内置 ${BASE_COUNT} + 导入 ${importedCount}）`
@@ -285,6 +294,30 @@ function buildFilters() {
     b.addEventListener("click", () => applyFilter(cat, false));
     box.appendChild(b);
   });
+  const wrap = document.createElement("label");
+  wrap.className = "type-filter";
+  const label = document.createElement("span");
+  label.textContent = "题型";
+  const select = document.createElement("select");
+  select.id = "typeFilter";
+  select.setAttribute("aria-label", "按题型筛选");
+  for (const [value, text] of Object.entries(typeNames)) {
+    if (value !== "all" && !QUESTIONS.some(q => q.type === value)) continue;
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = text;
+    select.append(option);
+  }
+  select.value = state.typeFilter;
+  select.addEventListener("change", () => {
+    state.typeFilter = select.value;
+    ensureCurrentVisible();
+    saveState();
+    renderAll();
+    revealQuestion();
+  });
+  wrap.append(label, select);
+  box.appendChild(wrap);
 }
 
 function buildSheet() {
@@ -472,6 +505,38 @@ function handleTextInput(value) {
   updateConfirmButton(q);
 }
 
+function renderQuestionSource(q) {
+  let host = document.getElementById("questionSource");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "questionSource";
+    host.className = "question-source";
+    $("questionText").insertAdjacentElement("beforebegin", host);
+  }
+  host.textContent = q.source ? "原题出处 · " + q.source : "";
+  host.hidden = !q.source;
+}
+
+function renderAnswerGuide(q) {
+  let host = document.getElementById("answerGuide");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "answerGuide";
+    host.className = "answer-guide";
+    $("options").insertAdjacentElement("beforebegin", host);
+  }
+  let text = "";
+  if (q.type === "fill") {
+    text = "填空题：在下方输入答案，再点「提交答案」，系统会自动判分。";
+  } else if (q.type === "short") {
+    text = "简答题：先在下方文本框写下你的答案，再点「查看参考答案」；对照后点「我答对了」或「没答对，加入错题本」完成自评。";
+  } else if (q.type === "code") {
+    text = "代码 / 综合题：可在下方写代码或分析过程，按 Ctrl+Enter 查看参考答案，再自评。";
+  }
+  host.textContent = text;
+  host.hidden = !text;
+}
+
 function renderQuestion() {
   const ids = visibleIds();
   const empty = ids.length === 0;
@@ -496,6 +561,8 @@ function renderQuestion() {
   $("questionText").textContent = q.q;
   $("questionText").classList.toggle("code-question", q.type === "code");
   renderQuestionFigures(q);
+  renderQuestionSource(q);
+  renderAnswerGuide(q);
   $("markBtn").textContent = isMarked(q.id) ? "★ 已在错题本" : "☆ 加入错题本";
   $("markBtn").setAttribute("aria-pressed", String(isMarked(q.id)));
   $("markBtn").title = isMarked(q.id) ? "从错题本移出" : "手动标记这道题";
@@ -631,6 +698,7 @@ function resetQuiz() {
   state.wrongBook = [];
   state.current = 0;
   state.filter = "全部";
+  state.typeFilter = "all";
   state.wrongBookOnly = false;
   state.resultVisible = false;
   state.submitted = false;

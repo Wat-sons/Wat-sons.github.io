@@ -324,3 +324,35 @@ summary { width: fit-content; font-weight: 550; }
 .grade-btn:hover { border-color: var(--ink); }
 .grade-btn.correct-grade[aria-pressed="true"] { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
 .grade-btn.wrong-grade[aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent); background: var(--bad-bg); }
+
+/* Source label, answer-mode guidance and question-type filter */
+.question-source {
+  margin: 10px 0 -10px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.answer-guide {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.type-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.type-filter select {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 5px 8px;
+  font: inherit;
+}

@@ -6,9 +6,9 @@
     "JavaWeb_完整答案汇编.pdf",
     "Web系统和技术-作业1与答案.pdf",
     "Java Web第1-5章、第9章阶段综合练习(1).docx",
-    "课程图谱(1).emmx"
+    "课程图谱（新）.emmx"
   ],
-  "knowledgeGraph": "按课程图谱的 6 个主分支分类：网页开发基础、Web应用构建和部署基础、Servlet、会话及会话技术、JSP、数据库编程。",
+  "knowledgeGraph": "按 2026-12-28 11:04:22 更新的《课程图谱（新）.emmx》6 个主分支分类。新版与旧版的主干、节点和归属一致，有 13 个节点的批注/考点提示更新，未改变知识模块划分，因此题库分类保持 6 个模块。",
   "sourceCounts": {
     "chapterExercises": 128,
     "assignment1": 24,
@@ -121,5 +121,65 @@
     }
   ],
   "answerNotes": "章节习题与作业1使用题目所附参考答案；综合练习原稿未附答案，其 44 道题（拆分后）的参考答案以及 9 道简答/代码题的评分要点依据课程图谱与教材知识整理，并非原稿附带答案。填空、简答、代码/综合题在站内可作答，其中简答和代码/综合题为自评。",
-  "dedupeOrNormalization": "题干仅清理 PDF 换行和排版空格；保留原题措辞。综合练习的 7 道多空填空题按空拆为 10 道填空，10 个判断小项拆为 10 道判断题；简答/代码题按原题号保留为一个自评题。"
+  "dedupeOrNormalization": "题干仅清理 PDF 换行和排版空格；保留原题措辞。综合练习的 7 道多空填空题按空拆为 10 道填空，10 个判断小项拆为 10 道判断题；简答/代码题按原题号保留为一个自评题。",
+  "knowledgeGraphUpdate": {
+    "updatedAt": "2026-12-28 11:04:22",
+    "topologyChanged": false,
+    "changedNodes": 13,
+    "changeKind": "notes-only",
+    "updatedNotes": [
+      {
+        "node": "JSP",
+        "updatedNote": "会把html知识迁移过来，用jsp做页面"
+      },
+      {
+        "node": "数据库编程",
+        "updatedNote": "要求：会连接数据库，会读取数据，并会将数据写入数据库。"
+      },
+      {
+        "node": "Servlet概述",
+        "updatedNote": "Servlet的工作原理\n继承体系\nservlet映射：1.基于web.xml文件配置Servlet映射。2. 基于注解配置Servlet映射，注解的常用属性（name，value，urlPatterns，initParams，loadOnStartup）。"
+      },
+      {
+        "node": "ServletConfig和ServletContext",
+        "updatedNote": "分别提供配置信息和上下文环境。\n如何基于相关方法获取servlet和应用程序的参数。"
+      },
+      {
+        "node": "Cookie",
+        "updatedNote": "1. 如何创建cookie以及获取所有的cookie对象（response.addCookie(),request.getCookies）\n2. cookie类常用方法：getName，setValue， getValue, setMaxAge（三种不同的取值代表什么含义）, getMaxAge, setPath, getPath"
+      },
+      {
+        "node": "JSP内置对象",
+        "updatedNote": "9个内置对象，request，response，session，application，out，config，page，exception，pageContext 每个内置对象的作用要明白"
+      },
+      {
+        "node": "JDBC编程",
+        "updatedNote": "考试时候遵循，try，catch，finally结构"
+      },
+      {
+        "node": "引入方式",
+        "updatedNote": "具体如何引入，包括引入标签。"
+      },
+      {
+        "node": "获取请求行的信息",
+        "updatedNote": "1. 请求行包括哪些信息，如何获取各种信息。\n2. 获取请求行中各种路径方法的差异。\n3. 一般默认的协议和版本号为Http/1.1"
+      },
+      {
+        "node": "out",
+        "updatedNote": "out.println()和response.getWriter().println()有什么区别？会产生什么后果"
+      },
+      {
+        "node": "pageContext",
+        "updatedNote": "设置和获取属性的方法需要掌握，具体细节也要掌握（例如，不指定范围时候，如何存取数据）。"
+      },
+      {
+        "node": "<jsp:useBean>",
+        "updatedNote": "目标：会创建javaBean，并会将数据封装到javaBean对象。"
+      },
+      {
+        "node": "常用的API",
+        "updatedNote": "ResultSet接口内部维护着一个接口，初始化ResultSet对象时候，游标位于第一行之前。"
+      }
+    ]
+  }
 }

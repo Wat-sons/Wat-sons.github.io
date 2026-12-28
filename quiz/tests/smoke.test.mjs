@@ -113,7 +113,7 @@ test("offline updates only touch this site's caches, preserving unrelated apps",
   assert.match(worker, /"network\/questions\.js"/);
   assert.match(worker, /"javaweb\/questions\.js"/);
   assert.match(worker, /"assets\/cloud\.js"/);
-  assert.match(worker, /const version = prefix \+ "paper-9"/);
+  assert.match(worker, /const version = prefix \+ "paper-10"/);
   assert.doesNotMatch(worker, /caches\.keys\(\)\.then\(keys =>\s*Promise\.all\(keys\.map/);
   const rootWorker = await readFile(file("sw.js"), "utf8");
   const quizWorker = await readFile(file("blockchain/sw.js"), "utf8");
@@ -372,4 +372,22 @@ test("fill answers ignore punctuation/case and written questions use self-gradin
   assert.equal(answersMatch({ type: "short", answer: "参考答案" }, { verdict: "correct", text: "我的答案" }), true);
   assert.equal(answersMatch({ type: "code", answer: "参考答案" }, { verdict: "wrong", text: "我的代码" }), false);
   assert.equal(answersMatch({ type: "short", answer: "参考答案" }, null), false);
+});
+
+test("the quiz UI labels source numbers and guides written-answer questions", async () => {
+  const quiz = await readFile(file("blockchain/quiz.js"), "utf8");
+  assert.match(quiz, /function renderQuestionSource\(q\)/);
+  assert.match(quiz, /原题出处 · /);
+  assert.match(quiz, /function renderAnswerGuide\(q\)/);
+  assert.match(quiz, /简答题：先在下方文本框写下你的答案/);
+  assert.match(quiz, /查看参考答案.*没答对，加入错题本/);
+  assert.match(quiz, /select\.id = "typeFilter"/);
+  assert.match(quiz, /if \(state\.typeFilter !== "all" && q\.type !== state\.typeFilter\) return false;/);
+  const css = await readFile(file("blockchain/quiz.css"), "utf8");
+  assert.match(css, /\.question-source/);
+  assert.match(css, /\.answer-guide/);
+  assert.match(css, /\.type-filter select/);
+  const report = await json("javaweb/import-report.json");
+  assert.equal(report.knowledgeGraphUpdate.changedNodes, 13);
+  assert.equal(report.knowledgeGraphUpdate.topologyChanged, false);
 });
