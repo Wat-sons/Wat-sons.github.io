@@ -61,13 +61,14 @@ const FALLBACK_BANKS = {
     {
       "id": "javaweb-stage",
       "title": "Web系统与技术",
-      "subtitle": "187 道题 · 6 个知识模块",
-      "description": "Web 系统与技术阶段题库：53 单选、4 多选、45 判断、56 填空、16 简答、13 代码/综合，覆盖网页开发基础、Web 应用构建与部署、Servlet、会话、JSP 与数据库编程。",
+      "subtitle": "248 道题 · 6 个知识模块 · 含雨课堂作业61题",
+      "description": "Web系统与技术题库：阶段练习187题 + 雨课堂作业61题，共73单选、9多选、56判断、66填空、19简答、25代码/综合，覆盖网页开发基础、Web应用构建与部署、Servlet、会话、JSP、数据库编程六大知识模块。",
       "url": "./javaweb/",
-      "badge": "187 题",
+      "badge": "248 题",
       "tags": [
         "Web系统与技术",
         "JavaWeb",
+        "雨课堂作业",
         "单选",
         "多选",
         "判断",
@@ -78,29 +79,6 @@ const FALLBACK_BANKS = {
         "PWA"
       ],
       "storageKey": "javaweb_stage_exercises_v1",
-      "status": "active"
-    },
-    {
-      "id": "javaweb-homework",
-      "title": "Web系统与技术 · 雨课堂作业",
-      "subtitle": "61 道作业原题 · 6 份作业",
-      "description": "雨课堂 6 份作业共 61 题：46 道客观题带平台答案与解析，15 道主观题自评。覆盖网页开发基础、CSS、Servlet、会话、数据库编程和综合练习。",
-      "url": "./javaweb-homework/",
-      "badge": "61 题",
-      "tags": [
-        "Web系统与技术",
-        "雨课堂",
-        "作业题",
-        "单选",
-        "多选",
-        "判断",
-        "填空",
-        "简答",
-        "代码 / 综合",
-        "错题本",
-        "PWA"
-      ],
-      "storageKey": "javaweb_homework_61_v1",
       "status": "active"
     }
   ]

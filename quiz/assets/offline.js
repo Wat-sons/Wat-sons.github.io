@@ -2,7 +2,7 @@
 function serveArchive(relativeRoot) {
   const root = new URL(relativeRoot, self.registration.scope);
   const prefix = "quiz-hub:" + root.pathname + ":";
-  const version = prefix + "paper-11";
+  const version = prefix + "paper-12";
   const assets = [
     "index.html", "banks.json", "manifest.webmanifest", "icon-192.png", "icon-512.png",
     "assets/site.css", "assets/site.js", "assets/home.css", "assets/home.js",
@@ -20,10 +20,7 @@ function serveArchive(relativeRoot) {
     "network/network-images/q959.png", "network/network-images/q967.png",
     "network/network-images/q1562.png", "network/network-images/q1575.png",
     "javaweb/index.html", "javaweb/questions.js", "javaweb/manifest.webmanifest", "javaweb/sw.js",
-    "javaweb/import-report.json",
-    "javaweb-homework/index.html", "javaweb-homework/questions.js",
-    "javaweb-homework/manifest.webmanifest", "javaweb-homework/sw.js",
-    "javaweb-homework/images/comprehensive-practice.jpg"
+    "javaweb/import-report.json", "javaweb/images/comprehensive-practice.jpg"
   ].map(path => new URL(path, root).href);
 
   self.addEventListener("install", event => {

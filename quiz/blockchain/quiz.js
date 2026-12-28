@@ -123,7 +123,8 @@ function saveState() {
       wrongBook: state.wrongBook,
       importedQuestions: QUESTIONS.slice(BASE_COUNT).map(q => ({
         cat: q.cat, type: q.type, q: q.q, options: q.options, answer: q.answer,
-        accept: q.accept, explain: q.explain, source: q.source
+        accept: q.accept, blanks: q.blanks, referenceUnavailable: q.referenceUnavailable,
+        explain: q.explain, source: q.source
       })),
       current: state.current,
       mode: state.mode,

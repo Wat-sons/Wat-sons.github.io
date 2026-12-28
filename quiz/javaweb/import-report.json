@@ -1,22 +1,24 @@
 {
-  "title": "Web系统与技术阶段题库",
-  "generatedAt": "2026-12-27",
+  "title": "Web系统与技术题库（阶段练习 + 雨课堂作业）",
+  "generatedAt": "2026-12-28",
   "sourceFiles": [
     "JavaWeb_章节习题（附末页参考答案）.pdf",
     "JavaWeb_完整答案汇编.pdf",
     "Web系统和技术-作业1与答案.pdf",
     "Java Web第1-5章、第9章阶段综合练习(1).docx",
-    "课程图谱（新）.emmx"
+    "课程图谱（新）.emmx",
+    "雨课堂 26-27秋智能24 的 6 份作业（61 题）"
   ],
   "knowledgeGraph": "按 2026-12-28 11:04:22 更新的《课程图谱（新）.emmx》6 个主分支分类。新版与旧版的主干、节点和归属一致，有 13 个节点的批注/考点提示更新，未改变知识模块划分，因此题库分类保持 6 个模块。",
   "sourceCounts": {
     "chapterExercises": 128,
     "assignment1": 24,
-    "stagePractice": 44
+    "stagePractice": 44,
+    "homework": 61
   },
-  "totalBeforeDedup": 196,
+  "totalBeforeDedup": 257,
   "duplicatesRemoved": 9,
-  "finalCount": 187,
+  "finalCount": 248,
   "typeLabels": {
     "single": "单选",
     "multi": "多选",
@@ -26,20 +28,20 @@
     "code": "代码 / 综合"
   },
   "typeCounts": {
-    "single": 53,
-    "judge": 45,
-    "fill": 56,
-    "short": 16,
-    "code": 13,
-    "multi": 4
+    "single": 73,
+    "judge": 56,
+    "fill": 66,
+    "short": 19,
+    "code": 25,
+    "multi": 9
   },
   "categoryCounts": {
-    "第1章 网页开发基础": 29,
+    "第1章 网页开发基础": 32,
     "第2章 Web应用构建与部署基础": 45,
-    "第3章 Servlet": 33,
-    "第4章 会话及会话技术": 24,
+    "第3章 Servlet": 35,
+    "第4章 会话及会话技术": 52,
     "第5章 JSP": 33,
-    "第9章 数据库编程": 23
+    "第9章 数据库编程": 51
   },
   "duplicatePolicy": "仅合并同题型、规范化题干相同的题目。共 9 道：8 道单选、1 道填空；保留章节习题版本并在来源中标注同题所在。跨题型或仅知识点相近的题不合并。",
   "duplicateMerges": [
@@ -120,8 +122,8 @@
       "reason": "答案汇编多出一项无对应题干的答案，按题干只保留 .class。"
     }
   ],
-  "answerNotes": "章节习题与作业1使用题目所附参考答案；综合练习原稿未附答案，其 44 道题（拆分后）的参考答案以及 9 道简答/代码题的评分要点依据课程图谱与教材知识整理，并非原稿附带答案。填空、简答、代码/综合题在站内可作答，其中简答和代码/综合题为自评。",
-  "dedupeOrNormalization": "题干仅清理 PDF 换行和排版空格；保留原题措辞。综合练习的 7 道多空填空题按空拆为 10 道填空，10 个判断小项拆为 10 道判断题；简答/代码题按原题号保留为一个自评题。",
+  "answerNotes": "原阶段题库的章节习题与作业1使用题目所附参考答案；原阶段综合练习原稿未附答案，其答案与评分要点依据课程图谱与教材知识整理。雨课堂作业的46道客观题使用平台提交后返回的答案与解析；15道主观题为自评，其中9道有平台参考要点、6道平台未提供参考答案（已标注，未编造）。",
+  "dedupeOrNormalization": "题干仅清理 PDF 换行和排版空格；保留原题措辞。综合练习的 7 道多空填空题按空拆为 10 道填空，10 个判断小项拆为 10 道判断题；简答/代码题按原题号保留为一个自评题。 雨课堂作业61题直接并入，未发现与旧题库同题型同题干重复；其中6道多空填空题按空号顺序用分号分隔并在站内逐空判分。",
   "knowledgeGraphUpdate": {
     "updatedAt": "2026-12-28 11:04:22",
     "topologyChanged": false,
@@ -181,5 +183,40 @@
         "updatedNote": "ResultSet接口内部维护着一个接口，初始化ResultSet对象时候，游标位于第一行之前。"
       }
     ]
-  }
+  },
+  "stageQuestionCount": 187,
+  "homeworkQuestionCount": 61,
+  "homeworkImport": {
+    "questionCount": 61,
+    "typeCounts": {
+      "code": 12,
+      "single": 20,
+      "multi": 5,
+      "judge": 11,
+      "fill": 10,
+      "short": 3
+    },
+    "objectiveWithPlatformAnswer": 46,
+    "subjectiveWithPlatformReference": 9,
+    "subjectiveWithoutPlatformReference": 6,
+    "sources": [
+      "网页开发基础知识点1-6练习",
+      "CSS练习",
+      "第三章 servlet知识点练习",
+      "第4章 会话及会话技术 测试题",
+      "数据库编程",
+      "综合练习"
+    ],
+    "notes": [
+      "按课程学习顺序排列：网页开发基础 → CSS → Servlet → 会话 → 数据库编程 → 综合练习。",
+      "单选、多选、判断、填空的答案与解析来自雨课堂在学生提交后返回的 answer / explain 字段；全部客观题均已核对为平台判定正确的答案。",
+      "15道主观题均为自评题；其中9道平台返回了参考答案/评分要点，另6道平台未提供参考，使用「参考说明 + 自己作答自评」；未编造答案。",
+      "多空填空题需按空号顺序填写，用分号隔开；程序会逐空校验。",
+      "《综合练习》是图片题，配图在 images/comprehensive-practice.jpg；二维码链接为 https://ewm.proedu.com.cn/previewPdf/1892095155691094018。"
+    ],
+    "specialImages": [
+      "javaweb/images/comprehensive-practice.jpg"
+    ]
+  },
+  "mergeNotes": "将雨课堂6份作业61题按知识点并入原有6个模块；原187题的id、顺序、题干与答案保持不变，新题追加为188—248。未发现与旧题库同题型同题干重复。"
 }

@@ -44,6 +44,7 @@ function normalizeQuestionData(item) {
     explain: normalizeText(item.explain ?? item["解析"] ?? item["说明"]),
     source: normalizeText(item.source ?? item["来源"] ?? item["出处"]) || "导入"
   };
+  if (item.referenceUnavailable === true) normalizedMeta.referenceUnavailable = true;
   let rawAnswer = item.answer ?? item["答案"];
   if (type === "fill") {
     const answer = Array.isArray(rawAnswer) ? normalizeText(rawAnswer[0]) : normalizeText(rawAnswer);
@@ -53,6 +54,10 @@ function normalizeQuestionData(item) {
     const result = {...normalizedMeta, type, q, answer};
     const filtered = [...new Set(accepts.filter(Boolean))];
     if (filtered.length) result.accept = filtered;
+    if (Array.isArray(item.blanks)) {
+      const blanks = item.blanks.map(values => Array.isArray(values) ? values.map(normalizeText).filter(Boolean) : []);
+      if (blanks.length && blanks.every(values => values.length)) result.blanks = blanks;
+    }
     return result;
   }
   if (type === "short" || type === "code") {
